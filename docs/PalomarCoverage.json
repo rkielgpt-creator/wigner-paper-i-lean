@@ -1,0 +1,1191 @@
+{
+  "published_doi": "10.5281/zenodo.25699257",
+  "source_zip_sha256": "f0adbb0046f77bd2e7ac963b385526d1ce5f9ffdfe13140ae914602d69395173",
+  "published_coverage_sha256": "7c3a1c0c13f976847e95fb7b9452a59a9e8ae17f777163200819d3191d814156",
+  "scope": "Selected independent Palomar source-only theorem interfaces. These are the exact principal endpoints and necessary formation targets for the 48 numbered published results; prior full native audit is in the published record. Separate actual official full preflight and registry registration are required.",
+  "counts": {
+    "configs": 10,
+    "numbered_labels": 48,
+    "principal_distinct": 103,
+    "ordinary_definition": 1,
+    "comparator_target_occurrences": 133,
+    "comparator_target_distinct": 128,
+    "formation_target_occurrences": 30,
+    "formation_target_distinct": 25
+  },
+  "components": [
+    {
+      "comparator_path": "comparator-quadrics.json",
+      "challenge_module": "WignerPaperIChallengeQuadrics",
+      "challenge_sha256": "22e209cff0cc734ef2ddd24f9b0243c0ecac4e82ff310d86291606a279ccae40",
+      "solution_module": "WignerPaperISolutionQuadrics",
+      "solution_sha256": "caa4399411a319f5fa1731fe19526fcd5a2b97e8bccc6883fdd4aefa78a9837a",
+      "comparator_sha256": "887ace1b2da73eaec60dfb37894ebf056fa4b681b89765291fab3e1b1d14da69",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "2.1",
+          "label": "th:main",
+          "source": "quadrics.tex",
+          "lines": [
+            "11",
+            "38"
+          ],
+          "theorems": [
+            "Flandrin.unit_ellipsoid_of_frame",
+            "Flandrin.unit_ellipsoid_of_posDef"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.2",
+          "label": "th:psd",
+          "source": "quadrics.tex",
+          "lines": [
+            "46",
+            "58"
+          ],
+          "theorems": [
+            "Flandrin.psd_unique_bounded_extension",
+            "Flandrin.ellipsoid_class_sharp_fixed_dimension",
+            "Flandrin.vacuumMass_tendsto_one"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.3",
+          "label": "prop:allpass",
+          "source": "quadrics.tex",
+          "lines": [
+            "116",
+            "124"
+          ],
+          "theorems": [
+            "Flandrin.allpass_proposition"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.4",
+          "label": "quad:deletion",
+          "source": "quadrics.tex",
+          "lines": [
+            "160",
+            "174"
+          ],
+          "theorems": [
+            "Flandrin.clock_orientation_sign",
+            "Flandrin.clock_deletion_lemma",
+            "Flandrin.clock_deletion_empty"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.5",
+          "label": "lem:dens",
+          "source": "quadrics.tex",
+          "lines": [
+            "213",
+            "225"
+          ],
+          "theorems": [
+            "Flandrin.ordered_parity_ratio",
+            "Flandrin.ordered_chamber_normalization",
+            "Flandrin.ordered_clock_density"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.7",
+          "label": "quad:dominance",
+          "source": "quadrics.tex",
+          "lines": [
+            "333",
+            "343"
+          ],
+          "theorems": [
+            "Flandrin.mode_dominance_lemma"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.8",
+          "label": "quad:compression",
+          "source": "quadrics.tex",
+          "lines": [
+            "389",
+            "392"
+          ],
+          "theorems": [
+            "Flandrin.ellipsoid_compression_lemma"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.9",
+          "label": "th:fixed",
+          "source": "intersections.tex",
+          "lines": [
+            "11",
+            "23"
+          ],
+          "theorems": [
+            "Flandrin.FixedCount.commuting_boolean_sublevels"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.10",
+          "label": "th:many",
+          "source": "intersections.tex",
+          "lines": [
+            "31",
+            "42"
+          ],
+          "theorems": [
+            "Flandrin.commuting_cut_spectrum"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "1.1",
+          "label": "fc:main",
+          "source": "count.tex",
+          "lines": [
+            "20",
+            "36"
+          ],
+          "theorems": [
+            "Flandrin.FixedCount.commuting_boolean_sublevels"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "1.2",
+          "label": "fc:normal",
+          "source": "count.tex",
+          "lines": [
+            "62",
+            "76"
+          ],
+          "theorems": [
+            "Flandrin.FixedCount.fc_normal"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "1.3",
+          "label": "fc:multiplier",
+          "source": "count.tex",
+          "lines": [
+            "215",
+            "228"
+          ],
+          "theorems": [
+            "Flandrin.FixedCount.scalar_estimate",
+            "Flandrin.FixedCount.Difference.normal_estimate"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "1.4",
+          "label": "fc:finite",
+          "source": "count.tex",
+          "lines": [
+            "242",
+            "254"
+          ],
+          "theorems": [
+            "WignerPaperIFixedEuler.fc_finite"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "1.5",
+          "label": "fc:box",
+          "source": "count.tex",
+          "lines": [
+            "356",
+            "365"
+          ],
+          "theorems": [
+            "Flandrin.FixedCount.Oscillator.fc_box",
+            "Flandrin.FixedCount.Radial.exceptional_bound",
+            "Flandrin.FixedCount.Oscillation.box_small_columns"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "2.1",
+          "label": "sup:many-thm",
+          "source": "diverge.tex",
+          "lines": [
+            "14",
+            "26"
+          ],
+          "theorems": [
+            "Flandrin.commuting_cut_spectrum"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "2.2",
+          "label": "sup:many-bulk",
+          "source": "diverge.tex",
+          "lines": [
+            "87",
+            "93"
+          ],
+          "theorems": [
+            "Flandrin.commuting_bulk_lemma",
+            "Flandrin.bulk_profile_formula"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Flandrin.unit_ellipsoid_of_frame",
+        "Flandrin.unit_ellipsoid_of_posDef",
+        "Flandrin.psd_unique_bounded_extension",
+        "Flandrin.ellipsoid_class_sharp_fixed_dimension",
+        "Flandrin.vacuumMass_tendsto_one",
+        "Flandrin.allpass_proposition",
+        "Flandrin.clock_orientation_sign",
+        "Flandrin.clock_deletion_lemma",
+        "Flandrin.clock_deletion_empty",
+        "Flandrin.ordered_parity_ratio",
+        "Flandrin.ordered_chamber_normalization",
+        "Flandrin.ordered_clock_density",
+        "Flandrin.mode_dominance_lemma",
+        "Flandrin.ellipsoid_compression_lemma",
+        "Flandrin.FixedCount.commuting_boolean_sublevels",
+        "Flandrin.commuting_cut_spectrum",
+        "Flandrin.FixedCount.fc_normal",
+        "Flandrin.FixedCount.scalar_estimate",
+        "Flandrin.FixedCount.Difference.normal_estimate",
+        "WignerPaperIFixedEuler.fc_finite",
+        "Flandrin.FixedCount.Oscillator.fc_box",
+        "Flandrin.FixedCount.Radial.exceptional_bound",
+        "Flandrin.FixedCount.Oscillation.box_small_columns",
+        "Flandrin.commuting_bulk_lemma",
+        "Flandrin.bulk_profile_formula"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Flandrin.packetVec_memLp",
+        "Flandrin.gamma_mem",
+        "Flandrin.exists_bargmann"
+      ],
+      "comparator_theorem_names": [
+        "Flandrin.unit_ellipsoid_of_frame",
+        "Flandrin.unit_ellipsoid_of_posDef",
+        "Flandrin.psd_unique_bounded_extension",
+        "Flandrin.ellipsoid_class_sharp_fixed_dimension",
+        "Flandrin.vacuumMass_tendsto_one",
+        "Flandrin.allpass_proposition",
+        "Flandrin.clock_orientation_sign",
+        "Flandrin.clock_deletion_lemma",
+        "Flandrin.clock_deletion_empty",
+        "Flandrin.ordered_parity_ratio",
+        "Flandrin.ordered_chamber_normalization",
+        "Flandrin.ordered_clock_density",
+        "Flandrin.mode_dominance_lemma",
+        "Flandrin.ellipsoid_compression_lemma",
+        "Flandrin.FixedCount.commuting_boolean_sublevels",
+        "Flandrin.commuting_cut_spectrum",
+        "Flandrin.FixedCount.fc_normal",
+        "Flandrin.FixedCount.scalar_estimate",
+        "Flandrin.FixedCount.Difference.normal_estimate",
+        "WignerPaperIFixedEuler.fc_finite",
+        "Flandrin.FixedCount.Oscillator.fc_box",
+        "Flandrin.FixedCount.Radial.exceptional_bound",
+        "Flandrin.FixedCount.Oscillation.box_small_columns",
+        "Flandrin.commuting_bulk_lemma",
+        "Flandrin.bulk_profile_formula",
+        "Flandrin.packetVec_memLp",
+        "Flandrin.gamma_mem",
+        "Flandrin.exists_bargmann"
+      ]
+    },
+    {
+      "comparator_path": "comparator-opposing.json",
+      "challenge_module": "WignerPaperIChallengeOpposing",
+      "challenge_sha256": "715d7f57a6fadc0dfe1b0200093b77d80df9f8a3c468d9b4f01ab150f471610d",
+      "solution_module": "WignerPaperISolutionOpposing",
+      "solution_sha256": "aee7da8271befb16a24d17c60649d1d4902919be7e55d589364a77bc95180136",
+      "comparator_sha256": "1f1d9448869198dbd1b07637d944d31f8975463bb46ecac347c259e315da6945",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "2.11",
+          "label": "th:opposing",
+          "source": "intersections.tex",
+          "lines": [
+            "52",
+            "70"
+          ],
+          "theorems": [
+            "Flandrin.opposing_spectrum_large_level",
+            "Flandrin.opposing_operator_noncommutation",
+            "Flandrin.InverseCutoff.opposingIntersection_eq",
+            "Flandrin.InverseCutoff.uniform_opposing_intersection"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "3.1",
+          "label": "sup:two-thm",
+          "source": "diverge.tex",
+          "lines": [
+            "240",
+            "247"
+          ],
+          "theorems": [
+            "Flandrin.opposing_spectrum_large_level"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "3.2",
+          "label": "sup:two-noncommute",
+          "source": "diverge.tex",
+          "lines": [
+            "330",
+            "334"
+          ],
+          "theorems": [
+            "Flandrin.opposing_operator_noncommutation"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "4.1",
+          "label": "sup:upper",
+          "source": "inverse.tex",
+          "lines": [
+            "10",
+            "13"
+          ],
+          "theorems": [
+            "Flandrin.InverseCutoff.uniform_opposing_upper"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "6.1",
+          "label": "sup:tube",
+          "source": "caustic.tex",
+          "lines": [
+            "13",
+            "23"
+          ],
+          "theorems": [
+            "Flandrin.InverseCutoff.uniform_caustic_integral"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "6.2",
+          "label": "sup:temporal",
+          "source": "caustic.tex",
+          "lines": [
+            "457",
+            "474"
+          ],
+          "theorems": [
+            "Flandrin.OpposingTemporal.Stationary.Local.first",
+            "Flandrin.OpposingTemporal.Stationary.Local.unit",
+            "Flandrin.OpposingTemporal.Stationary.Local.scaled",
+            "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
+            "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "6.3",
+          "label": "sup:quadraticcut",
+          "source": "caustic.tex",
+          "lines": [
+            "675",
+            "684"
+          ],
+          "theorems": [
+            "Flandrin.OpposingCutoff.quadratic_cutoff",
+            "Flandrin.OpposingCutoff.packet_fourier"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Flandrin.opposing_spectrum_large_level",
+        "Flandrin.opposing_operator_noncommutation",
+        "Flandrin.InverseCutoff.opposingIntersection_eq",
+        "Flandrin.InverseCutoff.uniform_opposing_intersection",
+        "Flandrin.InverseCutoff.uniform_opposing_upper",
+        "Flandrin.InverseCutoff.uniform_caustic_integral",
+        "Flandrin.OpposingTemporal.Stationary.Local.first",
+        "Flandrin.OpposingTemporal.Stationary.Local.unit",
+        "Flandrin.OpposingTemporal.Stationary.Local.scaled",
+        "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
+        "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet",
+        "Flandrin.OpposingCutoff.quadratic_cutoff",
+        "Flandrin.OpposingCutoff.packet_fourier"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Flandrin.InverseCutoff.weightedForm_bound",
+        "Flandrin.InverseCutoff.weightedForm_addL",
+        "Flandrin.InverseCutoff.weightedForm_addR",
+        "Flandrin.InverseCutoff.weightedForm_smulL",
+        "Flandrin.InverseCutoff.weightedForm_smulR",
+        "Flandrin.InverseCutoff.dampedShearSymbol_integrable",
+        "Flandrin.InverseCutoff.paperIndicator_integrable"
+      ],
+      "comparator_theorem_names": [
+        "Flandrin.opposing_spectrum_large_level",
+        "Flandrin.opposing_operator_noncommutation",
+        "Flandrin.InverseCutoff.opposingIntersection_eq",
+        "Flandrin.InverseCutoff.uniform_opposing_intersection",
+        "Flandrin.InverseCutoff.uniform_opposing_upper",
+        "Flandrin.InverseCutoff.uniform_caustic_integral",
+        "Flandrin.OpposingTemporal.Stationary.Local.first",
+        "Flandrin.OpposingTemporal.Stationary.Local.unit",
+        "Flandrin.OpposingTemporal.Stationary.Local.scaled",
+        "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
+        "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet",
+        "Flandrin.OpposingCutoff.quadratic_cutoff",
+        "Flandrin.OpposingCutoff.packet_fourier",
+        "Flandrin.InverseCutoff.weightedForm_bound",
+        "Flandrin.InverseCutoff.weightedForm_addL",
+        "Flandrin.InverseCutoff.weightedForm_addR",
+        "Flandrin.InverseCutoff.weightedForm_smulL",
+        "Flandrin.InverseCutoff.weightedForm_smulR",
+        "Flandrin.InverseCutoff.dampedShearSymbol_integrable",
+        "Flandrin.InverseCutoff.paperIndicator_integrable"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-unbounded.json",
+      "challenge_module": "WignerPaperIChallengePlanarUnbounded",
+      "challenge_sha256": "cf2242fee8ac3ccd868491eae6cf479a9d4ce1617b26dc04f6406357e6028a00",
+      "solution_module": "WignerPaperISolutionPlanarUnbounded",
+      "solution_sha256": "8f75a194500476eb4dcf8a4744ed9a75f55692e11ee7ba3c9a206593ac1ff1ed",
+      "comparator_sha256": "eb898147974e5489867c9154b2f5437b671eff45d6bad8f4cfbfe3092bd9c5dd",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "3.1",
+          "label": "th:unbounded",
+          "source": "unbounded.tex",
+          "lines": [
+            "29",
+            "47"
+          ],
+          "theorems": [
+            "Wigner.PaperOneSpectral.unbounded_form_alternative",
+            "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+            "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.2",
+          "label": "th:epigraph",
+          "source": "unbounded.tex",
+          "lines": [
+            "64",
+            "75"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.graph_index_iff",
+            "Wigner.NegativeCorrection.graph_index_dichotomy"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.3",
+          "label": "ub:cauchy",
+          "source": "unbounded.tex",
+          "lines": [
+            "94",
+            "108"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.gaussian_local_continuation"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.4",
+          "label": "ub:entire",
+          "source": "unbounded.tex",
+          "lines": [
+            "235",
+            "238"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.finite_index_entire"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.5",
+          "label": "ub:kernel",
+          "source": "unbounded.tex",
+          "lines": [
+            "324",
+            "333"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.finite_index_entire",
+            "Wigner.NegativeCorrection.halfplaneGram_negative_count"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.6",
+          "label": "ub:amplify",
+          "source": "unbounded.tex",
+          "lines": [
+            "395",
+            "407"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.carrier_amplification_distinct"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "3.7",
+          "label": "ub:endpoint",
+          "source": "unbounded.tex",
+          "lines": [
+            "603",
+            "606"
+          ],
+          "theorems": [
+            "Wigner.NegativeCorrection.proper_interval_exclusion",
+            "Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.PaperOneSpectral.unbounded_form_alternative",
+        "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+        "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+        "Wigner.NegativeCorrection.graph_index_iff",
+        "Wigner.NegativeCorrection.graph_index_dichotomy",
+        "Wigner.NegativeCorrection.gaussian_local_continuation",
+        "Wigner.NegativeCorrection.finite_index_entire",
+        "Wigner.NegativeCorrection.halfplaneGram_negative_count",
+        "Wigner.NegativeCorrection.carrier_amplification_distinct",
+        "Wigner.NegativeCorrection.proper_interval_exclusion",
+        "Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Fock.wignerLp_swap",
+        "Wigner.Fock.plane_wigner_integrable",
+        "Wigner.Fock.wignerLp_inner"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.PaperOneSpectral.unbounded_form_alternative",
+        "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+        "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+        "Wigner.NegativeCorrection.graph_index_iff",
+        "Wigner.NegativeCorrection.graph_index_dichotomy",
+        "Wigner.NegativeCorrection.gaussian_local_continuation",
+        "Wigner.NegativeCorrection.finite_index_entire",
+        "Wigner.NegativeCorrection.halfplaneGram_negative_count",
+        "Wigner.NegativeCorrection.carrier_amplification_distinct",
+        "Wigner.NegativeCorrection.proper_interval_exclusion",
+        "Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+        "Wigner.Fock.wignerLp_swap",
+        "Wigner.Fock.plane_wigner_integrable",
+        "Wigner.Fock.wignerLp_inner"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-strips.json",
+      "challenge_module": "WignerPaperIChallengePlanarStrips",
+      "challenge_sha256": "b42634395974464bd5ef991dda90da4fd228a1539043be743e635826c4715c73",
+      "solution_module": "WignerPaperISolutionPlanarStrips",
+      "solution_sha256": "3b173e3e56c94b7dbc780e0cf5f3c210f9b5b8fbaa559b7c9e42cdc4f40b40d7",
+      "comparator_sha256": "fb6b321d7d6d632f5e0fd1e9a6aa39fbebc659f2afa002da17c5d2e192203c41",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "5.1",
+          "label": "bp:strip",
+          "source": "strip.tex",
+          "lines": [
+            "19",
+            "37"
+          ],
+          "theorems": [
+            "Wigner.Strip.strip_spectral_examples",
+            "Wigner.Strip.Chord.positive_strip",
+            "Wigner.Strip.Endpoint.strip_endpoint",
+            "Wigner.Strip.Endpoint.symmetric_examples"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "5.2",
+          "label": "bp:shear",
+          "source": "strip.tex",
+          "lines": [
+            "39",
+            "48"
+          ],
+          "theorems": [
+            "Wigner.Strip.strip_examples_spectral_gap",
+            "Wigner.Strip.strip_examples_wigner",
+            "Wigner.Shear.not_affine_disk",
+            "Wigner.Strip.Fourth.not_ellipse",
+            "Wigner.Strip.Chord.positive_strip"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "5.3",
+          "label": "bp:continuation",
+          "source": "strip.tex",
+          "lines": [
+            "115",
+            "120"
+          ],
+          "theorems": [
+            "Wigner.Strip.Chord.chord_continuation"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "5.4",
+          "label": "bp:tail",
+          "source": "strip.tex",
+          "lines": [
+            "251",
+            "258"
+          ],
+          "theorems": [
+            "Wigner.Fock.hermite_tail"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "5.5",
+          "label": "bp:comparison",
+          "source": "strip.tex",
+          "lines": [
+            "370",
+            "377"
+          ],
+          "theorems": [
+            "Wigner.Strip.Decay.action_gap",
+            "Wigner.Strip.Decay.local_slope_of_tangent",
+            "Wigner.Fock.cost_approachable",
+            "Wigner.Fock.critical_eq"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Strip.strip_spectral_examples",
+        "Wigner.Strip.Chord.positive_strip",
+        "Wigner.Strip.Endpoint.strip_endpoint",
+        "Wigner.Strip.Endpoint.symmetric_examples",
+        "Wigner.Strip.strip_examples_spectral_gap",
+        "Wigner.Strip.strip_examples_wigner",
+        "Wigner.Shear.not_affine_disk",
+        "Wigner.Strip.Fourth.not_ellipse",
+        "Wigner.Strip.Chord.chord_continuation",
+        "Wigner.Fock.hermite_tail",
+        "Wigner.Strip.Decay.action_gap",
+        "Wigner.Strip.Decay.local_slope_of_tangent",
+        "Wigner.Fock.cost_approachable",
+        "Wigner.Fock.critical_eq"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Strip.Interior.point_integrable"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Strip.strip_spectral_examples",
+        "Wigner.Strip.Chord.positive_strip",
+        "Wigner.Strip.Endpoint.strip_endpoint",
+        "Wigner.Strip.Endpoint.symmetric_examples",
+        "Wigner.Strip.strip_examples_spectral_gap",
+        "Wigner.Strip.strip_examples_wigner",
+        "Wigner.Shear.not_affine_disk",
+        "Wigner.Strip.Fourth.not_ellipse",
+        "Wigner.Strip.Chord.chord_continuation",
+        "Wigner.Fock.hermite_tail",
+        "Wigner.Strip.Decay.action_gap",
+        "Wigner.Strip.Decay.local_slope_of_tangent",
+        "Wigner.Fock.cost_approachable",
+        "Wigner.Fock.critical_eq",
+        "Wigner.Strip.Interior.point_integrable"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-rates.json",
+      "challenge_module": "WignerPaperIChallengePlanarRates",
+      "challenge_sha256": "4129f9c9739f572e981f21e8b057f7d96562911c74659d95f30f1dabd45a58f1",
+      "solution_module": "WignerPaperISolutionPlanarRates",
+      "solution_sha256": "7cb95f7b8a53ff21d237f2cd14d08ede573bc6cb1d99e744469e75f4f48d9772",
+      "comparator_sha256": "efda652beb3ba8cf041b64dbf50c90e77abbf537830eabda1ad8123a00a19a5e",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "5.6",
+          "label": "bp:uniform",
+          "source": "strip.tex",
+          "lines": [
+            "516",
+            "529"
+          ],
+          "theorems": [
+            "Wigner.Oval.StripProfile.best_uniform_exponent",
+            "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+            "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+            "Wigner.Oval.StripProfile.eventual_subcritical_examples",
+            "Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+            "Wigner.Fock.Rate.rateRho_spec_asym_dot",
+            "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+            "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Oval.StripProfile.best_uniform_exponent",
+        "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+        "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+        "Wigner.Oval.StripProfile.eventual_subcritical_examples",
+        "Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+        "Wigner.Fock.Rate.rateRho_spec_asym_dot",
+        "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+        "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Fock.Rate.sharp_crossing",
+        "Wigner.Strip.Interior.point_integrable",
+        "Wigner.Oval.generic_admissible_body"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Oval.StripProfile.best_uniform_exponent",
+        "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+        "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+        "Wigner.Oval.StripProfile.eventual_subcritical_examples",
+        "Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+        "Wigner.Fock.Rate.rateRho_spec_asym_dot",
+        "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+        "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
+        "Wigner.Fock.Rate.sharp_crossing",
+        "Wigner.Strip.Interior.point_integrable",
+        "Wigner.Oval.generic_admissible_body"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-walk.json",
+      "challenge_module": "WignerPaperIChallengePlanarWalk",
+      "challenge_sha256": "86cd9773de7ff743b19f4eb2b6e5663c17deba71df11d91fec496c284f323428",
+      "solution_module": "WignerPaperISolutionPlanarWalk",
+      "solution_sha256": "adff2e20af8a0bf8d162d7d55c4a296ff288ef6777147656c37fa48e1623d351",
+      "comparator_sha256": "79da4410e9f8924b79fab1a3cb8d197c1f9b98a46cf829eb36f07eaee8803083",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "A.1",
+          "label": "bp:walk",
+          "source": "walk.tex",
+          "lines": [
+            "41",
+            "55"
+          ],
+          "theorems": [
+            "Wigner.Walk.original_walk_tests"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "A.2",
+          "label": "bp:walkfinite",
+          "source": "walk.tex",
+          "lines": [
+            "172",
+            "178"
+          ],
+          "theorems": [
+            "Wigner.Walk.original_walk_certificate",
+            "Wigner.Walk.original_walk_margin",
+            "Wigner.Walk.no_finite_walk_test_analytic"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Walk.original_walk_tests",
+        "Wigner.Walk.original_walk_certificate",
+        "Wigner.Walk.original_walk_margin",
+        "Wigner.Walk.no_finite_walk_test_analytic"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Strip.Interior.point_integrable"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Strip.Interior.point_integrable",
+        "Wigner.Walk.original_walk_tests",
+        "Wigner.Walk.original_walk_certificate",
+        "Wigner.Walk.original_walk_margin",
+        "Wigner.Walk.no_finite_walk_test_analytic"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-generic.json",
+      "challenge_module": "WignerPaperIChallengePlanarGeneric",
+      "challenge_sha256": "89551739e8ad704c2bf7dce2134b19e15e77184da060744387e92170bdd40bc7",
+      "solution_module": "WignerPaperISolutionPlanarGeneric",
+      "solution_sha256": "b4788134338e506c0405746215c16fb0961fbcb26b209050f72c9a624c620842",
+      "comparator_sha256": "b7a6dcf90d0783c57dc84f83619da5bc5db560dc1b91aa48d3de707b34de4103",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "8.1",
+          "label": "bp:generic",
+          "source": "generic.tex",
+          "lines": [
+            "19",
+            "25"
+          ],
+          "theorems": [
+            "Wigner.Oval.StripProfile.generic_spectral",
+            "Wigner.Oval.StripProfile.baire"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "8.2",
+          "label": "bp:rate",
+          "source": "generic.tex",
+          "lines": [
+            "29",
+            "38"
+          ],
+          "theorems": [
+            "Wigner.Oval.StripProfile.prescribed_rate",
+            "Wigner.Oval.StripProfile.residual_critical_bound"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Oval.StripProfile.generic_spectral",
+        "Wigner.Oval.StripProfile.baire",
+        "Wigner.Oval.StripProfile.prescribed_rate",
+        "Wigner.Oval.StripProfile.residual_critical_bound"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Strip.Interior.point_integrable",
+        "Wigner.Oval.generic_admissible_body"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Strip.Interior.point_integrable",
+        "Wigner.Oval.generic_admissible_body",
+        "Wigner.Oval.StripProfile.generic_spectral",
+        "Wigner.Oval.StripProfile.baire",
+        "Wigner.Oval.StripProfile.prescribed_rate",
+        "Wigner.Oval.StripProfile.residual_critical_bound"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-oval-rigidity.json",
+      "challenge_module": "WignerPaperIChallengePlanarOvalRigidity",
+      "challenge_sha256": "10e271cc688bd0f6a7c25da8f4f6b9a01a6ef14ffddb43ce4f8e4cd75a146019",
+      "solution_module": "WignerPaperISolutionPlanarOvalRigidity",
+      "solution_sha256": "8c54e8db99ac98e392b90860cafd82ee6c456278ff42e1478b0480dffcbd7c68",
+      "comparator_sha256": "f7b3b5531d31a17d15563dc51602e4a0c134762fcaebefead536e978d8ed9660",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "6.1",
+          "label": "bp:local",
+          "source": "converse.tex",
+          "lines": [
+            "8",
+            "22"
+          ],
+          "theorems": [
+            "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
+            "Wigner.Oval.BoundaryQuotient.near_disk_optimality"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "6.2",
+          "label": "bp:globalnecessity",
+          "source": "converse.tex",
+          "lines": [
+            "24",
+            "32"
+          ],
+          "theorems": [
+            "Wigner.Oval.periodic_frontier_of_discrete_excess",
+            "WignerPaperOne.analytic_boundary_from_discrete_mass"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "6.3",
+          "label": "bp:moments",
+          "source": "converse.tex",
+          "lines": [
+            "62",
+            "74"
+          ],
+          "theorems": [
+            "Wigner.Oval.HasRadialMask.common_moment_estimate"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "7.1",
+          "label": "bp:equivalence",
+          "source": "exponential.tex",
+          "lines": [
+            "3",
+            "16"
+          ],
+          "theorems": [
+            "Wigner.Oval.analytic_oval_exponential_equivalence",
+            "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "7.2",
+          "label": "bp:fixedexcess",
+          "source": "exponential.tex",
+          "lines": [
+            "39",
+            "45"
+          ],
+          "theorems": [
+            "Wigner.Oval.flat_contact_forces_excess"
+          ],
+          "ordinaryDefinitions": [
+            "Wigner.Oval.HasContactGraph"
+          ]
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
+        "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
+        "Wigner.Oval.periodic_frontier_of_discrete_excess",
+        "WignerPaperOne.analytic_boundary_from_discrete_mass",
+        "Wigner.Oval.HasRadialMask.common_moment_estimate",
+        "Wigner.Oval.analytic_oval_exponential_equivalence",
+        "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
+        "Wigner.Oval.flat_contact_forces_excess"
+      ],
+      "ordinary_definitions": [
+        "Wigner.Oval.HasContactGraph"
+      ],
+      "formation_theorems": [
+        "Wigner.Strip.Interior.point_integrable"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
+        "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
+        "Wigner.Oval.periodic_frontier_of_discrete_excess",
+        "WignerPaperOne.analytic_boundary_from_discrete_mass",
+        "Wigner.Oval.HasRadialMask.common_moment_estimate",
+        "Wigner.Oval.analytic_oval_exponential_equivalence",
+        "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
+        "Wigner.Oval.flat_contact_forces_excess",
+        "Wigner.Strip.Interior.point_integrable"
+      ]
+    },
+    {
+      "comparator_path": "comparator-planar-oval-localization.json",
+      "challenge_module": "WignerPaperIChallengePlanarOvalLocalization",
+      "challenge_sha256": "3a6b32d5d6ee752b8d35ea5eb9dc3327c0a0d9b8c203f564a9931e97ef0c60b5",
+      "solution_module": "WignerPaperISolutionPlanarOvalLocalization",
+      "solution_sha256": "0baf9c9b6bbbecc946a4bc796761d6d5c66e618838394c0f913409ce89140abe",
+      "comparator_sha256": "a3af9f9ccc16eea18f994f7ea105bdad41b1af0da88fd5a1e7a1831bb1dcc4fc",
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "7.3",
+          "label": "bp:localization",
+          "source": "exponential.tex",
+          "lines": [
+            "195",
+            "206"
+          ],
+          "theorems": [
+            "Wigner.Oval.real_analytic_oval_localization",
+            "Wigner.Oval.real_analytic_oval_localization_smooth"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.Oval.real_analytic_oval_localization",
+        "Wigner.Oval.real_analytic_oval_localization_smooth"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Wigner.Fock.coherentV_memLp",
+        "Wigner.Fock.coherentV_parseval",
+        "Wigner.Fock.hermite_memLp",
+        "Wigner.Fock.hermite_ext",
+        "Wigner.Fock.rotated_inner",
+        "Wigner.Fock.rotated_norm",
+        "Wigner.Fock.vacuumWave_memLp",
+        "Wigner.Strip.Interior.direction_integrable"
+      ],
+      "comparator_theorem_names": [
+        "Wigner.Oval.real_analytic_oval_localization",
+        "Wigner.Oval.real_analytic_oval_localization_smooth",
+        "Wigner.Fock.coherentV_memLp",
+        "Wigner.Fock.coherentV_parseval",
+        "Wigner.Fock.hermite_memLp",
+        "Wigner.Fock.hermite_ext",
+        "Wigner.Fock.rotated_inner",
+        "Wigner.Fock.rotated_norm",
+        "Wigner.Fock.vacuumWave_memLp",
+        "Wigner.Strip.Interior.direction_integrable"
+      ]
+    },
+    {
+      "comparator_path": "comparator-analytic.json",
+      "challenge_module": "WignerPaperIChallengeAnalytic",
+      "challenge_sha256": "062a4e9c974436d528749ce528baeec8b6a16193d8a5f11173ca8592389083b9",
+      "solution_module": "WignerPaperISolutionAnalytic",
+      "solution_sha256": "43437f051355cfc66529677b56263dbd311ebeb7aa964ef4f07f7bca099c9407",
+      "comparator_sha256": "e67a84d6ff7d2136c51b5cb8a0ec26f2efe76b91d08264d2aa122110b81755e2",
+      "numbered_labels": [
+        {
+          "document": "supplement",
+          "number": "5.1",
+          "label": "sup:transfer",
+          "source": "away.tex",
+          "lines": [
+            "187",
+            "200"
+          ],
+          "theorems": [
+            "Wigner.SupplementPV.supplement51_product_chart_operator",
+            "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+            "Wigner.SupplementPV.supplement51_line_chart_operator",
+            "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+            "Wigner.SupplementPV.paper_group_square_root",
+            "Wigner.SupplementPV.paper_curve_half",
+            "Wigner.SupplementPV.paper_curve_half_unique",
+            "Wigner.SupplementPV.paper_symmetric_product_with_half"
+          ],
+          "ordinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "5.2",
+          "label": "sup:localpv",
+          "source": "away.tex",
+          "lines": [
+            "252",
+            "255"
+          ],
+          "theorems": [
+            "Flandrin.Graph.supplement52_physical_original",
+            "Flandrin.Graph.supplement52_physical_local_amplitude",
+            "Flandrin.Graph.physical_weyl_coefficient_square",
+            "Flandrin.Graph.supplement52_physical_weyl",
+            "Flandrin.Graph.both_sp_comparisons",
+            "Flandrin.Graph.symplectic_product_scalar"
+          ],
+          "ordinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "Wigner.SupplementPV.supplement51_product_chart_operator",
+        "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+        "Wigner.SupplementPV.supplement51_line_chart_operator",
+        "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+        "Wigner.SupplementPV.paper_group_square_root",
+        "Wigner.SupplementPV.paper_curve_half",
+        "Wigner.SupplementPV.paper_curve_half_unique",
+        "Wigner.SupplementPV.paper_symmetric_product_with_half",
+        "Flandrin.Graph.supplement52_physical_original",
+        "Flandrin.Graph.supplement52_physical_local_amplitude",
+        "Flandrin.Graph.physical_weyl_coefficient_square",
+        "Flandrin.Graph.supplement52_physical_weyl",
+        "Flandrin.Graph.both_sp_comparisons",
+        "Flandrin.Graph.symplectic_product_scalar"
+      ],
+      "ordinary_definitions": [],
+      "formation_theorems": [
+        "Flandrin.Graph.calibrated_exists"
+      ],
+      "comparator_theorem_names": [
+        "Flandrin.Graph.calibrated_exists",
+        "Wigner.SupplementPV.paper_group_square_root",
+        "Wigner.SupplementPV.paper_curve_half",
+        "Wigner.SupplementPV.paper_curve_half_unique",
+        "Wigner.SupplementPV.paper_symmetric_product_with_half",
+        "Wigner.SupplementPV.supplement51_product_chart_operator",
+        "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+        "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+        "Wigner.SupplementPV.supplement51_line_chart_operator",
+        "Flandrin.Graph.symplectic_product_scalar",
+        "Flandrin.Graph.both_sp_comparisons",
+        "Flandrin.Graph.supplement52_physical_original",
+        "Flandrin.Graph.supplement52_physical_local_amplitude",
+        "Flandrin.Graph.physical_weyl_coefficient_square",
+        "Flandrin.Graph.supplement52_physical_weyl"
+      ]
+    }
+  ]
+}

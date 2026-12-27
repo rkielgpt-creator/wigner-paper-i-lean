@@ -1,0 +1,27 @@
+{
+  "challenge_module": "WignerPaperIChallengeAnalytic",
+  "solution_module": "WignerPaperISolutionAnalytic",
+  "theorem_names": [
+    "Flandrin.Graph.calibrated_exists",
+    "Wigner.SupplementPV.paper_group_square_root",
+    "Wigner.SupplementPV.paper_curve_half",
+    "Wigner.SupplementPV.paper_curve_half_unique",
+    "Wigner.SupplementPV.paper_symmetric_product_with_half",
+    "Wigner.SupplementPV.supplement51_product_chart_operator",
+    "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+    "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+    "Wigner.SupplementPV.supplement51_line_chart_operator",
+    "Flandrin.Graph.symplectic_product_scalar",
+    "Flandrin.Graph.both_sp_comparisons",
+    "Flandrin.Graph.supplement52_physical_original",
+    "Flandrin.Graph.supplement52_physical_local_amplitude",
+    "Flandrin.Graph.physical_weyl_coefficient_square",
+    "Flandrin.Graph.supplement52_physical_weyl"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

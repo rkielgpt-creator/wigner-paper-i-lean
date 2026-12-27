@@ -1,0 +1,40 @@
+{
+  "challenge_module": "WignerPaperIChallengeQuadrics",
+  "solution_module": "WignerPaperISolutionQuadrics",
+  "theorem_names": [
+    "Flandrin.unit_ellipsoid_of_frame",
+    "Flandrin.unit_ellipsoid_of_posDef",
+    "Flandrin.psd_unique_bounded_extension",
+    "Flandrin.ellipsoid_class_sharp_fixed_dimension",
+    "Flandrin.vacuumMass_tendsto_one",
+    "Flandrin.allpass_proposition",
+    "Flandrin.clock_orientation_sign",
+    "Flandrin.clock_deletion_lemma",
+    "Flandrin.clock_deletion_empty",
+    "Flandrin.ordered_parity_ratio",
+    "Flandrin.ordered_chamber_normalization",
+    "Flandrin.ordered_clock_density",
+    "Flandrin.mode_dominance_lemma",
+    "Flandrin.ellipsoid_compression_lemma",
+    "Flandrin.FixedCount.commuting_boolean_sublevels",
+    "Flandrin.commuting_cut_spectrum",
+    "Flandrin.FixedCount.fc_normal",
+    "Flandrin.FixedCount.scalar_estimate",
+    "Flandrin.FixedCount.Difference.normal_estimate",
+    "WignerPaperIFixedEuler.fc_finite",
+    "Flandrin.FixedCount.Oscillator.fc_box",
+    "Flandrin.FixedCount.Radial.exceptional_bound",
+    "Flandrin.FixedCount.Oscillation.box_small_columns",
+    "Flandrin.commuting_bulk_lemma",
+    "Flandrin.bulk_profile_formula",
+    "Flandrin.packetVec_memLp",
+    "Flandrin.gamma_mem",
+    "Flandrin.exists_bargmann"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

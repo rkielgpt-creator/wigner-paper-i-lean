@@ -1,0 +1,25 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarUnbounded",
+  "solution_module": "WignerPaperISolutionPlanarUnbounded",
+  "theorem_names": [
+    "Wigner.PaperOneSpectral.unbounded_form_alternative",
+    "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+    "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+    "Wigner.NegativeCorrection.graph_index_iff",
+    "Wigner.NegativeCorrection.graph_index_dichotomy",
+    "Wigner.NegativeCorrection.gaussian_local_continuation",
+    "Wigner.NegativeCorrection.finite_index_entire",
+    "Wigner.NegativeCorrection.halfplaneGram_negative_count",
+    "Wigner.NegativeCorrection.carrier_amplification_distinct",
+    "Wigner.NegativeCorrection.proper_interval_exclusion",
+    "Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+    "Wigner.Fock.wignerLp_swap",
+    "Wigner.Fock.plane_wigner_integrable",
+    "Wigner.Fock.wignerLp_inner"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

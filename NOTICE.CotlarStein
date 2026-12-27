@@ -1,0 +1,10 @@
+Wigner Paper I, third-party Cotlar–Stein formalization
+
+Copyright (c) 2026 Joris Roos. All rights reserved.
+Released under the Apache License, Version 2.0 (see LICENSE.CotlarStein).
+Upstream source: https://github.com/roos-j/lean-spherical/blob/5c51c8359ebe7aed7a7b34f3fd712ce035da7766/LeanSpherical/Auto/CotlarStein.lean
+Upstream source Git blob: 9998a11bf1e40c9a15bbfd1c252b6f47026baa1e.
+Upstream LICENSE Git blob: a765bc16ba8f7a9875b1683f0e13a9ec57c4b448.
+Upstream authorship and automated-generation notices remain in full in the Lean file.
+Upstream root NOTICE was not present (exact-ref API returned 404); this local NOTICE records attribution and changes.
+The Paper I version uses the project import list and explicit List.rec and Nat.rec definitions in the alternating-word construction. Its named axiom audit includes every entry listed in the source manifest.

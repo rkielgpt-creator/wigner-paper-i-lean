@@ -1,0 +1,12 @@
+module
+public import VariationalGap
+public import AngularGain
+public import WeakAssembly
+public import HermiteAllModes
+public import PositiveStrip
+public import PhysicalEndpoint
+public import PlanarShearGeometry
+public import StripFourthHarmonic
+public import StripExampleWigner
+public import PaperOneChordContinuation
+public import PaperOneStripSpectrum

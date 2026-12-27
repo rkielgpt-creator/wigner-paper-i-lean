@@ -1,0 +1,405 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Wigner bounds for quadrics and planar convex sets"
+  description: >-
+    Lean formalization of Paper I and its supplement on the Weyl quantization
+    of convex-region indicators in phase space. For anisotropic ellipsoids it
+    establishes the exact operator norm as the distribution function of a sum
+    of independent exponentials and identifies the squeezed Gaussian
+    extremizers up to phase. Convex quadratic sublevels give contractions.
+    For a fixed number of Poisson-commuting convex quadratic cuts, Boolean
+    combinations satisfy bounds depending on the number of cuts, not the
+    signal dimension; in dimensions at least five, many commuting ellipsoids
+    near a ball can give arbitrarily large positive Wigner integrals. For two
+    fixed opposing shears of a ball it proves a uniform norm bound under
+    dilation in signal dimensions one through four and unbounded upper
+    spectral edge along a sequence of dilations in dimensions at least five.
+    In the plane, an unbounded convex region with interior satisfies the
+    upper spectral bound one at a single dilation if and only if it is a
+    convex quadratic sublevel up to null boundary; otherwise the spectral
+    subspace above one is infinite dimensional at every dilation. Bounded
+    nonelliptic ovals can satisfy the upper bound at every dilation. Near
+    the disk the holomorphic angular-strip threshold is log(2)/2, with
+    the optimal uniform exponential excess-decay rate at and below the
+    threshold and recurrent violations for residual sets of profiles
+    along prescribed unbounded sets of dilations. For an individual
+    planar convex body, exponential decay of the spectral excess in the
+    squared dilation characterizes a real-analytic boundary with strictly
+    positive curvature; sampling one arithmetic progression of squared
+    dilations suffices. The project also formalizes the sharp quantitative
+    converse near the disk, the countable walk tests for the exact bound,
+    and the supplement's cancellation and physical Weyl-operator estimates.
+  authors:
+    - "Ryan Kielhorn"
+  responsible_maintainers:
+    - "Ryan Kielhorn"
+  license: "CC-BY-4.0"
+
+sources:
+  - title: "Sharp Wigner bounds for quadrics and planar convex sets"
+    authors:
+      - "Ryan Kielhorn"
+    id: "doi:10.5281/zenodo.25699257"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25699257 (published version 2, article and supplement Wigner bounds for intersections of quadratic sublevels, 2026-12-27)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      The published source is the article, supplement and attached Lean proof
+      archive. The sole named human author directed the project; the published
+      AI contribution disclosure is described below.
+  - title: "Uniform bounds for Wigner integrals over planar convex sets"
+    authors:
+      - "S. I. Trapasso"
+    id: "arXiv:2612.40076v1"
+    type: "paper"
+    location: "Theorem 1.1 (23 December 2026)"
+    relationship: "formalizes"
+    note: >-
+      Trapasso's uniform planar bound is credited in Paper I and proved in
+      the formal archive; it provides the bounded-extension input to the
+      classification and the one-dimensional opposing-shear bound.
+  - title: "Integrating the Wigner Distribution on Subsets of the Phase Space, a Survey"
+    authors:
+      - "Nicolas Lerner"
+    id: "doi:10.4171/MEMS/12"
+    type: "book"
+    location: "Conjectures 8.1.1 and 8.1.2; quadratic spectra and planar questions"
+    relationship: "background"
+    note: >-
+      The established anisotropic spectral formulas and the named
+      ellipsoid and paraboloid bounding conjectures are part of the prior
+      mathematical context. The paper gives the sharp contraction bound
+      for convex quadratic sublevels in the stated class.
+  - title: "On integrals over a convex set of the Wigner distribution"
+    authors:
+      - "B. Delourme"
+      - "T. Duyckaerts"
+      - "N. Lerner"
+    id: "doi:10.1007/s00041-019-09722-9"
+    type: "paper"
+    relationship: "background"
+    note: "Prior counterexample to the original Flandrin convex-set assertion."
+  - title: "Maximum signal energy concentration in a time-frequency domain"
+    authors:
+      - "P. Flandrin"
+    id: "IEEE ICASSP 1988, vol. 4, pp. 2176-2179"
+    type: "paper"
+    relationship: "background"
+    note: "Original Flandrin problem and sharp finite-disk upper bound, as cited in Paper I."
+  - title: "Localization of multidimensional Wigner distributions"
+    authors:
+      - "E. H. Lieb"
+      - "Y. Ostrover"
+    id: "doi:10.1063/1.3486068"
+    type: "paper"
+    relationship: "background"
+    note: "Prior ball Gaussian maximality in all dimensions."
+  - title: "Positive Weyl quantization of convex planar indicators"
+    authors:
+      - "Zixuan He"
+    id: "https://worldresearchstate.com/research/papers/WRS-P008744/v/1/"
+    type: "paper"
+    location: "Theorem 1, version 1 (13 December 2026)"
+    relationship: "background"
+    note: >-
+      Prior classification of the nonnegative Weyl form for proper
+      closed planar convex sets with interior by strips and half-planes;
+      this is distinct from the upper-bound-only classification and is
+      not claimed as a new result of Paper I.
+  - title: "Uniform bounds for Wigner integrals over convex quadric regions and polyhedra"
+    authors:
+      - "Y. Shmalo"
+    id: "doi:10.5281/zenodo.25628296"
+    type: "paper"
+    location: "Theorem 1.1 (25 December 2026)"
+    relationship: "background"
+    note: "Earlier dimension-independent estimates for quadratic regions, including a broader connected-component class."
+  - title: "Positive spectral divergence of convex Wigner cutoffs in high dimension"
+    authors:
+      - "Y. Peng"
+      - "H. Tang"
+      - "Z. Zheng"
+    id: "Hexagon 2612.08059; aiXiv:2612.10838"
+    type: "paper"
+    location: "Theorem 1.1 (26 December 2026)"
+    relationship: "background"
+    note: >-
+      Prior high-dimensional positive spectral divergence with near-ball
+      shapes allowed to vary with the radius. Paper I distinguishes
+      dilation of one fixed intersection of opposing shears.
+  - title: "On the existence of optimizers for nonlinear time-frequency concentration problems: the Wigner distribution"
+    authors:
+      - "F. Stra"
+      - "E. Svela"
+      - "S. I. Trapasso"
+    id: "doi:10.1016/j.matpur.2026.103919"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The nonlinear concentration problem that takes the absolute value
+      inside the integral is distinct from the absolute magnitude of the
+      Wigner integral considered here.
+  - title: "Extensions of Daubechies' theorem: Reinhardt domains, Hagedorn wavepackets and mixed-state localization operators"
+    authors:
+      - "E. A. T. Svela"
+    id: "doi:10.1016/j.jfa.2026.111387"
+    type: "paper"
+    relationship: "background"
+    note: "Prior diagonalization of polyradial symbols and covariance."
+  - title: "On integrals of products of Laguerre polynomials"
+    authors:
+      - "Bazin"
+    id: "https://mathoverflow.net/questions/364908"
+    type: "web discussion"
+    location: "MathOverflow question 364908 (5 July 2020)"
+    relationship: "background"
+    note: "Earlier question about Laguerre integral inequalities, cited by the published paper."
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/3f7bb3c54aa1c748cf641c012f74a3c1a199f352/proofs/mo-364908.lean"
+    relationship: "other"
+    note: >-
+      Earlier T. Markovich Lean proof by Claude Code, Open Math Agents
+      PR 164711 (merged 4 December 2026). It treats the two-mode
+      inequality and establishes the general finite-list all-pass
+      step-response bound by Rolle counting. Paper I credits these
+      precedents and gives its distinct probabilistic proof and strict
+      ground-state comparison; no first-proof claim is made for the
+      overlapping results. https://github.com/lefttosolve2/open-math-agents/pull/164711
+  - id: "https://github.com/xor2k/open-math-agents/blob/bbd6864f3ca627f5709b08b8812e4a295a54ba63/proofs/mo-364908.lean"
+    relationship: "other"
+    note: >-
+      Earlier xor2k Lean proof of the two-mode Laguerre inequality by Abel
+      transforms, Open Math Agents PR 165030 (1 December 2026), cited as a
+      precedent in Paper I. https://github.com/lefttosolve2/open-math-agents/pull/165030
+  - id: "https://github.com/roos-j/lean-spherical/blob/5c51c8359ebe7aed7a7b34f3fd712ce035da7766/LeanSpherical/Auto/CotlarStein.lean"
+    relationship: "adapts"
+    note: >-
+      Joris Roos's Cotlar-Stein formalization is adapted in
+      Proofs/PaperOneCotlarStein.lean. This separately licensed component
+      remains Apache-2.0; see LICENSE.CotlarStein and NOTICE.CotlarStein
+      for the upstream attribution and changes.
+
+classification:
+  arxiv:
+    - "math.FA"
+    - "math-ph"
+    - "math.CA"
+  msc2020:
+    - "81S30"
+    - "47G30"
+    - "47A10"
+    - "52A10"
+    - "42B10"
+
+status:
+  scope: >-
+    Substantive formalization of the 33 numbered article results and
+    15 supplement results. The ten independent Challenge/Solution pairs
+    collectively select their genuine principal statements and necessary
+    explicit theorem targets for proof-dependent definition formation.
+    The original published proof archive has 2766 distinct project modules,
+    with trust-zero Lean kernel replay and no excluded declarations.
+    Its proof sources have been preserved byte-for-byte in Proofs/.
+    Deliberate theorem placeholders occur only in the new Challenge
+    statements and are not unresolved proof-development sorries.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  verification_status: >-
+    Original published Lean verification and mapped theorem audit are
+    documented in the version-2 archive and described in README.md.
+    The separately assembled independent Challenge/Solution configurations
+    require their own complete authentic Comparator, Lean kernel and
+    independent second-kernel mechanical preflight. No Palomar
+    verification, editorial review, registration, or new package
+    preflight success is claimed here.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Ryan Kielhorn directed the project, chose research questions
+        and coordinated the work. His direct contribution to the
+        mathematical derivations was limited, as disclosed in the paper.
+    - method: "agent"
+      models:
+        - "GPT-6.3 Astra"
+        - "GPT-6.2 Astra"
+      framework: "OpenAI GPT agents and ChatGPT, as identified in the published paper"
+      tool_setup: >-
+        Mathematical research, proof development, Lean source construction,
+        cross-agent review, literature comparisons and formal proof checks
+        with pinned Lean and Mathlib. ChatGPT also prepared and revised the
+        manuscript and supplement.
+    - method: "agent"
+      framework: "OpenAI GPT agents"
+      tool_setup: >-
+        Preparation of the separate Palomar Challenge/Solution statement
+        configurations from the published proof sources, source-fidelity
+        checking, exact dependency and target inventories, and verification
+        workflow planning.
+  notes: >-
+    This follows the published Author contribution and use of generative AI
+    disclosure. AI systems materially contributed to the mathematics,
+    formalization and manuscript, but are not listed as human authors
+    or maintainers. No unrecorded model-level costs or hardware estimates
+    are asserted.
+
+fidelity:
+  divergences: >-
+    The formalization preserves the article and supplement's mathematical
+    scope as explained in the published proof guide. Lean's inner product
+    is linear in the second argument, and the planar dilation parameter R
+    corresponds to semiclassical h=R^(-2). The reorganized project uses
+    the same original proof module names and bytes, with identical duplicate
+    source occurrences removed. Challenge declarations have independent
+    statement files, genuine definitions, original hypotheses and explicitly
+    selected theorem placeholders; Solutions import the actual proved
+    modules and never import the Challenges. Some original proof routes
+    differ from the manuscript presentation. The article-to-Lean mapping
+    and the new standalone Comparator comparison remain subject to review.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent OpenAI GPT agent reviews"
+  notes: >-
+    The published paper reports cross-agent mathematical, prior-work and
+    Lean verification checks, and the standalone candidate statements and
+    proof-module provenance have been subjected to independent static
+    source-fidelity reviews. This is not human peer review, and neither
+    this status nor the historical kernel replay is a claim of Palomar
+    mechanical or editorial acceptance.
+
+alignment:
+  publication: "doi:10.5281/zenodo.25699257"
+  numbered_statement_index: "docs/Coverage.tsv"
+  published_source_path_map: "docs/source-map.tsv"
+  note: >-
+    The numbered statement index covers the 48 article and supplement
+    results. The historical mapped audit includes 264 distinct names.
+    The ten new comparator configurations collectively select 103 distinct
+    principal theorems and 25 distinct actual formation theorems, with
+    133 target occurrences (128 distinct), plus the ordinary genuine
+    HasContactGraph definition within a statement dependency. They do not
+    independently compare every original proof-guide support declaration.
+    All configurations describe the same substantive project.
+  comparator_families:
+    - config: "comparator-quadrics.json"
+      source_labels: ["paper 2.1","paper 2.2","paper 2.3","paper 2.4","paper 2.5","paper 2.7","paper 2.8","paper 2.9","paper 2.10","supplement 1.1","supplement 1.2","supplement 1.3","supplement 1.4","supplement 1.5","supplement 2.1","supplement 2.2"]
+      principal_theorems: 25
+      auxiliary_formation_theorems: 3
+      scope: >-
+        Ellipsoid norm and Gaussian equality case, positive-semidefinite affine quadratic bounded extension and sharpness, finite-list all-pass response with repeated positive rates, determinant and clock identities, strict excited-mode dominance and physical compression. Also covers arbitrary Boolean combinations of compatible affine PSD quadratic cuts, simultaneous normal form, scalar and finite box estimates, exceptional radial estimates and small columns, and near-ball many-commuting-cut divergence in each fixed dimension at least five. The three formation theorems supply true packet and Gaussian L² membership and existence of the Bargmann isometry used by the literal definitions.
+      formation_targets:
+        - "Flandrin.packetVec_memLp"
+        - "Flandrin.gamma_mem"
+        - "Flandrin.exists_bargmann"
+    - config: "comparator-opposing.json"
+      source_labels: ["paper 2.11","supplement 3.1","supplement 3.2","supplement 4.1","supplement 6.1","supplement 6.2","supplement 6.3"]
+      principal_theorems: 13
+      auxiliary_formation_theorems: 7
+      scope: >-
+        The fixed opposing-shear divergence and strict noncommuting constituent cut operators, exact intersection pairing, uniform norm bound in dimensions one through four, full caustic integral bound, temporal stationary-phase rough/sharp/perturbation/packet estimates and quadratic-cutoff Fourier decay. The seven formation theorems certify actual damped-symbol/indicator integrability and additivity, scalar linearity and boundedness of the weighted physical form used to define the operator; no stand-in bounded operator is assumed.
+      formation_targets:
+        - "Flandrin.InverseCutoff.weightedForm_bound"
+        - "Flandrin.InverseCutoff.weightedForm_addL"
+        - "Flandrin.InverseCutoff.weightedForm_addR"
+        - "Flandrin.InverseCutoff.weightedForm_smulL"
+        - "Flandrin.InverseCutoff.weightedForm_smulR"
+        - "Flandrin.InverseCutoff.dampedShearSymbol_integrable"
+        - "Flandrin.InverseCutoff.paperIndicator_integrable"
+    - config: "comparator-planar-unbounded.json"
+      source_labels: ["paper 3.1","paper 3.2","paper 3.3","paper 3.4","paper 3.5","paper 3.6","paper 3.7"]
+      principal_theorems: 11
+      auxiliary_formation_theorems: 3
+      scope: >-
+        The unbounded planar form and operator alternative, uniform convex Wigner estimate, finite-index characterization for every continuous real graph without growth hypotheses, common local Gaussian continuation, real entire extension, half-plane Gram negative-eigenvalue count, amplification on an injective finite carrier, and proper-interval/finite-endpoint exclusion. The three formation theorems supply exact Wigner L² swap symmetry, plane integrability and the inner product identity used in the physical form construction.
+      formation_targets:
+        - "Wigner.Fock.wignerLp_swap"
+        - "Wigner.Fock.plane_wigner_integrable"
+        - "Wigner.Fock.wignerLp_inner"
+    - config: "comparator-planar-strips.json"
+      source_labels: ["paper 5.1","paper 5.2","paper 5.3","paper 5.4","paper 5.5"]
+      principal_theorems: 14
+      auxiliary_formation_theorems: 1
+      scope: >-
+        The sharp holomorphic angular-strip stability threshold, both critical and subcritical symmetric endpoint examples, all-dilation shear and fourth-harmonic nonelliptic examples, common joint chord continuation and quantitative errors, uniform Hermite tails and variational comparison including the local slope, cost approximation and critical equality. The formation target is actual point-operator matrix-coefficient integrability for the bounded weak localization definition.
+      formation_targets:
+        - "Wigner.Strip.Interior.point_integrable"
+    - config: "comparator-planar-rates.json"
+      source_labels: ["paper 5.6"]
+      principal_theorems: 8
+      auxiliary_formation_theorems: 3
+      scope: >-
+        The sharp uniform excess-decay exponent for every positive strip width through the critical width, uniformity exactly below the sharp positive rate, obstructions including equality and eventual subcritical examples, and the two limiting asymptotics of the exponent at zero and at the critical width. Formation theorems establish the actual sharp crossing, integrability for weak localization and genuine admissible compact convex radial-body geometry.
+      formation_targets:
+        - "Wigner.Fock.Rate.sharp_crossing"
+        - "Wigner.Strip.Interior.point_integrable"
+        - "Wigner.Oval.generic_admissible_body"
+    - config: "comparator-planar-oval-rigidity.json"
+      source_labels: ["paper 6.1","paper 6.2","paper 6.3","paper 7.1","paper 7.2"]
+      principal_theorems: 8
+      auxiliary_formation_theorems: 1
+      scope: >-
+        Sharp near-disk quantitative converse and optimality, eventual discrete-excess control on a squared arithmetic progression yielding a regular periodic analytic frontier, common radial moment and analytic boundary-trace estimate, global analytic positive-curvature equivalence including prescribed progression, and positive excess from a finite-order flat contact at all sufficiently large dilations. The original HasContactGraph is an ordinary genuine definition, not a type-only comparison target. Actual point integrability is the single formation theorem.
+      formation_targets:
+        - "Wigner.Strip.Interior.point_integrable"
+      ordinary_definitions:
+        - "Wigner.Oval.HasContactGraph"
+    - config: "comparator-planar-oval-localization.json"
+      source_labels: ["paper 7.3"]
+      principal_theorems: 2
+      auxiliary_formation_theorems: 8
+      scope: >-
+        For a real-analytic positively curved oval, common constants control coherent columns and the integrated remainder on the enlarged set, with both direct and smooth-cutoff formulations. Eight formation theorems certify genuine coherent and Hermite/vacuum L² membership, the coherent Parseval frame identity, Hermite expansion separation, rotated inner product and norm identities, and actual direction integrability used to form the physical integral operators.
+      formation_targets:
+        - "Wigner.Fock.coherentV_memLp"
+        - "Wigner.Fock.coherentV_parseval"
+        - "Wigner.Fock.hermite_memLp"
+        - "Wigner.Fock.hermite_ext"
+        - "Wigner.Fock.rotated_inner"
+        - "Wigner.Fock.rotated_norm"
+        - "Wigner.Fock.vacuumWave_memLp"
+        - "Wigner.Strip.Interior.direction_integrable"
+    - config: "comparator-planar-generic.json"
+      source_labels: ["paper 8.1","paper 8.2"]
+      principal_theorems: 4
+      auxiliary_formation_theorems: 2
+      scope: >-
+        For independent symmetry and boundary-continuity choices in the admissible strip profile space, Baire property, late-violation dense residual Gδ and closed nowhere-dense exact-cap set, together with the prescribed-unbounded-set residual lower-rate estimate and the critical lower bound on any residual rate constant. Formation targets give actual point integrability and compact strictly convex admissible radial-body geometry; no profile-space metric or Baire property is assumed in place of a proof.
+      formation_targets:
+        - "Wigner.Strip.Interior.point_integrable"
+        - "Wigner.Oval.generic_admissible_body"
+    - config: "comparator-planar-walk.json"
+      source_labels: ["paper A.1","paper A.2"]
+      principal_theorems: 4
+      auxiliary_formation_theorems: 1
+      scope: >-
+        All positive integer walk tests characterize the spectral upper threshold, a violation forces each sufficiently late test to fail, and inverse-Taylor certificates have the stated finite or infinite limit. At every finite test collection and positive tolerance, a single near-disk centrally symmetric analytic positively curved witness passes the finite tests but violates the exact upper bound. Actual point integrability is the one formation theorem for the true physical localization underlying the tests.
+      formation_targets:
+        - "Wigner.Strip.Interior.point_integrable"
+    - config: "comparator-analytic.json"
+      source_labels: ["supplement 5.1","supplement 5.2"]
+      principal_theorems: 14
+      auxiliary_formation_theorems: 1
+      scope: >-
+        General local analytic group square root and half-curve existence/uniqueness, symmetric product and one-variable dyadic cancellation uniform on compact subsets of an arbitrary finite-dimensional real parameter space, allowing local unitary representations, frequency modulations and smooth amplitudes. Physical local symplectic comparison in both orders, actual Weyl coefficient square and local-amplitude operators. The calibrated-existence theorem supplies the actual physical graph-lift choice; auxiliary results retain their original hypotheses and the final line/product operator endpoints are unconditional with respect to the older scalar-principle premise.
+      formation_targets:
+        - "Flandrin.Graph.calibrated_exists"
+
+acknowledgements: >-
+  Ryan Kielhorn is credited for the original CC BY 4.0 material; see
+  NOTICE.CC-BY-4.0 and LICENSE. The adapted Cotlar-Stein component by
+  Joris Roos retains its separate Apache-2.0 attribution in
+  LICENSE.CotlarStein and NOTICE.CotlarStein. Thanks are due to the Lean
+  and Mathlib contributors and the mathematical antecedents documented
+  in the published paper.

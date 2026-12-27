@@ -1,0 +1,8 @@
+module
+public import WeakAssembly
+public import GenericStripAdmissible
+public import RateFormula
+public import RateSubcritical
+public import RateComplete
+public import PaperOneRateAsymptoticCriticalDot
+public import PaperOneRateAsymptoticSmallDot

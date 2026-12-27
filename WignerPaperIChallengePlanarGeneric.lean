@@ -1,0 +1,391 @@
+module
+public import Mathlib
+
+/-!
+# Sharp Wigner bounds: generic strip profiles, Section 8
+The actual open-strip profile spaces with their induced supremum pseudometric,
+physical localization excess, and extended-real normalized lower rate. The two
+actual geometry and integrability formation theorems are explicit auxiliary targets.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace Wigner.Fock
+open Real MeasureTheory Filter Topology
+open scoped ComplexConjugate
+
+/-- The physical complex Hilbert space L²(ℝ) with Lebesgue measure. -/
+abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
+
+end Wigner.Fock
+
+namespace Wigner.Fock
+open Real Complex MeasureTheory
+open scoped ComplexConjugate
+
+/-- The exact angular phase exp(−i p y/h) in the one-dimensional Wigner convention. -/
+def oscillation (h p y : ℝ) : ℂ := Complex.exp (-((p*y/h : ℝ) : ℂ) * I)
+
+/-- The oscillatory phase has unit modulus for all real parameters. -/
+theorem oscillation_norm (h p y : ℝ) : ‖oscillation h p y‖ = 1 := by
+  simp [oscillation, Complex.norm_exp]
+
+end Wigner.Fock
+
+namespace Wigner.Fock
+open Real MeasureTheory Filter Set Topology
+open scoped ComplexConjugate
+
+/-- The displaced parity action on functions: conjugated oscillatory phase times reflection x ↦ 2q−x. -/
+def parityWave (h q p : ℝ) (g : ℝ → ℂ) (x : ℝ) : ℂ :=
+  conj (oscillation h p (2*(x-q))) * g (2*q-x)
+
+/-- Displaced parity changes the pointwise norm only by reflection. -/
+theorem parityWave_norm (h q p : ℝ) (g : ℝ → ℂ) (x : ℝ) :
+    ‖parityWave h q p g x‖ = ‖g (2*q-x)‖ := by
+  rw [parityWave, norm_mul, RCLike.norm_conj, oscillation_norm, one_mul]
+
+/-- The displaced parity action preserves membership in the actual L² function class. -/
+theorem parityWave_memLp (h q p : ℝ) {g : ℝ → ℂ} (hg : MemLp g 2) :
+    MemLp (parityWave h q p g) 2 := by
+  have h₁ := hg.comp_measurePreserving (Measure.measurePreserving_sub_left volume (2*q))
+  have hc : Continuous (fun x => conj (oscillation h p (2*(x-q)))) := by
+    unfold oscillation
+    fun_prop
+  exact h₁.mono (hc.aestronglyMeasurable.mul h₁.aestronglyMeasurable)
+    (Eventually.of_forall fun x => (parityWave_norm h q p g x).le)
+
+/-- Displaced parity on physical L² equivalence classes. -/
+def parityLp (h q p : ℝ) (g : WaveSpace) : WaveSpace :=
+  (parityWave_memLp h q p (Lp.memLp g)).toLp _
+
+/-- The chosen L² representative agrees almost everywhere with the explicit parity function. -/
+private theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
+    ⇑(parityLp h q p g) =ᵐ[volume] parityWave h q p g :=
+  (parityWave_memLp h q p (Lp.memLp g)).coeFn_toLp
+
+/-- Reflection about q preserves almost-everywhere equality. -/
+private theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
+    ∀ᵐ x : ℝ, f (2*q-x) = g (2*q-x) :=
+  (Measure.measurePreserving_sub_left volume (2*q)).quasiMeasurePreserving.ae_eq_comp he
+
+/-- The actual complex linear isometry of L² given by displaced parity. -/
+def parityIsometry (h q p : ℝ) : WaveSpace →ₗᵢ[ℂ] WaveSpace where
+  toFun := parityLp h q p
+  map_add' f g := by
+    apply Lp.ext
+    filter_upwards [parityLp_ae h q p (f+g), parityLp_ae h q p f, parityLp_ae h q p g,
+      Lp.coeFn_add (parityLp h q p f) (parityLp h q p g), reflect_ae q (Lp.coeFn_add f g)]
+      with x hx h₁ h₂ h₃ h₄
+    rw [hx, h₃, Pi.add_apply, h₁, h₂]
+    simp only [parityWave, h₄, Pi.add_apply, mul_add]
+  map_smul' c g := by
+    apply Lp.ext
+    filter_upwards [parityLp_ae h q p (c • g), parityLp_ae h q p g,
+      Lp.coeFn_smul c (parityLp h q p g), reflect_ae q (Lp.coeFn_smul c g)]
+      with x hx h₁ h₂ h₃
+    rw [hx, RingHom.id_apply, h₂, Pi.smul_apply, h₁]
+    simp only [parityWave, h₃, Pi.smul_apply, smul_eq_mul, mul_left_comm]
+  norm_map' g := by
+    let T := Measure.measurePreserving_sub_left (volume : Measure ℝ) (2*q)
+    have H : ∀ᵐ x : ℝ, ‖parityLp h q p g x‖ = ‖Lp.compMeasurePreserving _ T g x‖ := by
+      filter_upwards [parityLp_ae h q p g, Lp.coeFn_compMeasurePreserving g T] with x hx hy
+      rw [hx, hy, parityWave_norm]
+      rfl
+    exact (le_antisymm (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.le))
+      (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.ge))).trans (Lp.norm_compMeasurePreserving g T)
+
+end Wigner.Fock
+
+namespace Wigner.Strip.Interior
+open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+open scoped SchwartzMap
+variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+  {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
+  (hM : ∀ t, ‖A t‖ ≤ M)
+  (hi : ∀ f g : WaveSpace, Integrable (fun t => inner ℂ g (A t f)) μ)
+
+omit [MeasurableSpace X] in
+include hM in
+/-- An operator norm bound controls every pointwise Hilbert matrix coefficient. -/
+theorem weak_bound (f g : WaveSpace) (t : X) :
+    ‖inner ℂ g (A t f)‖ ≤ M * ‖g‖ * ‖f‖ := by
+  refine (norm_inner_le_norm _ _).trans ?_
+  rw [mul_comm M, mul_assoc]
+  exact mul_le_mul_of_nonneg_left ((A t).le_of_opNorm_le (hM t) f) (norm_nonneg _)
+
+include hM in
+/-- Integrating the pointwise bound gives the finite-measure bilinear coefficient estimate. -/
+theorem weak_integral_bound (f g : WaveSpace) :
+    ‖∫ t, inner ℂ g (A t f) ∂μ‖ ≤ (μ.real Set.univ * M) * ‖g‖ * ‖f‖ := by
+  refine (norm_integral_le_of_norm_le (integrable_const _)
+    (Eventually.of_forall (weak_bound hM f g))).trans ?_
+  rw [integral_const, smul_eq_mul]
+  exact le_of_eq (by ring)
+
+/-- The sesquilinear form obtained by integrating actual Hilbert matrix coefficients against the specified measure. -/
+def weakForm : WaveSpace →ₗ⋆[ℂ] WaveSpace →ₗ[ℂ] ℂ :=
+  LinearMap.mk₂'ₛₗ (starRingEnd ℂ) (RingHom.id ℂ)
+    (fun g f => ∫ t, inner ℂ g (A t f) ∂μ)
+    (by intro g k f; simp only [inner_add_left]; exact integral_add (hi f g) (hi f k))
+    (by intro c g f; simp only [inner_smul_left, integral_const_mul, smul_eq_mul])
+    (by intro g f k; simp only [map_add, inner_add_right]; exact integral_add (hi f g) (hi k g))
+    (by intro c g f; simp only [map_smul, inner_smul_right, integral_const_mul,
+        smul_eq_mul, RingHom.id_apply])
+
+/-- The bounded operator representing that integrated form, constructed through the continuous bilinear form and adjoint. -/
+def weakIntegral : WaveSpace →L[ℂ] WaveSpace :=
+  ContinuousLinearMap.adjoint (continuousLinearMapOfBilin
+    ((weakForm hi).mkContinuous₂ (μ.real Set.univ * M)
+      (fun g f => weak_integral_bound hM f g)))
+
+end Wigner.Strip.Interior
+
+namespace Wigner.Strip.Interior
+open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+open scoped SchwartzMap
+variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+  {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
+  (hM : ∀ t, ‖A t‖ ≤ M)
+  (hi : ∀ f g : WaveSpace, Integrable (fun t => inner ℂ g (A t f)) μ)
+
+/-- The physical Wigner point operator: displaced parity multiplied by (πh)⁻¹. -/
+def pointOperator (h : ℝ) (z : ℂ) : WaveSpace →L[ℂ] WaveSpace :=
+  ((π : ℂ) * h)⁻¹ • (parityIsometry h z.re z.im).toContinuousLinearMap
+
+end Wigner.Strip.Interior
+
+namespace Wigner.Strip.Interior
+open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+open scoped SchwartzMap
+variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
+  {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
+  (hM : ∀ t, ‖A t‖ ≤ M)
+  (hi : ∀ f g : WaveSpace, Integrable (fun t => inner ℂ g (A t f)) μ)
+variable {h : ℝ} (hh : 0 < h) {K : Set ℂ} (hk : IsCompact K)
+
+include hh in
+/-- For positive h, the actual physical point operator has norm at most (πh)⁻¹. -/
+theorem point_norm (z : ℂ) : ‖pointOperator h z‖ ≤ (π*h)⁻¹ := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro f
+  change ‖((π : ℂ) * h)⁻¹ • parityIsometry h z.re z.im f‖ ≤ _
+  rw [norm_smul, norm_inv,
+    ← Complex.ofReal_mul, Complex.norm_of_nonneg (by positivity)]
+  rw [LinearIsometry.norm_map]
+
+include hh hk in
+/-- On a compact phase-space set and for positive h, every Hilbert matrix coefficient of the actual point operator is integrable. -/
+theorem point_integrable (f g : WaveSpace) :
+    IntegrableOn (fun z => inner ℂ g (pointOperator h z f)) K volume := by
+  sorry
+
+/-- The physical localization operator on a compact set, given by the finite weak integral of its Wigner point operators. -/
+def localization : WaveSpace →L[ℂ] WaveSpace :=
+  haveI : IsFiniteMeasure (volume.restrict K) :=
+    isFiniteMeasure_restrict.mpr hk.measure_lt_top.ne
+  weakIntegral (point_norm hh) (point_integrable hh hk)
+
+end Wigner.Strip.Interior
+
+section
+open Wigner.Fock
+namespace Wigner.Strip.Chord
+
+/-- The real radial boundary point at angle θ: the real trace of f multiplied by the unit-circle point. -/
+def polarPoint (f : ℂ → ℂ) (θ : ℝ) : ℂ :=
+  ((f θ).re : ℂ) * circleMap 0 1 θ
+
+end Wigner.Strip.Chord
+end
+
+section
+open Set Metric
+namespace Wigner.Strip.Chord
+
+/-- The filled planar polar set containing every radial segment from zero to the specified polar boundary point. -/
+def radialBody (f : ℂ → ℂ) : Set ℂ :=
+  {z | ∃ θ : ℝ, ∃ u ∈ Icc (0 : ℝ) 1, z = (u : ℂ) * polarPoint f θ}
+
+end Wigner.Strip.Chord
+end
+
+namespace Wigner.Oval
+open Real MeasureTheory Set Filter Topology Wigner.Fock Wigner.Strip.Interior
+open scoped Pointwise
+
+/-- A nonnegative radial function exactly describes membership on every positive-radius ray; the zero-radius pole is excluded from the membership equivalence. -/
+def HasRadialMask (K : Set ℂ) (r : ℝ → ℝ) : Prop :=
+  (∀ t, 0 ≤ r t) ∧ ∀ t x : ℝ, 0 < x → (circleMap 0 x t ∈ K ↔ x ≤ r t)
+
+end Wigner.Oval
+
+namespace Wigner.Oval
+open Real Set Filter Metric Wigner.Strip.Chord
+
+/-- A common strict lower margin for both the real radial trace and its actual polar curvature numerator. -/
+def GenericPolarMargin (F : ℂ → ℂ) (c : ℝ) : Prop :=
+  let r := fun t : ℝ => (F t).re
+  ∀ t : ℝ, c < r t ∧ c < r t ^ 2 + 2 * deriv r t ^ 2 - r t * deriv (deriv r) t
+
+end Wigner.Oval
+
+namespace Wigner.Oval
+open Set Real Filter Wigner.Fock Wigner.Strip.Chord Wigner.Strip.Interior
+open scoped Pointwise
+variable {s : ℝ} {F : ℂ → ℂ}
+
+/-- An analytic periodic profile on the open strip with positive radial and polar-curvature margins defines an actual compact strictly convex filled radial body, containing zero in its interior with exact mask and frontier. -/
+theorem generic_admissible_body (hs : 0 < s)
+    (hp : ∀ z : ℂ, |z.im| < s → F (z + 2*π) = F z)
+    (hf : DifferentiableOn ℂ F {z : ℂ | |z.im| < s})
+    (hc : GenericPolarMargin F 0) :
+    IsCompact (radialBody F) ∧ StrictConvex ℝ (radialBody F) ∧
+      (0 : ℂ) ∈ interior (radialBody F) ∧
+      HasRadialMask (radialBody F) (fun t => (F t).re) ∧
+      range (polarPoint F) = frontier (radialBody F) := by
+  sorry
+
+end Wigner.Oval
+
+namespace Wigner.Oval
+open Real MeasureTheory Set Filter Topology Metric Wigner.Fock Wigner.Strip.Interior
+open scoped ComplexConjugate NNReal
+variable {K : Set ℂ} {h : ℝ}
+
+/-- The nonnegative part of the actual real spectral supremum of compact localization minus one. -/
+def localizationExcess (hh : 0 < h) (hk : IsCompact K) : ℝ :=
+  max (sSup (spectrum ℝ (localization hh hk)) - 1) 0
+
+end Wigner.Oval
+
+namespace Wigner.Oval
+open Set Real Filter Topology MeasureTheory Wigner.Fock Wigner.Strip.Chord
+open scoped Pointwise
+
+/-- An open-strip bounded holomorphic periodic representative with real trace and positive polar radius/curvature numerator; the independent symmetry and boundary conditions are encoded by propositions. -/
+structure StripProfile (s : ℝ) (symm boundary : Prop) where
+  F : ℂ → ℂ
+  bounded : ∃ M : ℝ, ∀ z : ℂ, |z.im| < s → ‖F z‖ ≤ M
+  periodic : ∀ z : ℂ, |z.im| < s → F (z + 2*π) = F z
+  holomorphic : DifferentiableOn ℂ F {z : ℂ | |z.im| < s}
+  real_on_real : ∀ t : ℝ, (F t).im = 0
+  polar : let r := fun t : ℝ => (F t).re
+          ∀ t : ℝ, 0 < r t ∧ 0 < r t ^ 2 + 2 * deriv r t ^ 2 - r t * deriv (deriv r) t
+  half : symm → ∀ t : ℝ, F (t + (π:ℂ)) = F t
+  extend : boundary → ContinuousOn F {z : ℂ | |z.im| ≤ s}
+
+namespace StripProfile
+variable {s : ℝ} {symm boundary : Prop}
+
+/-- The actual bounded continuous function obtained by restricting the holomorphic profile to the open strip. -/
+def restriction (P : StripProfile s symm boundary) :
+    BoundedContinuousFunction {z : ℂ // |z.im| < s} ℂ :=
+  BoundedContinuousFunction.ofNormedAddCommGroup (fun z => P.F z)
+    P.holomorphic.continuousOn.domRestrict P.bounded.choose
+    (fun z => P.bounded.choose_spec z z.property)
+
+/-- The relative supremum pseudometric induced by restriction; differing representative values outside the strip do not affect distance. -/
+instance : PseudoMetricSpace (StripProfile s symm boundary) :=
+  PseudoMetricSpace.induced restriction inferInstance
+
+end StripProfile
+end Wigner.Oval
+
+namespace Wigner.Oval.StripProfile
+open Real Set Filter Topology Wigner.Fock Wigner.Strip.Chord Wigner.Strip.Interior
+variable {s : ℝ} {symm boundary : Prop}
+
+/-- The infimum of the actual real radial trace over all real angles. -/
+def minRadius (P : StripProfile s symm boundary) : ℝ :=
+  sInf (range fun t : ℝ => (P.F t).re)
+
+/-- The actual physical localization excess at h = 1 on the real dilation of the compact radial body formed from the profile. -/
+def excess (P : StripProfile s symm boundary) (hs : 0 < s) (R : ℝ) : ℝ :=
+  localizationExcess (h:=1) zero_lt_one
+    ((generic_admissible_body hs P.periodic P.holomorphic P.polar).1.smul R)
+
+/-- The normalized negative log spectral excess divided by minRadius² times R², with positive infinity assigned to zero excess. -/
+def decay (P : StripProfile s symm boundary) (hs : 0 < s) (R : ℝ) : EReal :=
+  if P.excess hs R = 0 then ⊤ else ((-log (P.excess hs R) / (P.minRadius^2 * R^2) : ℝ) : EReal)
+
+/-- The extended-real lower limit of normalized decay along scales tending to infinity within the prescribed set D. -/
+def lowerRate (P : StripProfile s symm boundary) (hs : 0 < s) (D : Set ℝ) : EReal :=
+  liminf (P.decay hs) (atTop ⊓ 𝓟 D)
+
+end Wigner.Oval.StripProfile
+
+namespace Wigner.Fock
+open Real Set
+open Wigner.Strip
+
+/-- The critical strip half-width log(2)/2. -/
+def critical : ℝ := log 2 / 2
+
+end Wigner.Fock
+
+namespace Wigner.Fock.Rate
+open Real Set Filter Topology Wigner.Strip
+variable {s x : ℝ}
+
+/-- The critical strip half-width is strictly positive. -/
+theorem crit_pos : 0 < critical := by
+  unfold critical
+  exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
+
+end Wigner.Fock.Rate
+
+namespace Wigner.Oval.StripProfile
+open Real Set Filter Topology
+variable {s : ℝ}
+
+/-- Section 8.1: for each symmetry and boundary option and positive strip half-width at most log(2)/2, arbitrarily late positive excess is dense residual Gδ and the exact-cap set is closed nowhere dense. -/
+theorem generic_spectral (symm boundary : Prop) (hs : 0 < s) (hs' : s ≤ log 2 / 2) :
+    let late := {P : StripProfile s symm boundary | ∀ N : ℝ, ∃ R, N < R ∧ 0 < R ∧
+      0 < P.excess hs R}
+    let sharp := {P : StripProfile s symm boundary | ∀ R, 0 < R → P.excess hs R = 0}
+    IsGδ late ∧ late ∈ residual (StripProfile s symm boundary) ∧ Dense late ∧
+      IsClosed sharp ∧ IsNowhereDense sharp := by
+  sorry
+
+end Wigner.Oval.StripProfile
+
+namespace Wigner.Oval.StripProfile
+open Real Set Filter Topology Wigner.Fock
+variable {s : ℝ} {symm boundary : Prop}
+
+/-- Section 8.1: each open-strip supremum pseudometric profile space, for either symmetry and boundary option, is Baire at every positive half-width. -/
+theorem baire (symm boundary : Prop) (hs : 0 < s) :
+    BaireSpace (StripProfile s symm boundary) := by
+  sorry
+
+end Wigner.Oval.StripProfile
+
+namespace Wigner.Oval.StripProfile
+open Real Set Filter Topology
+variable {s : ℝ}
+
+/-- Section 8.2: for every unbounded-above prescribed scale set, the normalized lower rate is generically strictly between zero and 2(1−exp(−2s)). -/
+theorem prescribed_rate (symm boundary : Prop)
+    (hs : 0 < s) (hs' : s ≤ log 2 / 2) (D : Set ℝ) (hD : ¬ BddAbove D) :
+    {P : StripProfile s symm boundary | 0 < P.lowerRate hs D ∧
+      P.lowerRate hs D < ((2 * (1 - exp (-2 * s)) : ℝ) : EReal)}
+      ∈ residual (StripProfile s symm boundary) := by
+  sorry
+
+end Wigner.Oval.StripProfile
+
+namespace Wigner.Oval.StripProfile
+open Real Set Filter Topology Wigner.Fock
+
+/-- Section 8.2: at critical half-width, any residual upper bound on the prescribed-set normalized lower rate is at least one. -/
+theorem residual_critical_bound (symm boundary : Prop) (D : Set ℝ) {b : ℝ}
+    (hres : {P : StripProfile critical symm boundary | P.lowerRate Rate.crit_pos D ≤ (b:EReal)}
+      ∈ residual (StripProfile critical symm boundary)) :
+    1 ≤ b := by
+  sorry
+
+end Wigner.Oval.StripProfile
+
+end

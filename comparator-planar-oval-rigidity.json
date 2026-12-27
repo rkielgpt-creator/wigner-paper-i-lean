@@ -1,0 +1,20 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarOvalRigidity",
+  "solution_module": "WignerPaperISolutionPlanarOvalRigidity",
+  "theorem_names": [
+    "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
+    "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
+    "Wigner.Oval.periodic_frontier_of_discrete_excess",
+    "WignerPaperOne.analytic_boundary_from_discrete_mass",
+    "Wigner.Oval.HasRadialMask.common_moment_estimate",
+    "Wigner.Oval.analytic_oval_exponential_equivalence",
+    "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
+    "Wigner.Oval.flat_contact_forces_excess",
+    "Wigner.Strip.Interior.point_integrable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarOvalLocalization",
+  "solution_module": "WignerPaperISolutionPlanarOvalLocalization",
+  "theorem_names": [
+    "Wigner.Oval.real_analytic_oval_localization",
+    "Wigner.Oval.real_analytic_oval_localization_smooth",
+    "Wigner.Fock.coherentV_memLp",
+    "Wigner.Fock.coherentV_parseval",
+    "Wigner.Fock.hermite_memLp",
+    "Wigner.Fock.hermite_ext",
+    "Wigner.Fock.rotated_inner",
+    "Wigner.Fock.rotated_norm",
+    "Wigner.Fock.vacuumWave_memLp",
+    "Wigner.Strip.Interior.direction_integrable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

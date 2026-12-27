@@ -1,0 +1,18 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarGeneric",
+  "solution_module": "WignerPaperISolutionPlanarGeneric",
+  "theorem_names": [
+    "Wigner.Strip.Interior.point_integrable",
+    "Wigner.Oval.generic_admissible_body",
+    "Wigner.Oval.StripProfile.generic_spectral",
+    "Wigner.Oval.StripProfile.baire",
+    "Wigner.Oval.StripProfile.prescribed_rate",
+    "Wigner.Oval.StripProfile.residual_critical_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
