@@ -1,0 +1,22 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarRatesCanonical",
+  "solution_module": "WignerPaperISolutionPlanarRatesCanonical",
+  "theorem_names": [
+    "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable",
+    "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

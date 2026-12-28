@@ -2779,22 +2779,31 @@ roots = [
 ]
 
 [[lean_lib]]
-name = "WignerPaperIChallengeQuadrics"
+name = "WignerPaperIChallengeQuadricsCore"
 
 [[lean_lib]]
-name = "WignerPaperISolutionQuadrics"
+name = "WignerPaperIPalomarQuadricsCoreDefinitions"
 
 [[lean_lib]]
-name = "WignerPaperIChallengeOpposing"
+name = "WignerPaperISolutionQuadricsCore"
 
 [[lean_lib]]
-name = "WignerPaperISolutionOpposing"
+name = "WignerPaperIChallengeQuadricsCoherent"
 
 [[lean_lib]]
-name = "WignerPaperIChallengePlanarUnbounded"
+name = "WignerPaperISolutionQuadricsCoherent"
 
 [[lean_lib]]
-name = "WignerPaperISolutionPlanarUnbounded"
+name = "WignerPaperIChallengeOpposingCanonical"
+
+[[lean_lib]]
+name = "WignerPaperISolutionOpposingCanonical"
+
+[[lean_lib]]
+name = "WignerPaperIChallengePlanarUnboundedCanonical"
+
+[[lean_lib]]
+name = "WignerPaperISolutionPlanarUnboundedCanonical"
 
 [[lean_lib]]
 name = "WignerPaperIChallengePlanarStrips"
@@ -2803,22 +2812,22 @@ name = "WignerPaperIChallengePlanarStrips"
 name = "WignerPaperISolutionPlanarStrips"
 
 [[lean_lib]]
-name = "WignerPaperIChallengePlanarRates"
+name = "WignerPaperIChallengePlanarRatesCanonical"
 
 [[lean_lib]]
-name = "WignerPaperISolutionPlanarRates"
+name = "WignerPaperISolutionPlanarRatesCanonical"
 
 [[lean_lib]]
-name = "WignerPaperIChallengePlanarWalk"
+name = "WignerPaperIChallengePlanarWalkCanonical"
 
 [[lean_lib]]
-name = "WignerPaperISolutionPlanarWalk"
+name = "WignerPaperISolutionPlanarWalkCanonical"
 
 [[lean_lib]]
-name = "WignerPaperIChallengePlanarGeneric"
+name = "WignerPaperIChallengePlanarGenericCanonical"
 
 [[lean_lib]]
-name = "WignerPaperISolutionPlanarGeneric"
+name = "WignerPaperISolutionPlanarGenericCanonical"
 
 [[lean_lib]]
 name = "WignerPaperIChallengePlanarOvalRigidity"
@@ -2827,13 +2836,13 @@ name = "WignerPaperIChallengePlanarOvalRigidity"
 name = "WignerPaperISolutionPlanarOvalRigidity"
 
 [[lean_lib]]
-name = "WignerPaperIChallengePlanarOvalLocalization"
+name = "WignerPaperIChallengePlanarOvalLocalizationCanonical"
 
 [[lean_lib]]
-name = "WignerPaperISolutionPlanarOvalLocalization"
+name = "WignerPaperISolutionPlanarOvalLocalizationCanonical"
 
 [[lean_lib]]
-name = "WignerPaperIChallengeAnalytic"
+name = "WignerPaperIChallengeAnalyticCanonical"
 
 [[lean_lib]]
-name = "WignerPaperISolutionAnalytic"
+name = "WignerPaperISolutionAnalyticCanonical"

@@ -2,7 +2,7 @@ module
 public import Mathlib
 
 /-!
-# Sharp Wigner bounds: generic strip profiles, Section 8
+# Sharp Wigner bounds: canonical generic strip profiles, Section 8
 The actual open-strip profile spaces with their induced supremum pseudometric,
 physical localization excess, and extended-real normalized lower rate. The two
 actual geometry and integrability formation theorems are explicit auxiliary targets.
@@ -11,16 +11,16 @@ actual geometry and integrability formation theorems are explicit auxiliary targ
 @[expose] public section
 noncomputable section
 
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
 
 /-- The physical complex Hilbert space L²(ℝ) with Lebesgue measure. -/
 abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 open Real Complex MeasureTheory
 open scoped ComplexConjugate
 
@@ -31,11 +31,14 @@ def oscillation (h p y : ℝ) : ℂ := Complex.exp (-((p*y/h : ℝ) : ℂ) * I)
 theorem oscillation_norm (h p y : ℝ) : ‖oscillation h p y‖ = 1 := by
   simp [oscillation, Complex.norm_exp]
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
 
 /-- The displaced parity action on functions: conjugated oscillatory phase times reflection x ↦ 2q−x. -/
 def parityWave (h q p : ℝ) (g : ℝ → ℂ) (x : ℝ) : ℂ :=
@@ -61,12 +64,12 @@ def parityLp (h q p : ℝ) (g : WaveSpace) : WaveSpace :=
   (parityWave_memLp h q p (Lp.memLp g)).toLp _
 
 /-- The chosen L² representative agrees almost everywhere with the explicit parity function. -/
-private theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
+theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
     ⇑(parityLp h q p g) =ᵐ[volume] parityWave h q p g :=
   (parityWave_memLp h q p (Lp.memLp g)).coeFn_toLp
 
 /-- Reflection about q preserves almost-everywhere equality. -/
-private theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
+theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
     ∀ᵐ x : ℝ, f (2*q-x) = g (2*q-x) :=
   (Measure.measurePreserving_sub_left volume (2*q)).quasiMeasurePreserving.ae_eq_comp he
 
@@ -96,11 +99,15 @@ def parityIsometry (h q p : ℝ) : WaveSpace →ₗᵢ[ℂ] WaveSpace where
     exact (le_antisymm (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.le))
       (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.ge))).trans (Lp.norm_compMeasurePreserving g T)
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
+open WignerPaperIPalomar.PlanarGeneric.Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+attribute [-instance] Complex.instFiniteDimensionalReal
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
   (hM : ∀ t, ‖A t‖ ≤ M)
@@ -140,11 +147,15 @@ def weakIntegral : WaveSpace →L[ℂ] WaveSpace :=
     ((weakForm hi).mkContinuous₂ (μ.real Set.univ * M)
       (fun g f => weak_integral_bound hM f g)))
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
+open WignerPaperIPalomar.PlanarGeneric.Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+attribute [-instance] Complex.instFiniteDimensionalReal
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
   (hM : ∀ t, ‖A t‖ ≤ M)
@@ -154,11 +165,15 @@ variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
 def pointOperator (h : ℝ) (z : ℂ) : WaveSpace →L[ℂ] WaveSpace :=
   ((π : ℂ) * h)⁻¹ • (parityIsometry h z.re z.im).toContinuousLinearMap
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
+open WignerPaperIPalomar.PlanarGeneric.Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+attribute [-instance] Complex.instFiniteDimensionalReal
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
   (hM : ∀ t, ‖A t‖ ≤ M)
@@ -187,53 +202,54 @@ def localization : WaveSpace →L[ℂ] WaveSpace :=
     isFiniteMeasure_restrict.mpr hk.measure_lt_top.ne
   weakIntegral (point_norm hh) (point_integrable hh hk)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 
 section
-open Wigner.Fock
-namespace Wigner.Strip.Chord
+open WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 
 /-- The real radial boundary point at angle θ: the real trace of f multiplied by the unit-circle point. -/
 def polarPoint (f : ℂ → ℂ) (θ : ℝ) : ℂ :=
   ((f θ).re : ℂ) * circleMap 0 1 θ
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 end
 
 section
 open Set Metric
-namespace Wigner.Strip.Chord
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 
 /-- The filled planar polar set containing every radial segment from zero to the specified polar boundary point. -/
 def radialBody (f : ℂ → ℂ) : Set ℂ :=
   {z | ∃ θ : ℝ, ∃ u ∈ Icc (0 : ℝ) 1, z = (u : ℂ) * polarPoint f θ}
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 end
 
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarGeneric.Wigner.Fock WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 open scoped Pointwise
 
 /-- A nonnegative radial function exactly describes membership on every positive-radius ray; the zero-radius pole is excluded from the membership equivalence. -/
 def HasRadialMask (K : Set ℂ) (r : ℝ → ℝ) : Prop :=
   (∀ t, 0 ≤ r t) ∧ ∀ t x : ℝ, 0 < x → (circleMap 0 x t ∈ K ↔ x ≤ r t)
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
 
-namespace Wigner.Oval
-open Real Set Filter Metric Wigner.Strip.Chord
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
+open Real Set Filter Metric WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 
 /-- A common strict lower margin for both the real radial trace and its actual polar curvature numerator. -/
 def GenericPolarMargin (F : ℂ → ℂ) (c : ℝ) : Prop :=
   let r := fun t : ℝ => (F t).re
   ∀ t : ℝ, c < r t ∧ c < r t ^ 2 + 2 * deriv r t ^ 2 - r t * deriv (deriv r) t
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
 
-namespace Wigner.Oval
-open Set Real Filter Wigner.Fock Wigner.Strip.Chord Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
+open Set Real Filter WignerPaperIPalomar.PlanarGeneric.Wigner.Fock WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 open scoped Pointwise
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
 variable {s : ℝ} {F : ℂ → ℂ}
 
 /-- An analytic periodic profile on the open strip with positive radial and polar-curvature margins defines an actual compact strictly convex filled radial body, containing zero in its interior with exact mask and frontier. -/
@@ -247,10 +263,10 @@ theorem generic_admissible_body (hs : 0 < s)
       range (polarPoint F) = frontier (radialBody F) := by
   sorry
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
 
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Metric Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
+open Real MeasureTheory Set Filter Topology Metric WignerPaperIPalomar.PlanarGeneric.Wigner.Fock WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 open scoped ComplexConjugate NNReal
 variable {K : Set ℂ} {h : ℝ}
 
@@ -258,10 +274,10 @@ variable {K : Set ℂ} {h : ℝ}
 def localizationExcess (hh : 0 < h) (hk : IsCompact K) : ℝ :=
   max (sSup (spectrum ℝ (localization hh hk)) - 1) 0
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
 
-namespace Wigner.Oval
-open Set Real Filter Topology MeasureTheory Wigner.Fock Wigner.Strip.Chord
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
+open Set Real Filter Topology MeasureTheory WignerPaperIPalomar.PlanarGeneric.Wigner.Fock WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord
 open scoped Pointwise
 
 /-- An open-strip bounded holomorphic periodic representative with real trace and positive polar radius/curvature numerator; the independent symmetry and boundary conditions are encoded by propositions. -/
@@ -291,10 +307,10 @@ instance : PseudoMetricSpace (StripProfile s symm boundary) :=
   PseudoMetricSpace.induced restriction inferInstance
 
 end StripProfile
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval
 
-namespace Wigner.Oval.StripProfile
-open Real Set Filter Topology Wigner.Fock Wigner.Strip.Chord Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
+open Real Set Filter Topology WignerPaperIPalomar.PlanarGeneric.Wigner.Fock WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Chord WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior
 variable {s : ℝ} {symm boundary : Prop}
 
 /-- The infimum of the actual real radial trace over all real angles. -/
@@ -314,19 +330,19 @@ def decay (P : StripProfile s symm boundary) (hs : 0 < s) (R : ℝ) : EReal :=
 def lowerRate (P : StripProfile s symm boundary) (hs : 0 < s) (D : Set ℝ) : EReal :=
   liminf (P.decay hs) (atTop ⊓ 𝓟 D)
 
-end Wigner.Oval.StripProfile
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 open Real Set
-open Wigner.Strip
+open WignerPaperIPalomar.PlanarGeneric.Wigner.Strip
 
 /-- The critical strip half-width log(2)/2. -/
 def critical : ℝ := log 2 / 2
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 
-namespace Wigner.Fock.Rate
-open Real Set Filter Topology Wigner.Strip
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Fock.Rate
+open Real Set Filter Topology WignerPaperIPalomar.PlanarGeneric.Wigner.Strip
 variable {s x : ℝ}
 
 /-- The critical strip half-width is strictly positive. -/
@@ -334,9 +350,9 @@ theorem crit_pos : 0 < critical := by
   unfold critical
   exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
 
-end Wigner.Fock.Rate
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Fock.Rate
 
-namespace Wigner.Oval.StripProfile
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 open Real Set Filter Topology
 variable {s : ℝ}
 
@@ -349,10 +365,10 @@ theorem generic_spectral (symm boundary : Prop) (hs : 0 < s) (hs' : s ≤ log 2 
       IsClosed sharp ∧ IsNowhereDense sharp := by
   sorry
 
-end Wigner.Oval.StripProfile
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 
-namespace Wigner.Oval.StripProfile
-open Real Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
+open Real Set Filter Topology WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 variable {s : ℝ} {symm boundary : Prop}
 
 /-- Section 8.1: each open-strip supremum pseudometric profile space, for either symmetry and boundary option, is Baire at every positive half-width. -/
@@ -360,9 +376,9 @@ theorem baire (symm boundary : Prop) (hs : 0 < s) :
     BaireSpace (StripProfile s symm boundary) := by
   sorry
 
-end Wigner.Oval.StripProfile
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 
-namespace Wigner.Oval.StripProfile
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 open Real Set Filter Topology
 variable {s : ℝ}
 
@@ -374,10 +390,10 @@ theorem prescribed_rate (symm boundary : Prop)
       ∈ residual (StripProfile s symm boundary) := by
   sorry
 
-end Wigner.Oval.StripProfile
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 
-namespace Wigner.Oval.StripProfile
-open Real Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
+open Real Set Filter Topology WignerPaperIPalomar.PlanarGeneric.Wigner.Fock
 
 /-- Section 8.2: at critical half-width, any residual upper bound on the prescribed-set normalized lower rate is at least one. -/
 theorem residual_critical_bound (symm boundary : Prop) (D : Set ℝ) {b : ℝ}
@@ -386,6 +402,6 @@ theorem residual_critical_bound (symm boundary : Prop) (D : Set ℝ) {b : ℝ}
     1 ≤ b := by
   sorry
 
-end Wigner.Oval.StripProfile
+end WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile
 
 end

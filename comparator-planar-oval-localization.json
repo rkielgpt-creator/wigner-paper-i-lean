@@ -1,17 +1,17 @@
 {
-  "challenge_module": "WignerPaperIChallengePlanarOvalLocalization",
-  "solution_module": "WignerPaperISolutionPlanarOvalLocalization",
+  "challenge_module": "WignerPaperIChallengePlanarOvalLocalizationCanonical",
+  "solution_module": "WignerPaperISolutionPlanarOvalLocalizationCanonical",
   "theorem_names": [
-    "Wigner.Oval.real_analytic_oval_localization",
-    "Wigner.Oval.real_analytic_oval_localization_smooth",
-    "Wigner.Fock.coherentV_memLp",
-    "Wigner.Fock.coherentV_parseval",
-    "Wigner.Fock.hermite_memLp",
-    "Wigner.Fock.hermite_ext",
-    "Wigner.Fock.rotated_inner",
-    "Wigner.Fock.rotated_norm",
-    "Wigner.Fock.vacuumWave_memLp",
-    "Wigner.Strip.Interior.direction_integrable"
+    "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization",
+    "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth",
+    "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp",
+    "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval",
+    "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp",
+    "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext",
+    "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner",
+    "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm",
+    "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp",
+    "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable"
   ],
   "permitted_axioms": [
     "propext",

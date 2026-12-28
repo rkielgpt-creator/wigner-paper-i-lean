@@ -1,0 +1,25 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarUnboundedCanonical",
+  "solution_module": "WignerPaperISolutionPlanarUnboundedCanonical",
+  "theorem_names": [
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable",
+    "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

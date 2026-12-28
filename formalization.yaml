@@ -7,29 +7,38 @@ project:
     Lean formalization of Paper I and its supplement on the Weyl quantization
     of convex-region indicators in phase space. For anisotropic ellipsoids it
     establishes the exact operator norm as the distribution function of a sum
-    of independent exponentials and identifies the squeezed Gaussian
-    extremizers up to phase. Convex quadratic sublevels give contractions.
-    For a fixed number of Poisson-commuting convex quadratic cuts, Boolean
-    combinations satisfy bounds depending on the number of cuts, not the
-    signal dimension; in dimensions at least five, many commuting ellipsoids
-    near a ball can give arbitrarily large positive Wigner integrals. For two
-    fixed opposing shears of a ball it proves a uniform norm bound under
-    dilation in signal dimensions one through four and unbounded upper
-    spectral edge along a sequence of dilations in dimensions at least five.
-    In the plane, an unbounded convex region with interior satisfies the
-    upper spectral bound one at a single dilation if and only if it is a
-    convex quadratic sublevel up to null boundary; otherwise the spectral
-    subspace above one is infinite dimensional at every dilation. Bounded
-    nonelliptic ovals can satisfy the upper bound at every dilation. Near
-    the disk the holomorphic angular-strip threshold is log(2)/2, with
-    the optimal uniform exponential excess-decay rate at and below the
-    threshold and recurrent violations for residual sets of profiles
-    along prescribed unbounded sets of dilations. For an individual
-    planar convex body, exponential decay of the spectral excess in the
+    of independent exponentials and identifies the normalized squeezed
+    Gaussian extremizers up to phase. Convex quadratic sublevels give
+    contractions. For a fixed number of Poisson-commuting convex quadratic
+    cuts, Boolean combinations satisfy bounds depending on the number of
+    cuts, not the signal dimension; in dimensions at least five, many
+    commuting ellipsoids near a ball can give arbitrarily large positive
+    Wigner integrals. For the intersection of two opposing shears of a ball
+    with any fixed positive shear parameter, it proves a uniform norm bound
+    for all positive levels in
+    signal dimensions one through four and an unbounded upper spectral edge
+    along a sequence of dilations in dimensions at least five. In the plane,
+    an unbounded convex region with interior satisfies the upper spectral
+    bound one at a single dilation if and only if it agrees almost everywhere
+    with an affine symplectic unbounded convex quadratic-sublevel model;
+    otherwise the spectral subspace above one is infinite dimensional at
+    every dilation. Bounded nonelliptic ovals can satisfy the upper bound at
+    every dilation. The holomorphic angular-strip stability threshold is
+    log(2)/2. Above the critical width, sufficiently near-disk profiles in
+    the stated class satisfy the uniform all-scale bound. For each positive
+    strip width at or below the critical width, a uniform exponential
+    excess-decay bound for all R >= 1 on some sufficiently small disk
+    neighborhood in the stated analytic strip class exists exactly for
+    positive rates strictly below the sharp threshold; equality fails.
+    The neighborhood and constant may depend on the strip width and rate.
+    For each such positive strip width and each admissible profile class,
+    profiles with recurrent violations along each prescribed unbounded set
+    of dilations form a residual set that may depend on that dilation set. For a compact planar convex
+    body with interior, exponential decay of the spectral excess in the
     squared dilation characterizes a real-analytic boundary with strictly
     positive curvature; sampling one arithmetic progression of squared
     dilations suffices. The project also formalizes the sharp quantitative
-    converse near the disk, the countable walk tests for the exact bound,
+    converse near the disk, countable walk tests for the exact bound,
     and the supplement's cancellation and physical Weyl-operator estimates.
   authors:
     - "Ryan Kielhorn"
@@ -199,14 +208,20 @@ classification:
 status:
   scope: >-
     Substantive formalization of the 33 numbered article results and
-    15 supplement results. The ten independent Challenge/Solution pairs
-    collectively select their genuine principal statements and necessary
-    explicit theorem targets for proof-dependent definition formation.
+    15 supplement results. The eleven independent Challenge/Solution pairs
+    select 103 distinct principal native theorems and 30 formation target
+    occurrences representing 25 distinct native support theorems from which
+    genuine literal definitions are formed. The 133 configured canonical
+    theorem names correspond to 128 distinct native theorem names.
     The original published proof archive has 2766 distinct project modules,
     with trust-zero Lean kernel replay and no excluded declarations.
-    Its proof sources have been preserved byte-for-byte in Proofs/.
-    Deliberate theorem placeholders occur only in the new Challenge
-    statements and are not unresolved proof-development sorries.
+    Its native proof sources are preserved byte-for-byte in Proofs/.
+    The reported sorry counts apply to the proved native and Solution
+    sources. All 133 intentional theorem placeholders occur in the independent
+    Challenge interfaces, including explicit formation propositions used by
+    genuine definitions. They are not unresolved proof-development obligations
+    in the proved native or Solution source. No definition body is replaced
+    directly by a proof placeholder.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -214,13 +229,22 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   verification_status: >-
-    Original published Lean verification and mapped theorem audit are
-    documented in the version-2 archive and described in README.md.
-    The separately assembled independent Challenge/Solution configurations
-    require their own complete authentic Comparator, Lean kernel and
-    independent second-kernel mechanical preflight. No Palomar
-    verification, editorial review, registration, or new package
-    preflight success is claimed here.
+    Original published Lean verification and the historical mapped name
+    audit are documented in the version-2 archive and described in README.md.
+    The eleven selected canonical configurations each passed separate
+    preparatory full stock statement and recursive dependency comparison,
+    ordered canonical and corresponding native named axiom audits using only
+    propext, Classical.choice and Quot.sound, genuine direct references to
+    the proved native theorems, and a fresh default Lean kernel check.
+    There are 133 configured canonical theorem slots and 133 corresponding
+    native audit slots, 266 ordered audit occurrences rather than 266
+    distinct new results. This is separate from the historical full native
+    replay, not a new replay of the 2766 original modules as a single build.
+    Nonfatal warnings and intentional Challenge proof-placeholder diagnostics
+    occurred; warning-free execution is not claimed. The official complete
+    Palomar mechanical preflight, including the independent second kernel,
+    editorial review and registry registration remain separate, and their
+    successful completion is not asserted by this source package.
 
 automation:
   methods:
@@ -259,13 +283,18 @@ fidelity:
     scope as explained in the published proof guide. Lean's inner product
     is linear in the second argument, and the planar dilation parameter R
     corresponds to semiclassical h=R^(-2). The reorganized project uses
-    the same original proof module names and bytes, with identical duplicate
-    source occurrences removed. Challenge declarations have independent
-    statement files, genuine definitions, original hypotheses and explicitly
-    selected theorem placeholders; Solutions import the actual proved
-    modules and never import the Challenges. Some original proof routes
-    differ from the manuscript presentation. The article-to-Lean mapping
-    and the new standalone Comparator comparison remain subject to review.
+    the same original native proof module names and bytes, with identical
+    duplicate source occurrences removed. Challenge declarations have
+    independent statement files, genuine definitions, original hypotheses
+    and explicitly selected theorem placeholders; Solutions import actual
+    proved native modules and never import the Challenges. The eleven
+    separately prepared adapters independently restate the selected native
+    mathematics in descriptive canonical namespaces, using literal
+    definitions and necessary genuine formation assertions. The Solution
+    sources use genuine proof transports from the original native theorems.
+    Some original proof routes differ from the manuscript presentation.
+    Article-to-Lean correspondence and the standalone verification are
+    distinct from human mathematical review and official registry review.
 
 review:
   status: "agent-reviewed"
@@ -273,11 +302,12 @@ review:
     - "Independent OpenAI GPT agent reviews"
   notes: >-
     The published paper reports cross-agent mathematical, prior-work and
-    Lean verification checks, and the standalone candidate statements and
-    proof-module provenance have been subjected to independent static
-    source-fidelity reviews. This is not human peer review, and neither
-    this status nor the historical kernel replay is a claim of Palomar
-    mechanical or editorial acceptance.
+    Lean verification checks. Separately prepared standalone interfaces,
+    native source provenance and the applicable preparatory verification
+    evidence were reviewed by non-author OpenAI GPT agents within the
+    project. This is not human peer review. Neither that status nor the
+    historical native replay is a claim of official Palomar mechanical or
+    editorial acceptance.
 
 alignment:
   publication: "doi:10.5281/zenodo.25699257"
@@ -285,48 +315,202 @@ alignment:
   published_source_path_map: "docs/source-map.tsv"
   note: >-
     The numbered statement index covers the 48 article and supplement
-    results. The historical mapped audit includes 264 distinct names.
-    The ten new comparator configurations collectively select 103 distinct
-    principal theorems and 25 distinct actual formation theorems, with
-    133 target occurrences (128 distinct), plus the ordinary genuine
-    HasContactGraph definition within a statement dependency. They do not
-    independently compare every original proof-guide support declaration.
-    All configurations describe the same substantive project.
+    results, with 264 distinct historically mapped names. The eleven
+    comparator configurations select 103 distinct original native
+    principal theorems within this numbered-statement map and 30
+    formation target occurrences representing 25 distinct native support
+    theorem names outside that map. The 133 configured canonical names
+    are distinct across the eleven namespaces and correspond to 128
+    distinct native theorem names. They are formal interface targets, not
+    a count of new mathematical results. The ordinary genuine
+    HasContactGraph definition remains a statement dependency rather than
+    a comparator theorem. The native-to-canonical correspondence is
+    listed below and in docs/PalomarCoverage.json. The configurations do
+    not individually compare every original proof-guide support declaration;
+    they are parts of the same substantive project.
   comparator_families:
-    - config: "comparator-quadrics.json"
-      source_labels: ["paper 2.1","paper 2.2","paper 2.3","paper 2.4","paper 2.5","paper 2.7","paper 2.8","paper 2.9","paper 2.10","supplement 1.1","supplement 1.2","supplement 1.3","supplement 1.4","supplement 1.5","supplement 2.1","supplement 2.2"]
-      principal_theorems: 25
+    - config: "comparator-quadrics-core.json"
+      source_labels: ["paper 2.1","paper 2.2","paper 2.3","paper 2.4","paper 2.5","paper 2.7","paper 2.9","supplement 1.1","supplement 1.2","supplement 1.3","supplement 1.4","supplement 1.5","supplement 2.2"]
+      principal_theorems: 23
+      auxiliary_formation_theorems: 0
+      scope: >-
+        Ellipsoid norm and Gaussian equality case, positive-semidefinite affine
+        quadratic bounded extension and sharpness, finite-list all-pass response,
+        determinant and clock identities, and strict excited-mode dominance.
+        Also covers arbitrary Boolean combinations of compatible affine PSD
+        quadratic cuts, their simultaneous normal form, scalar and finite box
+        estimates, exceptional radial estimates and small columns, and the
+        commuting bulk lemma and its profile formula. The canonical statements
+        preserve the original hypotheses and mathematical meanings; the Solution
+        source explicitly transports the genuine native proofs.
+      formation_targets: []
+      native_target_map:
+        - native: "Flandrin.unit_ellipsoid_of_frame"
+          canonical: "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame"
+        - native: "Flandrin.unit_ellipsoid_of_posDef"
+          canonical: "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef"
+        - native: "Flandrin.psd_unique_bounded_extension"
+          canonical: "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension"
+        - native: "Flandrin.ellipsoid_class_sharp_fixed_dimension"
+          canonical: "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension"
+        - native: "Flandrin.vacuumMass_tendsto_one"
+          canonical: "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one"
+        - native: "Flandrin.allpass_proposition"
+          canonical: "WignerPaperIPalomar.Quadrics.allpass_proposition"
+        - native: "Flandrin.clock_orientation_sign"
+          canonical: "WignerPaperIPalomar.Quadrics.clock_orientation_sign"
+        - native: "Flandrin.clock_deletion_lemma"
+          canonical: "WignerPaperIPalomar.Quadrics.clock_deletion_lemma"
+        - native: "Flandrin.clock_deletion_empty"
+          canonical: "WignerPaperIPalomar.Quadrics.clock_deletion_empty"
+        - native: "Flandrin.ordered_parity_ratio"
+          canonical: "WignerPaperIPalomar.Quadrics.ordered_parity_ratio"
+        - native: "Flandrin.ordered_chamber_normalization"
+          canonical: "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization"
+        - native: "Flandrin.ordered_clock_density"
+          canonical: "WignerPaperIPalomar.Quadrics.ordered_clock_density"
+        - native: "Flandrin.mode_dominance_lemma"
+          canonical: "WignerPaperIPalomar.Quadrics.mode_dominance_lemma"
+        - native: "Flandrin.FixedCount.commuting_boolean_sublevels"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels"
+        - native: "Flandrin.FixedCount.fc_normal"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal"
+        - native: "Flandrin.FixedCount.scalar_estimate"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate"
+        - native: "Flandrin.FixedCount.Difference.normal_estimate"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate"
+        - native: "WignerPaperIFixedEuler.fc_finite"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite"
+        - native: "Flandrin.FixedCount.Oscillator.fc_box"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box"
+        - native: "Flandrin.FixedCount.Radial.exceptional_bound"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound"
+        - native: "Flandrin.FixedCount.Oscillation.box_small_columns"
+          canonical: "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns"
+        - native: "Flandrin.commuting_bulk_lemma"
+          canonical: "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma"
+        - native: "Flandrin.bulk_profile_formula"
+          canonical: "WignerPaperIPalomar.Quadrics.bulk_profile_formula"
+    - config: "comparator-quadrics-coherent.json"
+      source_labels: ["paper 2.8","paper 2.10","supplement 2.1"]
+      principal_theorems: 2
       auxiliary_formation_theorems: 3
       scope: >-
-        Ellipsoid norm and Gaussian equality case, positive-semidefinite affine quadratic bounded extension and sharpness, finite-list all-pass response with repeated positive rates, determinant and clock identities, strict excited-mode dominance and physical compression. Also covers arbitrary Boolean combinations of compatible affine PSD quadratic cuts, simultaneous normal form, scalar and finite box estimates, exceptional radial estimates and small columns, and near-ball many-commuting-cut divergence in each fixed dimension at least five. The three formation theorems supply true packet and Gaussian L² membership and existence of the Bargmann isometry used by the literal definitions.
+        Physical ellipsoid compression and many-commuting-cut near-ball divergence
+        in each fixed dimension at least five. The three formation theorems
+        certify actual packet and Gaussian L² membership and existence of the
+        Bargmann isometry used by the literal definitions. The canonical
+        statements preserve the original hypotheses and mathematical meanings;
+        the Solution source explicitly transports the genuine native proofs.
       formation_targets:
-        - "Flandrin.packetVec_memLp"
-        - "Flandrin.gamma_mem"
-        - "Flandrin.exists_bargmann"
-    - config: "comparator-opposing.json"
+        - "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp"
+        - "WignerPaperIPalomar.QuadricsCoherent.gamma_mem"
+        - "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann"
+      native_target_map:
+        - native: "Flandrin.ellipsoid_compression_lemma"
+          canonical: "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma"
+        - native: "Flandrin.commuting_cut_spectrum"
+          canonical: "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum"
+        - native: "Flandrin.packetVec_memLp"
+          canonical: "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp"
+        - native: "Flandrin.gamma_mem"
+          canonical: "WignerPaperIPalomar.QuadricsCoherent.gamma_mem"
+        - native: "Flandrin.exists_bargmann"
+          canonical: "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann"
+    - config: "comparator-opposing-canonical.json"
       source_labels: ["paper 2.11","supplement 3.1","supplement 3.2","supplement 4.1","supplement 6.1","supplement 6.2","supplement 6.3"]
       principal_theorems: 13
       auxiliary_formation_theorems: 7
       scope: >-
         The fixed opposing-shear divergence and strict noncommuting constituent cut operators, exact intersection pairing, uniform norm bound in dimensions one through four, full caustic integral bound, temporal stationary-phase rough/sharp/perturbation/packet estimates and quadratic-cutoff Fourier decay. The seven formation theorems certify actual damped-symbol/indicator integrability and additivity, scalar linearity and boundedness of the weighted physical form used to define the operator; no stand-in bounded operator is assumed.
       formation_targets:
-        - "Flandrin.InverseCutoff.weightedForm_bound"
-        - "Flandrin.InverseCutoff.weightedForm_addL"
-        - "Flandrin.InverseCutoff.weightedForm_addR"
-        - "Flandrin.InverseCutoff.weightedForm_smulL"
-        - "Flandrin.InverseCutoff.weightedForm_smulR"
-        - "Flandrin.InverseCutoff.dampedShearSymbol_integrable"
-        - "Flandrin.InverseCutoff.paperIndicator_integrable"
-    - config: "comparator-planar-unbounded.json"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable"
+        - "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable"
+      native_target_map:
+        - native: "Flandrin.opposing_spectrum_large_level"
+          canonical: "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level"
+        - native: "Flandrin.opposing_operator_noncommutation"
+          canonical: "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation"
+        - native: "Flandrin.InverseCutoff.opposingIntersection_eq"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq"
+        - native: "Flandrin.InverseCutoff.uniform_opposing_intersection"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection"
+        - native: "Flandrin.InverseCutoff.uniform_opposing_upper"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper"
+        - native: "Flandrin.InverseCutoff.uniform_caustic_integral"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral"
+        - native: "Flandrin.OpposingTemporal.Stationary.Local.first"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first"
+        - native: "Flandrin.OpposingTemporal.Stationary.Local.unit"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit"
+        - native: "Flandrin.OpposingTemporal.Stationary.Local.scaled"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled"
+        - native: "Flandrin.OpposingTemporal.Stationary.Local.perturbation"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation"
+        - native: "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet"
+        - native: "Flandrin.OpposingCutoff.quadratic_cutoff"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff"
+        - native: "Flandrin.OpposingCutoff.packet_fourier"
+          canonical: "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier"
+        - native: "Flandrin.InverseCutoff.weightedForm_bound"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound"
+        - native: "Flandrin.InverseCutoff.weightedForm_addL"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL"
+        - native: "Flandrin.InverseCutoff.weightedForm_addR"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR"
+        - native: "Flandrin.InverseCutoff.weightedForm_smulL"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL"
+        - native: "Flandrin.InverseCutoff.weightedForm_smulR"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR"
+        - native: "Flandrin.InverseCutoff.dampedShearSymbol_integrable"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable"
+        - native: "Flandrin.InverseCutoff.paperIndicator_integrable"
+          canonical: "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable"
+    - config: "comparator-planar-unbounded-canonical.json"
       source_labels: ["paper 3.1","paper 3.2","paper 3.3","paper 3.4","paper 3.5","paper 3.6","paper 3.7"]
       principal_theorems: 11
       auxiliary_formation_theorems: 3
       scope: >-
         The unbounded planar form and operator alternative, uniform convex Wigner estimate, finite-index characterization for every continuous real graph without growth hypotheses, common local Gaussian continuation, real entire extension, half-plane Gram negative-eigenvalue count, amplification on an injective finite carrier, and proper-interval/finite-endpoint exclusion. The three formation theorems supply exact Wigner L² swap symmetry, plane integrability and the inner product identity used in the physical form construction.
       formation_targets:
-        - "Wigner.Fock.wignerLp_swap"
-        - "Wigner.Fock.plane_wigner_integrable"
-        - "Wigner.Fock.wignerLp_inner"
+        - "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap"
+        - "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable"
+        - "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner"
+      native_target_map:
+        - native: "Wigner.PaperOneSpectral.unbounded_form_alternative"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative"
+        - native: "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot"
+        - native: "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot"
+        - native: "Wigner.NegativeCorrection.graph_index_iff"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff"
+        - native: "Wigner.NegativeCorrection.graph_index_dichotomy"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy"
+        - native: "Wigner.NegativeCorrection.gaussian_local_continuation"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation"
+        - native: "Wigner.NegativeCorrection.finite_index_entire"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire"
+        - native: "Wigner.NegativeCorrection.halfplaneGram_negative_count"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count"
+        - native: "Wigner.NegativeCorrection.carrier_amplification_distinct"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct"
+        - native: "Wigner.NegativeCorrection.proper_interval_exclusion"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion"
+        - native: "Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+        - native: "Wigner.Fock.wignerLp_swap"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap"
+        - native: "Wigner.Fock.plane_wigner_integrable"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable"
+        - native: "Wigner.Fock.wignerLp_inner"
+          canonical: "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner"
     - config: "comparator-planar-strips.json"
       source_labels: ["paper 5.1","paper 5.2","paper 5.3","paper 5.4","paper 5.5"]
       principal_theorems: 14
@@ -334,17 +518,71 @@ alignment:
       scope: >-
         The sharp holomorphic angular-strip stability threshold, both critical and subcritical symmetric endpoint examples, all-dilation shear and fourth-harmonic nonelliptic examples, common joint chord continuation and quantitative errors, uniform Hermite tails and variational comparison including the local slope, cost approximation and critical equality. The formation target is actual point-operator matrix-coefficient integrability for the bounded weak localization definition.
       formation_targets:
-        - "Wigner.Strip.Interior.point_integrable"
-    - config: "comparator-planar-rates.json"
+        - "WignerPaperIPalomar.PlanarStrips.Strip.Interior.point_integrable"
+      native_target_map:
+        - native: "Wigner.Strip.strip_spectral_examples"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.strip_spectral_examples"
+        - native: "Wigner.Strip.Chord.positive_strip"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip"
+        - native: "Wigner.Strip.Endpoint.strip_endpoint"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.strip_endpoint"
+        - native: "Wigner.Strip.Endpoint.symmetric_examples"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.symmetric_examples"
+        - native: "Wigner.Strip.strip_examples_spectral_gap"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_spectral_gap"
+        - native: "Wigner.Strip.strip_examples_wigner"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_wigner"
+        - native: "Wigner.Shear.not_affine_disk"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Shear.not_affine_disk"
+        - native: "Wigner.Strip.Fourth.not_ellipse"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Fourth.not_ellipse"
+        - native: "Wigner.Strip.Chord.chord_continuation"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Chord.chord_continuation"
+        - native: "Wigner.Fock.hermite_tail"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Fock.hermite_tail"
+        - native: "Wigner.Strip.Decay.action_gap"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Decay.action_gap"
+        - native: "Wigner.Strip.Decay.local_slope_of_tangent"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Decay.local_slope_of_tangent"
+        - native: "Wigner.Fock.cost_approachable"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Fock.cost_approachable"
+        - native: "Wigner.Fock.critical_eq"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Fock.critical_eq"
+        - native: "Wigner.Strip.Interior.point_integrable"
+          canonical: "WignerPaperIPalomar.PlanarStrips.Strip.Interior.point_integrable"
+    - config: "comparator-planar-rates-canonical.json"
       source_labels: ["paper 5.6"]
       principal_theorems: 8
       auxiliary_formation_theorems: 3
       scope: >-
         The sharp uniform excess-decay exponent for every positive strip width through the critical width, uniformity exactly below the sharp positive rate, obstructions including equality and eventual subcritical examples, and the two limiting asymptotics of the exponent at zero and at the critical width. Formation theorems establish the actual sharp crossing, integrability for weak localization and genuine admissible compact convex radial-body geometry.
       formation_targets:
-        - "Wigner.Fock.Rate.sharp_crossing"
-        - "Wigner.Strip.Interior.point_integrable"
-        - "Wigner.Oval.generic_admissible_body"
+        - "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing"
+        - "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable"
+        - "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body"
+      native_target_map:
+        - native: "Wigner.Oval.StripProfile.best_uniform_exponent"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent"
+        - native: "Wigner.Oval.StripProfile.uniform_strip_estimate_iff"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff"
+        - native: "Wigner.Oval.StripProfile.sharp_no_uniform_rate"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate"
+        - native: "Wigner.Oval.StripProfile.eventual_subcritical_examples"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples"
+        - native: "Wigner.Fock.Rate.rateCubic_unique_asym_dot"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot"
+        - native: "Wigner.Fock.Rate.rateRho_spec_asym_dot"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot"
+        - native: "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot"
+        - native: "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+        - native: "Wigner.Fock.Rate.sharp_crossing"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing"
+        - native: "Wigner.Strip.Interior.point_integrable"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable"
+        - native: "Wigner.Oval.generic_admissible_body"
+          canonical: "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body"
     - config: "comparator-planar-oval-rigidity.json"
       source_labels: ["paper 6.1","paper 6.2","paper 6.3","paper 7.1","paper 7.2"]
       principal_theorems: 8
@@ -352,9 +590,28 @@ alignment:
       scope: >-
         Sharp near-disk quantitative converse and optimality, eventual discrete-excess control on a squared arithmetic progression yielding a regular periodic analytic frontier, common radial moment and analytic boundary-trace estimate, global analytic positive-curvature equivalence including prescribed progression, and positive excess from a finite-order flat contact at all sufficiently large dilations. The original HasContactGraph is an ordinary genuine definition, not a type-only comparison target. Actual point integrability is the single formation theorem.
       formation_targets:
-        - "Wigner.Strip.Interior.point_integrable"
+        - "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable"
       ordinary_definitions:
-        - "Wigner.Oval.HasContactGraph"
+        - "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasContactGraph"
+      native_target_map:
+        - native: "Wigner.Oval.BoundaryQuotient.near_disk_power_iff"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff"
+        - native: "Wigner.Oval.BoundaryQuotient.near_disk_optimality"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality"
+        - native: "Wigner.Oval.periodic_frontier_of_discrete_excess"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess"
+        - native: "WignerPaperOne.analytic_boundary_from_discrete_mass"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass"
+        - native: "Wigner.Oval.HasRadialMask.common_moment_estimate"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate"
+        - native: "Wigner.Oval.analytic_oval_exponential_equivalence"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence"
+        - native: "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier"
+        - native: "Wigner.Oval.flat_contact_forces_excess"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess"
+        - native: "Wigner.Strip.Interior.point_integrable"
+          canonical: "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable"
     - config: "comparator-planar-oval-localization.json"
       source_labels: ["paper 7.3"]
       principal_theorems: 2
@@ -362,39 +619,115 @@ alignment:
       scope: >-
         For a real-analytic positively curved oval, common constants control coherent columns and the integrated remainder on the enlarged set, with both direct and smooth-cutoff formulations. Eight formation theorems certify genuine coherent and Hermite/vacuum L² membership, the coherent Parseval frame identity, Hermite expansion separation, rotated inner product and norm identities, and actual direction integrability used to form the physical integral operators.
       formation_targets:
-        - "Wigner.Fock.coherentV_memLp"
-        - "Wigner.Fock.coherentV_parseval"
-        - "Wigner.Fock.hermite_memLp"
-        - "Wigner.Fock.hermite_ext"
-        - "Wigner.Fock.rotated_inner"
-        - "Wigner.Fock.rotated_norm"
-        - "Wigner.Fock.vacuumWave_memLp"
-        - "Wigner.Strip.Interior.direction_integrable"
-    - config: "comparator-planar-generic.json"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm"
+        - "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp"
+        - "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable"
+      native_target_map:
+        - native: "Wigner.Oval.real_analytic_oval_localization"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization"
+        - native: "Wigner.Oval.real_analytic_oval_localization_smooth"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth"
+        - native: "Wigner.Fock.coherentV_memLp"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp"
+        - native: "Wigner.Fock.coherentV_parseval"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval"
+        - native: "Wigner.Fock.hermite_memLp"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp"
+        - native: "Wigner.Fock.hermite_ext"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext"
+        - native: "Wigner.Fock.rotated_inner"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner"
+        - native: "Wigner.Fock.rotated_norm"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm"
+        - native: "Wigner.Fock.vacuumWave_memLp"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp"
+        - native: "Wigner.Strip.Interior.direction_integrable"
+          canonical: "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable"
+    - config: "comparator-planar-generic-canonical.json"
       source_labels: ["paper 8.1","paper 8.2"]
       principal_theorems: 4
       auxiliary_formation_theorems: 2
       scope: >-
         For independent symmetry and boundary-continuity choices in the admissible strip profile space, Baire property, late-violation dense residual Gδ and closed nowhere-dense exact-cap set, together with the prescribed-unbounded-set residual lower-rate estimate and the critical lower bound on any residual rate constant. Formation targets give actual point integrability and compact strictly convex admissible radial-body geometry; no profile-space metric or Baire property is assumed in place of a proof.
       formation_targets:
-        - "Wigner.Strip.Interior.point_integrable"
-        - "Wigner.Oval.generic_admissible_body"
-    - config: "comparator-planar-walk.json"
+        - "WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior.point_integrable"
+        - "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.generic_admissible_body"
+      native_target_map:
+        - native: "Wigner.Strip.Interior.point_integrable"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior.point_integrable"
+        - native: "Wigner.Oval.generic_admissible_body"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.generic_admissible_body"
+        - native: "Wigner.Oval.StripProfile.generic_spectral"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.generic_spectral"
+        - native: "Wigner.Oval.StripProfile.baire"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.baire"
+        - native: "Wigner.Oval.StripProfile.prescribed_rate"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.prescribed_rate"
+        - native: "Wigner.Oval.StripProfile.residual_critical_bound"
+          canonical: "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.residual_critical_bound"
+    - config: "comparator-planar-walk-canonical.json"
       source_labels: ["paper A.1","paper A.2"]
       principal_theorems: 4
       auxiliary_formation_theorems: 1
       scope: >-
         All positive integer walk tests characterize the spectral upper threshold, a violation forces each sufficiently late test to fail, and inverse-Taylor certificates have the stated finite or infinite limit. At every finite test collection and positive tolerance, a single near-disk centrally symmetric analytic positively curved witness passes the finite tests but violates the exact upper bound. Actual point integrability is the one formation theorem for the true physical localization underlying the tests.
       formation_targets:
-        - "Wigner.Strip.Interior.point_integrable"
-    - config: "comparator-analytic.json"
+        - "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable"
+      native_target_map:
+        - native: "Wigner.Strip.Interior.point_integrable"
+          canonical: "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable"
+        - native: "Wigner.Walk.original_walk_tests"
+          canonical: "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests"
+        - native: "Wigner.Walk.original_walk_certificate"
+          canonical: "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate"
+        - native: "Wigner.Walk.original_walk_margin"
+          canonical: "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin"
+        - native: "Wigner.Walk.no_finite_walk_test_analytic"
+          canonical: "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic"
+    - config: "comparator-analytic-canonical.json"
       source_labels: ["supplement 5.1","supplement 5.2"]
       principal_theorems: 14
       auxiliary_formation_theorems: 1
       scope: >-
         General local analytic group square root and half-curve existence/uniqueness, symmetric product and one-variable dyadic cancellation uniform on compact subsets of an arbitrary finite-dimensional real parameter space, allowing local unitary representations, frequency modulations and smooth amplitudes. Physical local symplectic comparison in both orders, actual Weyl coefficient square and local-amplitude operators. The calibrated-existence theorem supplies the actual physical graph-lift choice; auxiliary results retain their original hypotheses and the final line/product operator endpoints are unconditional with respect to the older scalar-principle premise.
       formation_targets:
-        - "Flandrin.Graph.calibrated_exists"
+        - "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists"
+      native_target_map:
+        - native: "Flandrin.Graph.calibrated_exists"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists"
+        - native: "Wigner.SupplementPV.paper_group_square_root"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root"
+        - native: "Wigner.SupplementPV.paper_curve_half"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half"
+        - native: "Wigner.SupplementPV.paper_curve_half_unique"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique"
+        - native: "Wigner.SupplementPV.paper_symmetric_product_with_half"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half"
+        - native: "Wigner.SupplementPV.supplement51_product_chart_operator"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator"
+        - native: "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator"
+        - native: "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator"
+        - native: "Wigner.SupplementPV.supplement51_line_chart_operator"
+          canonical: "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator"
+        - native: "Flandrin.Graph.symplectic_product_scalar"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar"
+        - native: "Flandrin.Graph.both_sp_comparisons"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons"
+        - native: "Flandrin.Graph.supplement52_physical_original"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original"
+        - native: "Flandrin.Graph.supplement52_physical_local_amplitude"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude"
+        - native: "Flandrin.Graph.physical_weyl_coefficient_square"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square"
+        - native: "Flandrin.Graph.supplement52_physical_weyl"
+          canonical: "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl"
 
 acknowledgements: >-
   Ryan Kielhorn is credited for the original CC BY 4.0 material; see

@@ -64,9 +64,20 @@ noncomputable section
 /-! Physical coherent-collar localization for analytic planar ovals. -/
 
 section
+namespace WignerPaperIPalomar.OvalLocalization.Fock
+open Real MeasureTheory Filter Topology
+open scoped ComplexConjugate
+
+/-- Complex L² wave space on the real line with Lebesgue measure. -/
+abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
+
+end WignerPaperIPalomar.OvalLocalization.Fock
+end
+
+section
 open Set Metric Filter MeasureTheory
 open scoped Topology Interval
-namespace Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Strip.Interior
 variable {U V : Set ℂ} {X : ℂ → ℂ → ℂ}
 
 /-- Straight segment parametrization between two complex points. -/
@@ -75,21 +86,21 @@ def seg (x y : ℂ) (s : ℝ) := x + (s:ℂ) * (y-x)
 /-- Normalized parameter integral from 0 to 1 of deriv g at x+s(y−x). -/
 def dd (g : ℂ → ℂ) (x y : ℂ) := ∫ s : ℝ in 0..1, deriv g (seg x y s)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.OvalLocalization.Strip.Interior
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Complex MeasureTheory Set Metric Real
 
 /-- Taylor coefficient at zero, normalized by the derivative factorial. -/
 def coeff (f : ℂ → ℂ) (n : ℕ) : ℂ := iteratedDeriv n f 0 / n.factorial
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real Complex MeasureTheory
 open scoped ComplexConjugate
 
@@ -104,22 +115,22 @@ def hermite (h : ℝ) (n : ℕ) (x : ℝ) : ℂ :=
 /-- Complex Wigner oscillatory phase exp(−ipy/h). -/
 def oscillation (h p y : ℝ) : ℂ := Complex.exp (-((p*y/h : ℝ) : ℂ) * I)
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Complex MeasureTheory Real
 open scoped ComplexConjugate
 
 /-- Complex coordinate of position q and momentum p. -/
 def coordinate (q p : ℝ) : ℂ := (q : ℂ) + (p : ℂ) * I
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory
 open scoped ComplexConjugate
 
@@ -130,16 +141,13 @@ theorem hermite_memLp {h : ℝ} (hh : 0 < h) (n : ℕ) : MemLp (hermite h n) 2 :
 def hermiteLp {h : ℝ} (hh : 0 < h) (m : ℕ) : Lp ℂ 2 (volume : Measure ℝ) :=
   (hermite_memLp hh m).toLp _
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
-
-/-- Complex L² wave space on the real line with Lebesgue measure. -/
-abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
 
 /-- Hermite coefficient series for rotation on the unit circle, before the half-angle phase. -/
 def phaseWave {h : ℝ} (hh : 0 < h) (f : WaveSpace) (z : ℂ) : WaveSpace :=
@@ -198,33 +206,33 @@ def oscillatorRotation {h : ℝ} (hh : 0 < h) (t : ℝ) : WaveSpace ≃ₗᵢ[�
     simp only [rotated_inner, inner_smul_right, RingHom.id_apply, mul_left_comm]
   norm_map' := rotated_norm hh t
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 
 /-- Complex point with the given rotated position and momentum coordinates. -/
 def ray (t q p : ℝ) : ℂ := circleMap 0 1 t * coordinate q p
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 
 /-- Real coordinate of the orthogonal projection onto the angle-t line. -/
 def lineProjection (t : ℝ) (z : ℂ) : ℝ := z.re * cos t + z.im * sin t
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Set Topology FourierTransform
 open scoped ComplexConjugate SchwartzMap
 
@@ -234,12 +242,12 @@ def radonSlice (a : ℂ → ℂ) (t q : ℝ) : ℂ := ∫ p, a (ray t q p)
 /-- Radon integral of the indicator of a planar mask along a rotated line. -/
 def chordSlice (K : Set ℂ) := radonSlice (K.indicator fun _ => (1:ℂ))
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real Set Filter Topology WignerPaperIPalomar.OvalLocalization.Fock
 variable {K : Set ℂ} {t x l u : ℝ}
 
 /-- Infimum of the real projection of the planar mask. -/
@@ -248,12 +256,12 @@ def projectionLower (K : Set ℂ) (t : ℝ) := sInf (lineProjection t '' K)
 /-- Supremum of the real projection of the planar mask. -/
 def projectionUpper (K : Set ℂ) (t : ℝ) := sSup (lineProjection t '' K)
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real Set Filter Topology WignerPaperIPalomar.OvalLocalization.Fock
 variable {r : ℝ} {f : ℝ → ℝ} {F : ℂ → ℂ}
 
 /-- Local real-analytic frontier parametrizations with nonzero turning determinant. -/
@@ -263,11 +271,11 @@ def RealAnalyticFrontier (K : Set ℂ) : Prop :=
     (∀ᶠ u : ℝ in 𝓝 r, coordinate (X u) (Y u) ∈ frontier K) ∧
     deriv X r * deriv (deriv Y) r - deriv Y r * deriv (deriv X) r ≠ 0
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 variable {b : ℝ → ℂ} (hb : Measurable b) {M : ℝ} (hM : ∀ q : ℝ, ‖b q‖ ≤ M)
@@ -283,7 +291,7 @@ theorem multiplier_memLp (f : WaveSpace) : MemLp (fun q => b q * f q) 2 := by
 /-- L² class of multiplication by the bounded measurable line symbol. -/
 def multLp (f : WaveSpace) := (multiplier_memLp hb hM f).toLp _
 
-private theorem multLp_ae (f : WaveSpace) :
+theorem multLp_ae (f : WaveSpace) :
     ⇑(multLp hb hM f) =ᵐ[volume] fun q => b q * f q :=
   (multiplier_memLp hb hM f).coeFn_toLp
 
@@ -328,11 +336,11 @@ theorem ridgeOperator_norm : ‖ridgeOperator hb hM hh t‖ ≤ M := by
   rw [LinearIsometryEquiv.norm_map]
   exact (mult_bound hb hM (R f)).trans (by rw [LinearIsometryEquiv.norm_map])
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
 
@@ -352,11 +360,11 @@ def coherentState {h : ℝ} (hh : 0 < h) (z : ℂ) : WaveSpace :=
 def coherentV {h : ℝ} (hh : 0 < h) (f : WaveSpace) (z : ℂ) : ℂ :=
   inner ℂ (coherentState hh z) f
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
 
@@ -367,11 +375,11 @@ theorem coherentV_memLp {h : ℝ} (hh : 0 < h) (f : WaveSpace) :
     MemLp (coherentV hh f) 2 (coherentMeasure h) := by
   sorry
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
 
@@ -387,11 +395,11 @@ theorem coherentV_parseval (f g : WaveSpace) :
 def coherentLp (f : WaveSpace) : CoherentSpace h :=
   (coherentV_memLp hh f).toLp _
 
-private theorem coherentLp_ae (f : WaveSpace) :
+theorem coherentLp_ae (f : WaveSpace) :
     ⇑(coherentLp hh f) =ᵐ[coherentMeasure h] coherentV hh f :=
   (coherentV_memLp hh f).coeFn_toLp
 
-private theorem coherentLp_inner (f g : WaveSpace) :
+theorem coherentLp_inner (f g : WaveSpace) :
     inner ℂ (coherentLp hh g) (coherentLp hh f) = inner ℂ g f := by
   rw [L2.inner_def, ← coherentV_parseval hh]
   apply integral_congr_ae
@@ -419,11 +427,11 @@ def coherentAnalysis : WaveSpace →ₗᵢ[ℂ] CoherentSpace h where
       abs_of_nonneg (norm_nonneg _)] at he
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp he
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Fock
 open Real MeasureTheory Filter Topology
 open scoped ComplexConjugate
 section Multiplication
@@ -442,7 +450,7 @@ theorem planeMul_memLp (f : CoherentSpace h) :
 def planeMul (f : CoherentSpace h) : CoherentSpace h :=
   (planeMul_memLp ha hA f).toLp _
 
-private theorem planeMul_ae (f : CoherentSpace h) :
+theorem planeMul_ae (f : CoherentSpace h) :
     ⇑(planeMul ha hA f) =ᵐ[coherentMeasure h] fun z => a z * f z :=
   (planeMul_memLp ha hA f).coeFn_toLp
 
@@ -482,13 +490,13 @@ def coherentToeplitz : WaveSpace →L[ℂ] WaveSpace :=
   let V := (coherentAnalysis hh).toContinuousLinearMap
   (ContinuousLinearMap.adjoint V).comp ((coherentMultiplier ha hA).comp V)
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
 open Set Metric Filter MeasureTheory
 open scoped Topology Interval
-namespace Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Strip.Interior
 
 /-- Affine image of a real parameter v in the complex segment with endpoints a and b. -/
 def point (a b : ℂ) (v : ℝ) : ℂ := (a+b)/2 + ((b-a)/2) * v
@@ -507,12 +515,12 @@ def halfHilbert (g : ℂ → ℂ) (a b x : ℂ) : ℂ :=
 /-- Continued interior filter symbol given by one minus the derivative of the half-Hilbert expression. -/
 def interiorF (g : ℂ → ℂ) (a b x : ℂ) : ℂ := 1 - deriv (halfHilbert g a b) x
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.OvalLocalization.Strip.Interior
 end
 
 section
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+namespace WignerPaperIPalomar.OvalLocalization.Strip.Interior
+open WignerPaperIPalomar.OvalLocalization.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
@@ -551,12 +559,12 @@ def weakIntegral : WaveSpace →L[ℂ] WaveSpace :=
     ((weakForm hi).mkContinuous₂ (μ.real Set.univ * M)
       (fun g f => weak_integral_bound hM f g)))
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.OvalLocalization.Strip.Interior
 end
 
 section
-namespace Wigner.Strip.Interior
-open Set MeasureTheory Real Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Strip.Interior
+open Set MeasureTheory Real Filter Topology WignerPaperIPalomar.OvalLocalization.Fock
 open scoped SchwartzMap
 variable {w : ℝ × ℝ → ℂ} (hw : Measurable w) {M : ℝ} (hM : ∀ p, ‖w p‖ ≤ M)
   {h : ℝ} (hh : 0 < h)
@@ -578,12 +586,12 @@ theorem direction_integrable (f g : WaveSpace) :
 def averageOp : WaveSpace →L[ℂ] WaveSpace :=
   (2 * (π : ℂ))⁻¹ • weakIntegral (direction_norm hw hM hh) (direction_integrable hw hM hh)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.OvalLocalization.Strip.Interior
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real MeasureTheory Set Filter WignerPaperIPalomar.OvalLocalization.Fock WignerPaperIPalomar.OvalLocalization.Strip.Interior
 open scoped ComplexConjugate
 
 /-- Normalized angular average of the real line-family symbol at a phase-space point. -/
@@ -614,12 +622,12 @@ theorem meanRidge_bound (z : ℂ) : ‖meanRidge j z‖ ≤ M := by
     Real.volume_real_Ioo, max_eq_left (by linarith [pi_pos]), smul_eq_mul,
     show π - -π = 2*π by ring, inv_mul_cancel_left₀ (by positivity)]
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Fock
-open Real MeasureTheory Set Filter Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Fock
+open Real MeasureTheory Set Filter WignerPaperIPalomar.OvalLocalization.Strip.Interior
 
 /-- Real continued interior symbol multiplied by the distance cutoff of the projected mask. -/
 def ovalGamma (K : Set ℂ) (t a b : ℝ) (g : ℂ → ℂ) (χ : ℝ → ℝ) (x : ℝ) : ℝ :=
@@ -629,12 +637,12 @@ def ovalGamma (K : Set ℂ) (t a b : ℝ) (g : ℂ → ℂ) (χ : ℝ → ℝ) (
 def ovalFamilyGamma (K : Set ℂ) (l u : ℝ → ℝ) (G : ℝ → ℂ → ℂ) (χ : ℝ → ℝ)
     (p : ℝ × ℝ) : ℝ := ovalGamma K p.1 (l p.1) (u p.1) (G p.1) χ p.2
 
-end Wigner.Fock
+end WignerPaperIPalomar.OvalLocalization.Fock
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real MeasureTheory Set Filter WignerPaperIPalomar.OvalLocalization.Fock WignerPaperIPalomar.OvalLocalization.Strip.Interior
 open scoped ComplexConjugate
 variable {h : ℝ} (hh : 0 < h) {j : ℝ × ℝ → ℝ} {M : ℝ}
   (hj : Measurable j) (hb : ∀ p, |j p| ≤ M)
@@ -644,11 +652,11 @@ def ovalCorrection : WaveSpace →L[ℂ] WaveSpace :=
   averageOp (M := M) (Complex.continuous_ofReal.measurable.comp hj)
     (fun p => by simpa only [Function.comp_apply, Complex.norm_real, Real.norm_eq_abs] using hb p) hh
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
+namespace WignerPaperIPalomar.OvalLocalization.Oval
 open Set Filter Topology Metric
 
 /-- Analytic normalized chord-factor chart with positive complex radii and agreement on real interior points. -/
@@ -679,12 +687,12 @@ def gluedChordFactor (C : ℝ → ℝ → ℂ) (p : ℂ × ℂ) : ℂ := by
     h.choose.value p
   else 0
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology Metric Wigner.Fock
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real Set Filter Topology Metric WignerPaperIPalomar.OvalLocalization.Fock
 
 /-- Physical line position corresponding to a normalized coordinate between −1 and 1. -/
 def normalizedPhysicalLevel (l u : ℝ → ℝ) (t q : ℝ) :=
@@ -695,12 +703,12 @@ def normalizedPhysicalFactor (K : Set ℂ) (l u : ℝ → ℝ) (t q : ℝ) :=
   let x := normalizedPhysicalLevel l u t q
   chordSlice K t x / (2 * ((√((x-l t)*(u t-x)) : ℝ) : ℂ))
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
-open Set Filter Topology Metric MeasureTheory Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Set Filter Topology Metric MeasureTheory WignerPaperIPalomar.OvalLocalization.Fock WignerPaperIPalomar.OvalLocalization.Strip.Interior
 
 /-- Half the difference of the two projection endpoints. -/
 def projectionHalfWidth (a b : ℝ) : ℝ := (b-a)/2
@@ -709,23 +717,23 @@ def projectionHalfWidth (a b : ℝ) : ℝ := (b-a)/2
 def normalizeProjection (a b : ℝ) (z : ℂ) : ℂ :=
   (z-((a+b)/2:ℝ)) / (projectionHalfWidth a b : ℂ)
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology Metric MeasureTheory Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real Set Filter Topology Metric MeasureTheory WignerPaperIPalomar.OvalLocalization.Fock WignerPaperIPalomar.OvalLocalization.Strip.Interior
 
 /-- Glued chord factor in the original physical projection coordinate. -/
 def physicalChartFactor (C : ℝ → ℝ → ℂ) (l u : ℝ → ℝ) (t : ℝ) (z : ℂ) : ℂ :=
   gluedChordFactor C ((t:ℂ),normalizeProjection (l t) (u t) z)
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Metric Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.OvalLocalization.Oval
+open Real MeasureTheory Set Filter Topology Metric WignerPaperIPalomar.OvalLocalization.Fock WignerPaperIPalomar.OvalLocalization.Strip.Interior
 variable {K : Set ℂ}
 
 /-- Joint norm, coherent-column, and global lower estimates for the actual oval correction and Toeplitz operators. -/
@@ -767,7 +775,7 @@ theorem real_analytic_oval_localization_smooth
         (fun v => Real.smoothTransition ((3*ρ-v)/ρ))) := by
   sorry
 
-end Wigner.Oval
+end WignerPaperIPalomar.OvalLocalization.Oval
 end
 
 end

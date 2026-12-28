@@ -114,7 +114,18 @@ noncomputable section
 /-! Sharp near-disk stability, discrete moment continuation, and analytic frontier characterization. -/
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
+open Real MeasureTheory Filter Topology
+open scoped ComplexConjugate
+
+/-- Complex L² wave space on the real line with Lebesgue measure. -/
+abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
+
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
+end
+
+section
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open Real Complex MeasureTheory
 open scoped ComplexConjugate
 
@@ -124,43 +135,32 @@ def oscillation (h p y : ℝ) : ℂ := Complex.exp (-((p*y/h : ℝ) : ℂ) * I)
 theorem oscillation_norm (h p y : ℝ) : ‖oscillation h p y‖ = 1 := by
   simp [oscillation, Complex.norm_exp]
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open Real Set
 
 /-- Critical positive strip width log(2)/2. -/
 def critical : ℝ := log 2 / 2
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open Complex MeasureTheory Real
 open scoped ComplexConjugate
 
 /-- Complex coordinate of position q and momentum p. -/
 def coordinate (q p : ℝ) : ℂ := (q : ℂ) + (p : ℂ) * I
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
 end
 
 section
-namespace Wigner.Fock
-open Real MeasureTheory Filter Topology
-open scoped ComplexConjugate
-
-/-- Complex L² wave space on the real line with Lebesgue measure. -/
-abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
-
-end Wigner.Fock
-end
-
-section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
 
@@ -185,11 +185,13 @@ theorem parityWave_memLp (h q p : ℝ) {g : ℝ → ℂ} (hg : MemLp g 2) :
 def parityLp (h q p : ℝ) (g : WaveSpace) : WaveSpace :=
   (parityWave_memLp h q p (Lp.memLp g)).toLp _
 
-private theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
+/-- The chosen L² representative of the actual modulated reflection agrees almost everywhere. -/
+theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
     ⇑(parityLp h q p g) =ᵐ[volume] parityWave h q p g :=
   (parityWave_memLp h q p (Lp.memLp g)).coeFn_toLp
 
-private theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
+/-- Reflection preserves almost-everywhere equality for Lebesgue measure. -/
+theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
     ∀ᵐ x : ℝ, f (2*q-x) = g (2*q-x) :=
   (Measure.measurePreserving_sub_left volume (2*q)).quasiMeasurePreserving.ae_eq_comp he
 
@@ -219,11 +221,11 @@ def parityIsometry (h q p : ℝ) : WaveSpace →ₗᵢ[ℂ] WaveSpace where
     exact (le_antisymm (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.le))
       (Lp.norm_le_norm_of_ae_le (H.mono fun _ hx => hx.ge))).trans (Lp.norm_compMeasurePreserving g T)
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
 end
 
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 
@@ -237,12 +239,12 @@ def planeRotation (t : ℝ) : ℂ ≃ₗᵢ[ℝ] ℂ where
   map_smul' r z := by simp only [RingHom.id_apply, Complex.real_smul]; ring
   norm_map' z := by simp
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarOvalRigidity.Fock
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock
 variable {r : ℝ} {f : ℝ → ℝ} {F : ℂ → ℂ}
 
 /-- Local real-analytic frontier parametrizations with nonzero turning determinant. -/
@@ -252,12 +254,12 @@ def RealAnalyticFrontier (K : Set ℂ) : Prop :=
     (∀ᶠ u : ℝ in 𝓝 r, coordinate (X u) (Y u) ∈ frontier K) ∧
     deriv X r * deriv (deriv Y) r - deriv Y r * deriv (deriv X) r ≠ 0
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior
+open WignerPaperIPalomar.PlanarOvalRigidity.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
@@ -300,6 +302,7 @@ def weakIntegral : WaveSpace →L[ℂ] WaveSpace :=
 def pointOperator (h : ℝ) (z : ℂ) : WaveSpace →L[ℂ] WaveSpace :=
   ((π : ℂ) * h)⁻¹ • (parityIsometry h z.re z.im).toContinuousLinearMap
 
+attribute [-instance] Complex.instFiniteDimensionalReal
 variable {h : ℝ} (hh : 0 < h) {K : Set ℂ} (hk : IsCompact K)
 include hh in
 theorem point_norm (z : ℂ) : ‖pointOperator h z‖ ≤ (π*h)⁻¹ := by
@@ -321,12 +324,12 @@ def localization : WaveSpace →L[ℂ] WaveSpace :=
     isFiniteMeasure_restrict.mpr hk.measure_lt_top.ne
   weakIntegral (point_norm hh) (point_integrable hh hk)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Metric Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology Metric WignerPaperIPalomar.PlanarOvalRigidity.Fock WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior
 open scoped ComplexConjugate NNReal
 variable {K : Set ℂ} {h : ℝ}
 
@@ -334,12 +337,12 @@ variable {K : Set ℂ} {h : ℝ}
 def localizationExcess (hh : 0 < h) (hk : IsCompact K) : ℝ :=
   max (sSup (spectrum ℝ (localization hh hk)) - 1) 0
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped Pointwise
 variable {K : Set ℂ} {w : ℂ} {t : ℝ} {k : ℕ} {g : ℝ → ℝ}
 
@@ -348,24 +351,24 @@ def HasContactGraph (K : Set ℂ) (w : ℂ) (t : ℝ) (k : ℕ) (g : ℝ → ℝ
   ContinuousAt g 0 ∧
   ∀ᶠ z : ℂ in 𝓝 0, w + planeRotation t z ∈ K ↔ g z.re * z.re^k ≤ z.im
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior
 open scoped Pointwise
 
 /-- Nonnegative radial boundary function specifying membership along every positive ray. -/
 def HasRadialMask (K : Set ℂ) (r : ℝ → ℝ) : Prop :=
   (∀ t, 0 ≤ r t) ∧ ∀ t x : ℝ, 0 < x → (circleMap 0 x t ∈ K ↔ x ≤ r t)
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped NNReal Pointwise
 
 /-- Complex curve with angular phase and radial factor √s exp(1−s). -/
@@ -377,12 +380,12 @@ def angularMoment (k : ℕ) (ρ : ℝ) (s : ℝ → ℝ) : ℂ :=
   (2*π*Complex.I)⁻¹ * ∫ t in -π..π,
     radialMomentCurve s t ^ k * ↑(exp (-ρ*s t) * deriv s t)
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock FormalMultilinearSeries
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock FormalMultilinearSeries
 open scoped NNReal Pointwise
 
 /-- Reciprocal-variable series of the angular moments divided by their indices. -/
@@ -397,12 +400,12 @@ def angularDensity (ρ : ℝ) (s : ℝ → ℝ) (t : ℝ) : ℂ :=
 def angularCauchy (v f : ℝ → ℂ) (w : ℂ) : ℂ :=
   (2*π*Complex.I)⁻¹ * ∫ t in -π..π, f t * deriv v t / (v t - w)
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped NNReal Pointwise
 variable {s : ℝ → ℝ} {l U : ℝ} {L : ℝ≥0}
 
@@ -410,12 +413,12 @@ variable {s : ℝ → ℝ} {l U : ℝ} {L : ℝ≥0}
 def angularInterior (s : ℝ → ℝ) : Set ℂ :=
   {w | ∃ θ R : ℝ, 0 ≤ R ∧ R < ‖radialMomentCurve s θ‖ ∧ circleMap 0 R θ = w}
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval
-open Real Filter Set Topology MeasureTheory Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real Filter Set Topology MeasureTheory WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped Pointwise
 variable {K : Set ℂ}
 
@@ -443,12 +446,12 @@ theorem analytic_oval_exponential_equivalence (hK : IsCompact K) (hConv : Convex
         localizationExcess (h := 1) zero_lt_one (hK.smul (√(a*n+b))) ≤ C*exp (-c*n)] := by
   sorry
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace Wigner.Oval.BoundaryQuotient
-open Set Real Filter Topology Metric Wigner.Fock Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient
+open Set Real Filter Topology Metric WignerPaperIPalomar.PlanarOvalRigidity.Fock WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior
 open scoped Pointwise
 
 theorem near_disk_optimality {b α δ₀ : ℝ} (hb : 0 < b) (hα : 1 - b/critical < α)
@@ -469,12 +472,12 @@ theorem near_disk_optimality {b α δ₀ : ℝ} (hb : 0 < b) (hα : 1 - b/critic
         ∃ z : ℂ, |z.im| < b ∧ D * δ ^ α < ‖f z - 1‖ := by
   sorry
 
-end Wigner.Oval.BoundaryQuotient
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient
 end
 
 section
-namespace Wigner.Oval.BoundaryQuotient
-open Set Real Metric Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient
+open Set Real Metric WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped Pointwise
 
 theorem near_disk_power_iff {b C : ℝ} {N : ℕ}
@@ -491,12 +494,12 @@ theorem near_disk_power_iff {b C : ℝ} {N : ℕ}
       α ≤ 1-b/critical := by
   sorry
 
-end Wigner.Oval.BoundaryQuotient
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient
 end
 
 section
-namespace Wigner.Oval
-open Real Set Filter Topology MeasureTheory Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real Set Filter Topology MeasureTheory WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped Pointwise
 
 theorem periodic_frontier_of_discrete_excess {K : Set ℂ}
@@ -508,11 +511,12 @@ theorem periodic_frontier_of_discrete_excess {K : Set ℂ}
       Set.range γ = frontier K ∧ Set.InjOn γ (Ico 0 (2*π)) := by
   sorry
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 section
-namespace WignerPaperOne
+attribute [-instance] Complex.instFiniteDimensionalReal
+namespace WignerPaperIPalomar.PlanarOvalRigidity.PaperOne
 open MeasureTheory Set Real Filter
 open scoped Pointwise ComplexConjugate
 
@@ -529,12 +533,12 @@ theorem analytic_boundary_from_discrete_mass {K : Set ℂ}
       Set.range γ = frontier K ∧ Set.InjOn γ (Ico 0 (2*π)) := by
   sorry
 
-end WignerPaperOne
+end WignerPaperIPalomar.PlanarOvalRigidity.PaperOne
 end
 
 section
-namespace Wigner.Oval
-open Real MeasureTheory Set Filter Topology Wigner.Fock
+namespace WignerPaperIPalomar.PlanarOvalRigidity.Oval
+open Real MeasureTheory Set Filter Topology WignerPaperIPalomar.PlanarOvalRigidity.Fock
 open scoped NNReal Pointwise
 variable {K : Set ℂ} {r : ℝ → ℝ} {κ ρ l C : ℝ}
 
@@ -563,7 +567,7 @@ theorem HasRadialMask.common_moment_estimate (hr : HasRadialMask K r)
       (∀ θ, exp (-γ) < ‖v θ‖ → H (v θ) - V (v θ) = f θ) := by
   sorry
 
-end Wigner.Oval
+end WignerPaperIPalomar.PlanarOvalRigidity.Oval
 end
 
 end

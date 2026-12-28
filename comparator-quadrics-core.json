@@ -1,0 +1,34 @@
+{
+  "challenge_module": "WignerPaperIChallengeQuadricsCore",
+  "solution_module": "WignerPaperISolutionQuadricsCore",
+  "theorem_names": [
+    "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame",
+    "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef",
+    "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension",
+    "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension",
+    "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one",
+    "WignerPaperIPalomar.Quadrics.allpass_proposition",
+    "WignerPaperIPalomar.Quadrics.clock_orientation_sign",
+    "WignerPaperIPalomar.Quadrics.clock_deletion_lemma",
+    "WignerPaperIPalomar.Quadrics.clock_deletion_empty",
+    "WignerPaperIPalomar.Quadrics.ordered_parity_ratio",
+    "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization",
+    "WignerPaperIPalomar.Quadrics.ordered_clock_density",
+    "WignerPaperIPalomar.Quadrics.mode_dominance_lemma",
+    "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels",
+    "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal",
+    "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate",
+    "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate",
+    "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite",
+    "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box",
+    "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound",
+    "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns",
+    "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma",
+    "WignerPaperIPalomar.Quadrics.bulk_profile_formula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

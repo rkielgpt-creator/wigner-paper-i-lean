@@ -1,0 +1,17 @@
+{
+  "challenge_module": "WignerPaperIChallengePlanarWalkCanonical",
+  "solution_module": "WignerPaperISolutionPlanarWalkCanonical",
+  "theorem_names": [
+    "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable",
+    "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests",
+    "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate",
+    "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin",
+    "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

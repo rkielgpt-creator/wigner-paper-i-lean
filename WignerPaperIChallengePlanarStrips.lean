@@ -114,11 +114,23 @@ intentional proof holes occur only in the listed theorem targets; the
 original Solution contains the actual proved statements.
 -/
 
+-- Original module: HermiteRotation
+section
+namespace WignerPaperIPalomar.PlanarStrips.Fock
+open Real MeasureTheory Filter Topology
+open scoped ComplexConjugate
+
+/-- The complex L² Hilbert space of real-line wave functions. -/
+abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
+
+end WignerPaperIPalomar.PlanarStrips.Fock
+end
+
 -- Original module: DividedChord
 section
 open Set Metric Filter MeasureTheory
 open scoped Topology Interval
-namespace Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Interior
 variable {U V : Set ℂ} {X : ℂ → ℂ → ℂ}
 
 /-- The affine segment interpolation from x to y. -/
@@ -127,23 +139,23 @@ def seg (x y : ℂ) (s : ℝ) := x + (s:ℂ) * (y-x)
 /-- The divided-difference extension obtained by integrating the complex derivative along a segment. -/
 def dd (g : ℂ → ℂ) (x y : ℂ) := ∫ s : ℝ in 0..1, deriv g (seg x y s)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarStrips.Strip.Interior
 end
 
 -- Original module: FockCoefficient
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Complex MeasureTheory Set Metric Real
 
 /-- The Taylor coefficient at zero of a complex function, with the factorial normalization. -/
 def coeff (f : ℂ → ℂ) (n : ℕ) : ℂ := iteratedDeriv n f 0 / n.factorial
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: HermitePackets
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real Complex MeasureTheory
 open scoped ComplexConjugate
 
@@ -161,12 +173,12 @@ def oscillation (h p y : ℝ) : ℂ := Complex.exp (-((p*y/h : ℝ) : ℂ) * I)
 theorem oscillation_norm (h p y : ℝ) : ‖oscillation h p y‖ = 1 := by
   simp [oscillation, Complex.norm_exp]
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: StripComparison
 section
-namespace Wigner.Strip
+namespace WignerPaperIPalomar.PlanarStrips.Strip
 open Lean.Grind Std
 variable {R : Type u} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R]
   [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
@@ -185,12 +197,12 @@ structure Decay (R : Type u) [Lean.Grind.Field R] [LE R] [LT R] where
   pos : ∀ r, 0 < E r
   decreases : ∀ {r s}, r < s → E s < E r
 
-end Wigner.Strip
+end WignerPaperIPalomar.PlanarStrips.Strip
 end
 
 -- Original module: StripComparison
 section
-namespace Wigner.Strip.Decay
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Decay
 open Lean.Grind Std
 variable {R : Type u} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R]
   [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
@@ -199,12 +211,12 @@ variable (D : Decay R)
 /-- The single-mode action W*slope(E(p))-2ap. -/
 def action (W a p : R) : R := W * slope (D.E p) - 2*a*p
 
-end Wigner.Strip.Decay
+end WignerPaperIPalomar.PlanarStrips.Strip.Decay
 end
 
 -- Original module: VariationalGap
 section
-namespace Wigner.Strip.Decay
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Decay
 open Lean.Grind Std
 variable {R : Type u} [Lean.Grind.Field R] [LE R] [LT R] [Std.LawfulOrderLT R]
   [Std.IsLinearOrder R] [Lean.Grind.OrderedRing R]
@@ -233,14 +245,14 @@ theorem action_gap {V W c : R} (hV : 0 ≤ V) (hVW : V < W)
 theorem local_slope_of_tangent (htan : ∀ t : R, 1-2*t ≤ D.E t) : D.LocalSlope := by
   sorry
 
-end Wigner.Strip.Decay
+end WignerPaperIPalomar.PlanarStrips.Strip.Decay
 end
 
 -- Original module: AngularGain
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real Set
-open Wigner.Strip
+open WignerPaperIPalomar.PlanarStrips.Strip
 
 /-- The actual positive multiplicative exponential decay E(t)=exp(-2t) on the reals. -/
 def decay : Decay ℝ where
@@ -262,24 +274,24 @@ def cost (V a : ℝ) : ℝ := sSup ((fun t : ℝ => V * tanh t - 2*a*t) '' Ici 0
 theorem cost_approachable (V a : ℝ) : decay.Approachable V a (cost V a) := by
   sorry
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: PacketGaussian
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Complex MeasureTheory Real
 open scoped ComplexConjugate
 
 /-- The complex coordinate q+ip of the real phase plane. -/
 def coordinate (q p : ℝ) : ℂ := (q : ℂ) + (p : ℂ) * I
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: PhysicalCross
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real Complex MeasureTheory
 open scoped ComplexConjugate
 
@@ -288,24 +300,15 @@ def wigner (h : ℝ) (f g : ℝ → ℂ) (q p : ℝ) : ℂ :=
   (2 * (π:ℂ) * h)⁻¹ *
     ∫ y : ℝ, oscillation h p y * f (q + y/2) * conj (g (q - y/2))
 
-end Wigner.Fock
-end
-
--- Original module: HermiteRotation
-section
-namespace Wigner.Fock
-open Real MeasureTheory Filter Topology
-open scoped ComplexConjugate
-
-/-- The complex L² Hilbert space of real-line wave functions. -/
-abbrev WaveSpace := Lp ℂ 2 (volume : Measure ℝ)
-
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: WignerParity
 section
-namespace Wigner.Fock
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate
 
@@ -330,11 +333,13 @@ theorem parityWave_memLp (h q p : ℝ) {g : ℝ → ℂ} (hg : MemLp g 2) :
 def parityLp (h q p : ℝ) (g : WaveSpace) : WaveSpace :=
   (parityWave_memLp h q p (Lp.memLp g)).toLp _
 
-private theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
+/-- The chosen L² representative of the actual modulated reflection agrees almost everywhere. -/
+theorem parityLp_ae (h q p : ℝ) (g : WaveSpace) :
     ⇑(parityLp h q p g) =ᵐ[volume] parityWave h q p g :=
   (parityWave_memLp h q p (Lp.memLp g)).coeFn_toLp
 
-private theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
+/-- Reflection preserves almost-everywhere equality for Lebesgue measure. -/
+theorem reflect_ae (q : ℝ) {f g : ℝ → ℂ} (he : f =ᵐ[volume] g) :
     ∀ᵐ x : ℝ, f (2*q-x) = g (2*q-x) :=
   (Measure.measurePreserving_sub_left volume (2*q)).quasiMeasurePreserving.ae_eq_comp he
 
@@ -367,36 +372,36 @@ def parityIsometry (h q p : ℝ) : WaveSpace →ₗᵢ[ℂ] WaveSpace where
 /-- The cross Wigner value of L² waves at a complex phase point. -/
 def wignerLp (h : ℝ) (f g : WaveSpace) (z : ℂ) := wigner h f g z.re z.im
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: RidgeSlice
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 
 /-- The phase point obtained by rotating the complex coordinate q+ip by t. -/
 def ray (t q p : ℝ) : ℂ := circleMap 0 1 t * coordinate q p
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: PlaneChart
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Filter Set Topology
 open scoped ComplexConjugate SchwartzMap
 
 /-- The orthogonal scalar projection of a phase point onto direction t. -/
 def lineProjection (t : ℝ) (z : ℂ) : ℝ := z.re * cos t + z.im * sin t
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: RadonFilter
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Filter Set Topology FourierTransform
 open scoped ComplexConjugate SchwartzMap
 
@@ -406,14 +411,14 @@ def radonSlice (a : ℂ → ℂ) (t q : ℝ) : ℂ := ∫ p, a (ray t q p)
 /-- The Radon slice of the indicator function of the planar body. -/
 def chordSlice (K : Set ℂ) := radonSlice (K.indicator fun _ => (1:ℂ))
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: InteriorFormula
 section
 open Set Metric Filter MeasureTheory
 open scoped Topology Interval
-namespace Wigner.Strip.Interior
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Interior
 
 /-- The affine parametrization of the segment from a to b by v in [-1,1]. -/
 def point (a b : ℂ) (v : ℝ) : ℂ := (a+b)/2 + ((b-a)/2) * v
@@ -432,13 +437,17 @@ def halfHilbert (g : ℂ → ℂ) (a b x : ℂ) : ℂ :=
 /-- The differentiated interior expression one minus the derivative of halfHilbert. -/
 def interiorF (g : ℂ → ℂ) (a b x : ℂ) : ℂ := 1 - deriv (halfHilbert g a b) x
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarStrips.Strip.Interior
 end
 
 -- Original module: WeakAssembly
 section
-namespace Wigner.Strip.Interior
-open Wigner.Fock MeasureTheory Filter Topology Real InnerProductSpace
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+attribute [-instance] Complex.instFiniteDimensionalReal
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Interior
+open WignerPaperIPalomar.PlanarStrips.Fock MeasureTheory Filter Topology Real InnerProductSpace
 open scoped SchwartzMap
 variable {X : Type} [MeasurableSpace X] {μ : Measure X} [IsFiniteMeasure μ]
   {A : X → WaveSpace →L[ℂ] WaveSpace} {M : ℝ}
@@ -502,48 +511,48 @@ def localization : WaveSpace →L[ℂ] WaveSpace :=
     isFiniteMeasure_restrict.mpr hk.measure_lt_top.ne
   weakIntegral (point_norm hh) (point_integrable hh hk)
 
-end Wigner.Strip.Interior
+end WignerPaperIPalomar.PlanarStrips.Strip.Interior
 end
 
 -- Original module: ChordTrace
 section
-open Wigner.Fock
-namespace Wigner.Strip.Chord
+open WignerPaperIPalomar.PlanarStrips.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Chord
 
 /-- The polar boundary point of the real radial trace of the complex profile. -/
 def polarPoint (f : ℂ → ℂ) (θ : ℝ) : ℂ :=
   ((f θ).re : ℂ) * circleMap 0 1 θ
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarStrips.Strip.Chord
 end
 
 -- Original module: ChordBody
 section
 open Set Metric
-namespace Wigner.Strip.Chord
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Chord
 
 /-- The filled radial body traced by all segments from zero to the polar boundary. -/
 def radialBody (f : ℂ → ℂ) : Set ℂ :=
   {z | ∃ θ : ℝ, ∃ u ∈ Icc (0 : ℝ) 1, z = (u : ℂ) * polarPoint f θ}
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarStrips.Strip.Chord
 end
 
 -- Original module: HermiteTailGap
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Filter Set
 
 /-- The squared Hermite wave mass outside the interval of radius R. -/
 def hermiteTail (h : ℝ) (n : ℕ) (R : ℝ) : ℝ :=
   ∫ x : ℝ in {x : ℝ | R < |x|}, ‖hermite h n x‖^2
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: HermiteAllModes
 section
-namespace Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Fock
 open Real MeasureTheory Set
 
 theorem hermite_tail {R S : ℝ} (hr : 0 ≤ R) (hrs : R < S) :
@@ -552,13 +561,16 @@ theorem hermite_tail {R S : ℝ} (hr : 0 ≤ R) (hrs : R < S) :
       (S^2/2 ≤ (n:ℝ)*h ∨ 1 ≤ h → c ≤ hermiteTail h n R) := by
   sorry
 
-end Wigner.Fock
+end WignerPaperIPalomar.PlanarStrips.Fock
 end
 
 -- Original module: PositiveStrip
 section
-namespace Wigner.Strip.Chord
-open Set MeasureTheory Real Wigner.Fock Wigner.Strip.Interior
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] CStarAlgebra.toNormedRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Chord
+open Set MeasureTheory Real WignerPaperIPalomar.PlanarStrips.Fock WignerPaperIPalomar.PlanarStrips.Strip.Interior
 
 set_option maxHeartbeats 2500000 in
 theorem positive_strip {s : ℝ} (hs : log 2 / 2 < s) :
@@ -584,12 +596,12 @@ theorem positive_strip {s : ℝ} (hs : log 2 / 2 < s) :
         sSup (spectrum ℝ (localization hh hk)) ≤ 1 - d h := by
   sorry
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarStrips.Strip.Chord
 end
 
 -- Original module: RealEndpoint
 section
-namespace Wigner.Strip.Endpoint
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 open Filter Topology
 
 /-- The chosen frequency-dependent positive-perturbation amplitude for endpoint examples. -/
@@ -599,35 +611,35 @@ open Real MeasureTheory intervalIntegral
 /-- The real high-frequency radial profile 1+a_k cos(kt). -/
 def radius (k : ℕ) (t : ℝ) := 1 + amplitude k * cos (k*t)
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: PolarShape
 section
-namespace Wigner.Strip.Endpoint
-open Real MeasureTheory Filter Set Wigner.Fock
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
+open Real MeasureTheory Filter Set WignerPaperIPalomar.PlanarStrips.Fock
 
 /-- The actual filled radial body specified using the argument and radial profile. -/
 def shape (k : ℕ) := {z : ℂ | ‖z‖ ≤ radius k z.arg}
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: EndpointConvex
 section
-namespace Wigner.Strip.Endpoint
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 open Real Filter Topology
 open scoped ComplexConjugate
 
 /-- The unit complex direction exp(it). -/
 def direction (t : ℝ) : ℂ := Complex.exp ((t:ℂ) * Complex.I)
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: EndpointStrip
 section
-namespace Wigner.Strip.Endpoint
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 open Real Filter Topology
 
 /-- The complex analytic extension of the same high-frequency radial profile. -/
@@ -639,24 +651,26 @@ def polarCurvature (k : ℕ) (t : ℝ) : ℝ :=
   let v := deriv (radius k) t
   (r^2 + 2*v^2 - r * deriv (deriv (radius k)) t) / ((r^2+v^2) * √(r^2+v^2))
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: EndpointCurve
 section
-namespace Wigner.Strip.Endpoint
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 open Real Filter Set Metric Topology
 
 /-- The actual regular candidate polar boundary curve radius(k,t) times direction(t). -/
 def boundaryCurve (k : ℕ) (t : ℝ) : ℂ := radius k t • direction t
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: PhysicalEndpoint
 section
-namespace Wigner.Strip.Endpoint
-open Real MeasureTheory Filter Set Wigner.Fock
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] Complex.instFiniteDimensionalReal
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
+open Real MeasureTheory Filter Set WignerPaperIPalomar.PlanarStrips.Fock
 open scoped ComplexConjugate
 
 theorem strip_endpoint :
@@ -687,50 +701,51 @@ theorem symmetric_examples {s ε : ℝ} (hs : s ≤ log 2 / 2) (he : 0 < ε) (N 
         (∫ t, ‖f t‖^2) < ∫ z in shape k, (wigner (k:ℝ)⁻¹ f f z.re z.im).re := by
   sorry
 
-end Wigner.Strip.Endpoint
+end WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 end
 
 -- Original module: ShearAffinePerimeter
 section
 open Real MeasureTheory Set
-namespace Wigner.Shear
+namespace WignerPaperIPalomar.PlanarStrips.Shear
 
 /-- The real-coordinate disk sheared by the quadratic displacement εq². -/
 def oval (ε : ℝ) : Set (ℝ × ℝ) :=
   {z | z.1 ^ 2 + (z.2 - ε * z.1 ^ 2) ^ 2 ≤ 1}
 
-end Wigner.Shear
+end WignerPaperIPalomar.PlanarStrips.Shear
 end
 
 -- Original module: PlanarShearGeometry
 section
 open Real Set
-namespace Wigner.Shear
+namespace WignerPaperIPalomar.PlanarStrips.Shear
 
 theorem not_affine_disk {ε : ℝ} (hne : ε ≠ 0) (F : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ)) :
     oval ε ≠ F '' {z : ℝ × ℝ | z.1 ^ 2 + z.2 ^ 2 ≤ 1} := by
   sorry
 
-end Wigner.Shear
+end WignerPaperIPalomar.PlanarStrips.Shear
 end
 
 -- Original module: StripShearRadius
 section
-namespace Wigner.Strip.Shear
-open Set Filter Metric Topology Real Wigner.Strip.Chord
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Shear
+open Set Filter Metric Topology Real WignerPaperIPalomar.PlanarStrips.Strip.Chord
 open scoped ComplexConjugate
 
 /-- The complex-coordinate disk sheared by the quadratic imaginary displacement δq². -/
 def shearMask (δ : ℝ) : Set ℂ :=
   {z | z.re ^ 2 + (z.im - δ * z.re ^ 2) ^ 2 ≤ 1}
 
-end Wigner.Strip.Shear
+end WignerPaperIPalomar.PlanarStrips.Strip.Shear
 end
 
 -- Original module: StripFourthHarmonic
 section
-namespace Wigner.Strip.Fourth
-open Set Metric Real Wigner.Strip.Chord Wigner.Strip.Interior
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Fourth
+open Set Metric Real WignerPaperIPalomar.PlanarStrips.Strip.Chord WignerPaperIPalomar.PlanarStrips.Strip.Interior
 
 /-- The complex analytic fourth-harmonic radial perturbation of the unit disk. -/
 def radius (δ : ℝ) (z : ℂ) : ℂ := 1 + δ * Complex.cos (4 * z)
@@ -741,13 +756,15 @@ theorem not_ellipse {δ : ℝ} (hδ : δ ≠ 0)
     radialBody (radius δ) ≠ F '' closedBall (0 : ℂ) 1 := by
   sorry
 
-end Wigner.Strip.Fourth
+end WignerPaperIPalomar.PlanarStrips.Strip.Fourth
 end
 
 -- Original module: StripExampleWigner
 section
-namespace Wigner.Strip
-open Set Real MeasureTheory Wigner.Fock Wigner.Strip.Interior
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] Complex.instFiniteDimensionalReal
+namespace WignerPaperIPalomar.PlanarStrips.Strip
+open Set Real MeasureTheory WignerPaperIPalomar.PlanarStrips.Fock WignerPaperIPalomar.PlanarStrips.Strip.Interior
 open scoped Pointwise
 
 theorem strip_examples_wigner :
@@ -762,13 +779,15 @@ theorem strip_examples_wigner :
           (∫ z in T • K, wignerLp 1 f f z).re ≤ (1 - d ((T^2)⁻¹)) * ‖f‖^2 := by
   sorry
 
-end Wigner.Strip
+end WignerPaperIPalomar.PlanarStrips.Strip
 end
 
 -- Original module: PaperOneChordContinuation
 section
-namespace Wigner.Strip.Chord
-open Set Metric MeasureTheory Wigner.Fock Wigner.Strip.Interior
+attribute [-instance] CommCStarAlgebra.toNormedCommRing
+attribute [-instance] NonUnitalCStarAlgebra.toNormedSpace
+namespace WignerPaperIPalomar.PlanarStrips.Strip.Chord
+open Set Metric MeasureTheory WignerPaperIPalomar.PlanarStrips.Fock WignerPaperIPalomar.PlanarStrips.Strip.Interior
 
 set_option maxHeartbeats 1000000 in
 theorem chord_continuation {σ s : ℝ} (hσ : 0 < σ) (hs : σ < s) :
@@ -792,14 +811,14 @@ theorem chord_continuation {σ s : ℝ} (hσ : 0 < σ) (hs : σ < s) :
               2 * (↑(Real.sqrt ((u - (A t).re) * ((B t).re - u))) : ℂ) * G t u) := by
   sorry
 
-end Wigner.Strip.Chord
+end WignerPaperIPalomar.PlanarStrips.Strip.Chord
 end
 
 -- Original module: PaperOneStripSpectrum
 section
-namespace Wigner.Strip
-open Set Filter Topology Real MeasureTheory Wigner.Fock Wigner.Strip.Interior
-open Wigner.Strip.Endpoint
+namespace WignerPaperIPalomar.PlanarStrips.Strip
+open Set Filter Topology Real MeasureTheory WignerPaperIPalomar.PlanarStrips.Fock WignerPaperIPalomar.PlanarStrips.Strip.Interior
+open WignerPaperIPalomar.PlanarStrips.Strip.Endpoint
 
 theorem strip_spectral_examples {s ε : ℝ} (hs : s ≤ log 2 / 2) (he : 0 < ε) (N : ℕ) :
     ∃ k : ℕ, N ≤ k ∧ Even k ∧ Differentiable ℂ (radiusExt k) ∧
@@ -816,7 +835,7 @@ theorem strip_examples_spectral_gap :
     ∃ η R c : ℝ, 0 < η ∧ 1 < R ∧ 0 < c ∧
       ∀ δ : ℝ, |δ| < η →
         (δ ≠ 0 → ∀ F : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ),
-          Wigner.Shear.oval δ ≠ F '' {z : ℝ × ℝ | z.1 ^ 2 + z.2 ^ 2 ≤ 1}) ∧
+          WignerPaperIPalomar.PlanarStrips.Shear.oval δ ≠ F '' {z : ℝ × ℝ | z.1 ^ 2 + z.2 ^ 2 ≤ 1}) ∧
         (δ ≠ 0 → ∀ F : ℂ ≃ᵃ[ℝ] ℂ,
           Chord.radialBody (Fourth.radius δ) ≠ F '' Metric.closedBall (0 : ℂ) 1) ∧
         ∀ K : Set ℂ, (K = Shear.shearMask δ ∨ K = Chord.radialBody (Fourth.radius δ)) →
@@ -826,7 +845,7 @@ theorem strip_examples_spectral_gap :
             sSup (spectrum ℝ (localization hh hk)) ≤ 1 - c * min h 1 * exp (-R^2/h) := by
   sorry
 
-end Wigner.Strip
+end WignerPaperIPalomar.PlanarStrips.Strip
 end
 
 end

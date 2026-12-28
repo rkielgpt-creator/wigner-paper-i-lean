@@ -10,26 +10,28 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - config_path: comparator-quadrics.json
-            request_id: wignerquad01
-          - config_path: comparator-opposing.json
-            request_id: wigneroppo01
-          - config_path: comparator-planar-unbounded.json
-            request_id: wignerplun01
+          - config_path: comparator-quadrics-core.json
+            request_id: wignerqcor02
+          - config_path: comparator-quadrics-coherent.json
+            request_id: wignerqcoh02
+          - config_path: comparator-opposing-canonical.json
+            request_id: wigneroppo02
+          - config_path: comparator-planar-unbounded-canonical.json
+            request_id: wignerplun02
           - config_path: comparator-planar-strips.json
-            request_id: wignerplst01
-          - config_path: comparator-planar-rates.json
-            request_id: wignerplra01
-          - config_path: comparator-planar-walk.json
-            request_id: wignerplwa01
-          - config_path: comparator-planar-generic.json
-            request_id: wignerplge01
+            request_id: wignerplst02
+          - config_path: comparator-planar-rates-canonical.json
+            request_id: wignerplra02
+          - config_path: comparator-planar-walk-canonical.json
+            request_id: wignerplwa02
+          - config_path: comparator-planar-generic-canonical.json
+            request_id: wignerplge02
           - config_path: comparator-planar-oval-rigidity.json
-            request_id: wignerplor01
+            request_id: wignerplor02
           - config_path: comparator-planar-oval-localization.json
-            request_id: wignerplol01
-          - config_path: comparator-analytic.json
-            request_id: wigneranly01
+            request_id: wignerplol02
+          - config_path: comparator-analytic-canonical.json
+            request_id: wigneranly02
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: ${{ github.repository }}

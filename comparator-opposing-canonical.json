@@ -1,0 +1,31 @@
+{
+  "challenge_module": "WignerPaperIChallengeOpposingCanonical",
+  "solution_module": "WignerPaperISolutionOpposingCanonical",
+  "theorem_names": [
+    "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level",
+    "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral",
+    "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first",
+    "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit",
+    "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled",
+    "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation",
+    "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet",
+    "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff",
+    "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable",
+    "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "WignerPaperIChallengeQuadricsCoherent",
+  "solution_module": "WignerPaperISolutionQuadricsCoherent",
+  "theorem_names": [
+    "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma",
+    "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum",
+    "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp",
+    "WignerPaperIPalomar.QuadricsCoherent.gamma_mem",
+    "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

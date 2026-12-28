@@ -1,0 +1,26 @@
+{
+  "challenge_module": "WignerPaperIChallengeAnalyticCanonical",
+  "solution_module": "WignerPaperISolutionAnalyticCanonical",
+  "theorem_names": [
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+    "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square",
+    "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

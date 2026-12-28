@@ -1,26 +1,40 @@
 {
+  "schema": "wigner-palomar-canonical-coverage-v2",
   "published_doi": "10.5281/zenodo.25699257",
   "source_zip_sha256": "f0adbb0046f77bd2e7ac963b385526d1ce5f9ffdfe13140ae914602d69395173",
   "published_coverage_sha256": "7c3a1c0c13f976847e95fb7b9452a59a9e8ae17f777163200819d3191d814156",
-  "scope": "Selected independent Palomar source-only theorem interfaces. These are the exact principal endpoints and necessary formation targets for the 48 numbered published results; prior full native audit is in the published record. Separate actual official full preflight and registry registration are required.",
+  "scope": "Eleven independently reviewed canonical source interfaces cover the 48 numbered published statements. Their 103 selected principal native theorem names retain the published numbered-statement mapping. The 30 separately selected formation target occurrences represent 25 distinct native support theorems outside the 264-name published numbered-statement map, used by the genuine literal definitions. The 133 configured canonical theorem names are distinct and map to 128 distinct native names, not 133 new mathematical results. The ordinary genuine HasContactGraph definition is retained as a statement dependency and not counted as a comparator theorem. Historical verification of 2766 original modules and the 264-name published map are separate evidence. The eleven selected configurations each passed separate preparatory stock verification, including full recursive statement and ordinary dependency comparison and a fresh default Lean kernel check. Collectively these checks covered all 133 configured canonical theorem slots and 133 corresponding native theorem audit slots using only the three standard axioms, and all 133 genuine direct native proof references. These are 266 ordered audit occurrences, not 266 distinct new mathematical results. Official Palomar full mechanical preflight, including the separately required second kernel, and registry acceptance are distinct and are not claimed here.",
   "counts": {
-    "configs": 10,
+    "configs": 11,
     "numbered_labels": 48,
     "principal_distinct": 103,
     "ordinary_definition": 1,
     "comparator_target_occurrences": 133,
-    "comparator_target_distinct": 128,
+    "comparator_target_distinct": 133,
+    "native_comparator_target_distinct": 128,
     "formation_target_occurrences": 30,
-    "formation_target_distinct": 25
+    "formation_target_distinct": 30,
+    "native_formation_target_distinct": 25,
+    "historical_published_mapped_names": 264
   },
   "components": [
     {
-      "comparator_path": "comparator-quadrics.json",
-      "challenge_module": "WignerPaperIChallengeQuadrics",
-      "challenge_sha256": "22e209cff0cc734ef2ddd24f9b0243c0ecac4e82ff310d86291606a279ccae40",
-      "solution_module": "WignerPaperISolutionQuadrics",
-      "solution_sha256": "caa4399411a319f5fa1731fe19526fcd5a2b97e8bccc6883fdd4aefa78a9837a",
-      "comparator_sha256": "887ace1b2da73eaec60dfb37894ebf056fa4b681b89765291fab3e1b1d14da69",
+      "family": "QuadricsCore",
+      "comparator_path": "comparator-quadrics-core.json",
+      "challenge_module": "WignerPaperIChallengeQuadricsCore",
+      "challenge_sha256": "def4dd428a15a9c43ffa3e7dc0fb13ed2560173be2033554c15be9775d0ccac9",
+      "challenge_lines": 829,
+      "challenge_bytes": 37410,
+      "solution_module": "WignerPaperISolutionQuadricsCore",
+      "solution_sha256": "bc9471cac97d6655cfda5f9d6aef2318fa6665dbec560541346d04a86d04df65",
+      "comparator_sha256": "5787b43542dec58c7493605185afcc74e02a50493259c73dc11e5ceaf6ac248d",
+      "solution_support_modules": [
+        {
+          "path": "WignerPaperIPalomarQuadricsCoreDefinitions.lean",
+          "module": "WignerPaperIPalomarQuadricsCoreDefinitions",
+          "sha256": "ce12d0afb07920ca48c77ef95c89ee0688c0467ac60da3fdd4c28b5d509879dd"
+        }
+      ],
       "numbered_labels": [
         {
           "document": "paper",
@@ -32,10 +46,15 @@
             "38"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame",
+            "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef"
+          ],
+          "native_theorems": [
             "Flandrin.unit_ellipsoid_of_frame",
             "Flandrin.unit_ellipsoid_of_posDef"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -47,11 +66,17 @@
             "58"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension",
+            "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension",
+            "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one"
+          ],
+          "native_theorems": [
             "Flandrin.psd_unique_bounded_extension",
             "Flandrin.ellipsoid_class_sharp_fixed_dimension",
             "Flandrin.vacuumMass_tendsto_one"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -63,9 +88,13 @@
             "124"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.allpass_proposition"
+          ],
+          "native_theorems": [
             "Flandrin.allpass_proposition"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -77,11 +106,17 @@
             "174"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.clock_orientation_sign",
+            "WignerPaperIPalomar.Quadrics.clock_deletion_lemma",
+            "WignerPaperIPalomar.Quadrics.clock_deletion_empty"
+          ],
+          "native_theorems": [
             "Flandrin.clock_orientation_sign",
             "Flandrin.clock_deletion_lemma",
             "Flandrin.clock_deletion_empty"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -93,11 +128,17 @@
             "225"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.ordered_parity_ratio",
+            "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization",
+            "WignerPaperIPalomar.Quadrics.ordered_clock_density"
+          ],
+          "native_theorems": [
             "Flandrin.ordered_parity_ratio",
             "Flandrin.ordered_chamber_normalization",
             "Flandrin.ordered_clock_density"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -109,23 +150,13 @@
             "343"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.mode_dominance_lemma"
+          ],
+          "native_theorems": [
             "Flandrin.mode_dominance_lemma"
           ],
-          "ordinaryDefinitions": []
-        },
-        {
-          "document": "paper",
-          "number": "2.8",
-          "label": "quad:compression",
-          "source": "quadrics.tex",
-          "lines": [
-            "389",
-            "392"
-          ],
-          "theorems": [
-            "Flandrin.ellipsoid_compression_lemma"
-          ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -137,23 +168,13 @@
             "23"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels"
+          ],
+          "native_theorems": [
             "Flandrin.FixedCount.commuting_boolean_sublevels"
           ],
-          "ordinaryDefinitions": []
-        },
-        {
-          "document": "paper",
-          "number": "2.10",
-          "label": "th:many",
-          "source": "intersections.tex",
-          "lines": [
-            "31",
-            "42"
-          ],
-          "theorems": [
-            "Flandrin.commuting_cut_spectrum"
-          ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -165,9 +186,13 @@
             "36"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels"
+          ],
+          "native_theorems": [
             "Flandrin.FixedCount.commuting_boolean_sublevels"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -179,9 +204,13 @@
             "76"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal"
+          ],
+          "native_theorems": [
             "Flandrin.FixedCount.fc_normal"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -193,10 +222,15 @@
             "228"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate",
+            "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate"
+          ],
+          "native_theorems": [
             "Flandrin.FixedCount.scalar_estimate",
             "Flandrin.FixedCount.Difference.normal_estimate"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -208,9 +242,13 @@
             "254"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite"
+          ],
+          "native_theorems": [
             "WignerPaperIFixedEuler.fc_finite"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -222,25 +260,17 @@
             "365"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box",
+            "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound",
+            "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns"
+          ],
+          "native_theorems": [
             "Flandrin.FixedCount.Oscillator.fc_box",
             "Flandrin.FixedCount.Radial.exceptional_bound",
             "Flandrin.FixedCount.Oscillation.box_small_columns"
           ],
-          "ordinaryDefinitions": []
-        },
-        {
-          "document": "supplement",
-          "number": "2.1",
-          "label": "sup:many-thm",
-          "source": "diverge.tex",
-          "lines": [
-            "14",
-            "26"
-          ],
-          "theorems": [
-            "Flandrin.commuting_cut_spectrum"
-          ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -252,13 +282,43 @@
             "93"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma",
+            "WignerPaperIPalomar.Quadrics.bulk_profile_formula"
+          ],
+          "native_theorems": [
             "Flandrin.commuting_bulk_lemma",
             "Flandrin.bulk_profile_formula"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame",
+        "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef",
+        "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension",
+        "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension",
+        "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one",
+        "WignerPaperIPalomar.Quadrics.allpass_proposition",
+        "WignerPaperIPalomar.Quadrics.clock_orientation_sign",
+        "WignerPaperIPalomar.Quadrics.clock_deletion_lemma",
+        "WignerPaperIPalomar.Quadrics.clock_deletion_empty",
+        "WignerPaperIPalomar.Quadrics.ordered_parity_ratio",
+        "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization",
+        "WignerPaperIPalomar.Quadrics.ordered_clock_density",
+        "WignerPaperIPalomar.Quadrics.mode_dominance_lemma",
+        "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels",
+        "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal",
+        "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate",
+        "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns",
+        "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma",
+        "WignerPaperIPalomar.Quadrics.bulk_profile_formula"
+      ],
+      "native_principal_theorems": [
         "Flandrin.unit_ellipsoid_of_frame",
         "Flandrin.unit_ellipsoid_of_posDef",
         "Flandrin.psd_unique_bounded_extension",
@@ -272,9 +332,7 @@
         "Flandrin.ordered_chamber_normalization",
         "Flandrin.ordered_clock_density",
         "Flandrin.mode_dominance_lemma",
-        "Flandrin.ellipsoid_compression_lemma",
         "Flandrin.FixedCount.commuting_boolean_sublevels",
-        "Flandrin.commuting_cut_spectrum",
         "Flandrin.FixedCount.fc_normal",
         "Flandrin.FixedCount.scalar_estimate",
         "Flandrin.FixedCount.Difference.normal_estimate",
@@ -286,49 +344,299 @@
         "Flandrin.bulk_profile_formula"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
+      "formation_theorems": [],
+      "native_formation_theorems": [],
+      "comparator_theorem_names": [
+        "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame",
+        "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef",
+        "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension",
+        "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension",
+        "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one",
+        "WignerPaperIPalomar.Quadrics.allpass_proposition",
+        "WignerPaperIPalomar.Quadrics.clock_orientation_sign",
+        "WignerPaperIPalomar.Quadrics.clock_deletion_lemma",
+        "WignerPaperIPalomar.Quadrics.clock_deletion_empty",
+        "WignerPaperIPalomar.Quadrics.ordered_parity_ratio",
+        "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization",
+        "WignerPaperIPalomar.Quadrics.ordered_clock_density",
+        "WignerPaperIPalomar.Quadrics.mode_dominance_lemma",
+        "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels",
+        "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal",
+        "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate",
+        "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound",
+        "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns",
+        "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma",
+        "WignerPaperIPalomar.Quadrics.bulk_profile_formula"
+      ],
+      "native_target_map": [
+        {
+          "native": "Flandrin.unit_ellipsoid_of_frame",
+          "canonical": "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_frame",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.unit_ellipsoid_of_posDef",
+          "canonical": "WignerPaperIPalomar.Quadrics.unit_ellipsoid_of_posDef",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.psd_unique_bounded_extension",
+          "canonical": "WignerPaperIPalomar.Quadrics.psd_unique_bounded_extension",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.ellipsoid_class_sharp_fixed_dimension",
+          "canonical": "WignerPaperIPalomar.Quadrics.ellipsoid_class_sharp_fixed_dimension",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.vacuumMass_tendsto_one",
+          "canonical": "WignerPaperIPalomar.Quadrics.vacuumMass_tendsto_one",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.allpass_proposition",
+          "canonical": "WignerPaperIPalomar.Quadrics.allpass_proposition",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.clock_orientation_sign",
+          "canonical": "WignerPaperIPalomar.Quadrics.clock_orientation_sign",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.clock_deletion_lemma",
+          "canonical": "WignerPaperIPalomar.Quadrics.clock_deletion_lemma",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.clock_deletion_empty",
+          "canonical": "WignerPaperIPalomar.Quadrics.clock_deletion_empty",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.ordered_parity_ratio",
+          "canonical": "WignerPaperIPalomar.Quadrics.ordered_parity_ratio",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.ordered_chamber_normalization",
+          "canonical": "WignerPaperIPalomar.Quadrics.ordered_chamber_normalization",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.ordered_clock_density",
+          "canonical": "WignerPaperIPalomar.Quadrics.ordered_clock_density",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.mode_dominance_lemma",
+          "canonical": "WignerPaperIPalomar.Quadrics.mode_dominance_lemma",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.commuting_boolean_sublevels",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.commuting_boolean_sublevels",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.fc_normal",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.fc_normal",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.scalar_estimate",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.scalar_estimate",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.Difference.normal_estimate",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.Difference.normal_estimate",
+          "role": "principal"
+        },
+        {
+          "native": "WignerPaperIFixedEuler.fc_finite",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedEuler.fc_finite",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.Oscillator.fc_box",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.Oscillator.fc_box",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.Radial.exceptional_bound",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.Radial.exceptional_bound",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.FixedCount.Oscillation.box_small_columns",
+          "canonical": "WignerPaperIPalomar.Quadrics.FixedCount.Oscillation.box_small_columns",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.commuting_bulk_lemma",
+          "canonical": "WignerPaperIPalomar.Quadrics.commuting_bulk_lemma",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.bulk_profile_formula",
+          "canonical": "WignerPaperIPalomar.Quadrics.bulk_profile_formula",
+          "role": "principal"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
+    },
+    {
+      "family": "QuadricsCoherent",
+      "comparator_path": "comparator-quadrics-coherent.json",
+      "challenge_module": "WignerPaperIChallengeQuadricsCoherent",
+      "challenge_sha256": "098d089329e132368319cf3546978650cbffc69be4e952972d828c365c7b1ca6",
+      "challenge_lines": 245,
+      "challenge_bytes": 11772,
+      "solution_module": "WignerPaperISolutionQuadricsCoherent",
+      "solution_sha256": "43eb8dfc026752d3fa3ce4d33c602472fe23eef680b6a3c30f2b848edcd76729",
+      "comparator_sha256": "ed30aea08dd306d520032adbb2176f05c76a8a45de3dbdb7638b089600a513e5",
+      "solution_support_modules": [],
+      "numbered_labels": [
+        {
+          "document": "paper",
+          "number": "2.8",
+          "label": "quad:compression",
+          "source": "quadrics.tex",
+          "lines": [
+            "389",
+            "392"
+          ],
+          "theorems": [
+            "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma"
+          ],
+          "native_theorems": [
+            "Flandrin.ellipsoid_compression_lemma"
+          ],
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
+        },
+        {
+          "document": "paper",
+          "number": "2.10",
+          "label": "th:many",
+          "source": "intersections.tex",
+          "lines": [
+            "31",
+            "42"
+          ],
+          "theorems": [
+            "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum"
+          ],
+          "native_theorems": [
+            "Flandrin.commuting_cut_spectrum"
+          ],
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
+        },
+        {
+          "document": "supplement",
+          "number": "2.1",
+          "label": "sup:many-thm",
+          "source": "diverge.tex",
+          "lines": [
+            "14",
+            "26"
+          ],
+          "theorems": [
+            "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum"
+          ],
+          "native_theorems": [
+            "Flandrin.commuting_cut_spectrum"
+          ],
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
+        }
+      ],
+      "principal_theorems": [
+        "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma",
+        "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum"
+      ],
+      "native_principal_theorems": [
+        "Flandrin.ellipsoid_compression_lemma",
+        "Flandrin.commuting_cut_spectrum"
+      ],
+      "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp",
+        "WignerPaperIPalomar.QuadricsCoherent.gamma_mem",
+        "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann"
+      ],
+      "native_formation_theorems": [
         "Flandrin.packetVec_memLp",
         "Flandrin.gamma_mem",
         "Flandrin.exists_bargmann"
       ],
       "comparator_theorem_names": [
-        "Flandrin.unit_ellipsoid_of_frame",
-        "Flandrin.unit_ellipsoid_of_posDef",
-        "Flandrin.psd_unique_bounded_extension",
-        "Flandrin.ellipsoid_class_sharp_fixed_dimension",
-        "Flandrin.vacuumMass_tendsto_one",
-        "Flandrin.allpass_proposition",
-        "Flandrin.clock_orientation_sign",
-        "Flandrin.clock_deletion_lemma",
-        "Flandrin.clock_deletion_empty",
-        "Flandrin.ordered_parity_ratio",
-        "Flandrin.ordered_chamber_normalization",
-        "Flandrin.ordered_clock_density",
-        "Flandrin.mode_dominance_lemma",
-        "Flandrin.ellipsoid_compression_lemma",
-        "Flandrin.FixedCount.commuting_boolean_sublevels",
-        "Flandrin.commuting_cut_spectrum",
-        "Flandrin.FixedCount.fc_normal",
-        "Flandrin.FixedCount.scalar_estimate",
-        "Flandrin.FixedCount.Difference.normal_estimate",
-        "WignerPaperIFixedEuler.fc_finite",
-        "Flandrin.FixedCount.Oscillator.fc_box",
-        "Flandrin.FixedCount.Radial.exceptional_bound",
-        "Flandrin.FixedCount.Oscillation.box_small_columns",
-        "Flandrin.commuting_bulk_lemma",
-        "Flandrin.bulk_profile_formula",
-        "Flandrin.packetVec_memLp",
-        "Flandrin.gamma_mem",
-        "Flandrin.exists_bargmann"
-      ]
+        "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma",
+        "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum",
+        "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp",
+        "WignerPaperIPalomar.QuadricsCoherent.gamma_mem",
+        "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann"
+      ],
+      "native_target_map": [
+        {
+          "native": "Flandrin.ellipsoid_compression_lemma",
+          "canonical": "WignerPaperIPalomar.QuadricsCoherent.ellipsoid_compression_lemma",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.commuting_cut_spectrum",
+          "canonical": "WignerPaperIPalomar.QuadricsCoherent.commuting_cut_spectrum",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.packetVec_memLp",
+          "canonical": "WignerPaperIPalomar.QuadricsCoherent.packetVec_memLp",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.gamma_mem",
+          "canonical": "WignerPaperIPalomar.QuadricsCoherent.gamma_mem",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.exists_bargmann",
+          "canonical": "WignerPaperIPalomar.QuadricsCoherent.exists_bargmann",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-opposing.json",
-      "challenge_module": "WignerPaperIChallengeOpposing",
-      "challenge_sha256": "715d7f57a6fadc0dfe1b0200093b77d80df9f8a3c468d9b4f01ab150f471610d",
-      "solution_module": "WignerPaperISolutionOpposing",
-      "solution_sha256": "aee7da8271befb16a24d17c60649d1d4902919be7e55d589364a77bc95180136",
-      "comparator_sha256": "1f1d9448869198dbd1b07637d944d31f8975463bb46ecac347c259e315da6945",
+      "family": "Opposing",
+      "comparator_path": "comparator-opposing-canonical.json",
+      "challenge_module": "WignerPaperIChallengeOpposingCanonical",
+      "challenge_sha256": "2aff9fe3f07d8fbb034528200d2c809e0711cb9875ea6ad80ddc9a475c454de0",
+      "challenge_lines": 798,
+      "challenge_bytes": 39703,
+      "solution_module": "WignerPaperISolutionOpposingCanonical",
+      "solution_sha256": "61be0d9d6e6df9b595be9fae771890cb8244abd1bbd1f66fa646c2f18fa6a94a",
+      "comparator_sha256": "3cc033fe720935c0134b61984c432df8d7479fd207f13a73fd3da52b49054d21",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -340,12 +648,19 @@
             "70"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level",
+            "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation",
+            "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq",
+            "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection"
+          ],
+          "native_theorems": [
             "Flandrin.opposing_spectrum_large_level",
             "Flandrin.opposing_operator_noncommutation",
             "Flandrin.InverseCutoff.opposingIntersection_eq",
             "Flandrin.InverseCutoff.uniform_opposing_intersection"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -357,9 +672,13 @@
             "247"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level"
+          ],
+          "native_theorems": [
             "Flandrin.opposing_spectrum_large_level"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -371,9 +690,13 @@
             "334"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation"
+          ],
+          "native_theorems": [
             "Flandrin.opposing_operator_noncommutation"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -385,9 +708,13 @@
             "13"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper"
+          ],
+          "native_theorems": [
             "Flandrin.InverseCutoff.uniform_opposing_upper"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -399,9 +726,13 @@
             "23"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral"
+          ],
+          "native_theorems": [
             "Flandrin.InverseCutoff.uniform_caustic_integral"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -413,13 +744,21 @@
             "474"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first",
+            "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit",
+            "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled",
+            "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation",
+            "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet"
+          ],
+          "native_theorems": [
             "Flandrin.OpposingTemporal.Stationary.Local.first",
             "Flandrin.OpposingTemporal.Stationary.Local.unit",
             "Flandrin.OpposingTemporal.Stationary.Local.scaled",
             "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
             "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -431,13 +770,33 @@
             "684"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff",
+            "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier"
+          ],
+          "native_theorems": [
             "Flandrin.OpposingCutoff.quadratic_cutoff",
             "Flandrin.OpposingCutoff.packet_fourier"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level",
+        "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet",
+        "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff",
+        "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier"
+      ],
+      "native_principal_theorems": [
         "Flandrin.opposing_spectrum_large_level",
         "Flandrin.opposing_operator_noncommutation",
         "Flandrin.InverseCutoff.opposingIntersection_eq",
@@ -453,7 +812,17 @@
         "Flandrin.OpposingCutoff.packet_fourier"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable"
+      ],
+      "native_formation_theorems": [
         "Flandrin.InverseCutoff.weightedForm_bound",
         "Flandrin.InverseCutoff.weightedForm_addL",
         "Flandrin.InverseCutoff.weightedForm_addR",
@@ -463,35 +832,148 @@
         "Flandrin.InverseCutoff.paperIndicator_integrable"
       ],
       "comparator_theorem_names": [
-        "Flandrin.opposing_spectrum_large_level",
-        "Flandrin.opposing_operator_noncommutation",
-        "Flandrin.InverseCutoff.opposingIntersection_eq",
-        "Flandrin.InverseCutoff.uniform_opposing_intersection",
-        "Flandrin.InverseCutoff.uniform_opposing_upper",
-        "Flandrin.InverseCutoff.uniform_caustic_integral",
-        "Flandrin.OpposingTemporal.Stationary.Local.first",
-        "Flandrin.OpposingTemporal.Stationary.Local.unit",
-        "Flandrin.OpposingTemporal.Stationary.Local.scaled",
-        "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
-        "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet",
-        "Flandrin.OpposingCutoff.quadratic_cutoff",
-        "Flandrin.OpposingCutoff.packet_fourier",
-        "Flandrin.InverseCutoff.weightedForm_bound",
-        "Flandrin.InverseCutoff.weightedForm_addL",
-        "Flandrin.InverseCutoff.weightedForm_addR",
-        "Flandrin.InverseCutoff.weightedForm_smulL",
-        "Flandrin.InverseCutoff.weightedForm_smulR",
-        "Flandrin.InverseCutoff.dampedShearSymbol_integrable",
-        "Flandrin.InverseCutoff.paperIndicator_integrable"
-      ]
+        "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level",
+        "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation",
+        "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet",
+        "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff",
+        "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable",
+        "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable"
+      ],
+      "native_target_map": [
+        {
+          "native": "Flandrin.opposing_spectrum_large_level",
+          "canonical": "WignerPaperIPalomar.Opposing.opposing_spectrum_large_level",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.opposing_operator_noncommutation",
+          "canonical": "WignerPaperIPalomar.Opposing.opposing_operator_noncommutation",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.opposingIntersection_eq",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.opposingIntersection_eq",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.uniform_opposing_intersection",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_intersection",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.uniform_opposing_upper",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_opposing_upper",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.uniform_caustic_integral",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.uniform_caustic_integral",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingTemporal.Stationary.Local.first",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.first",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingTemporal.Stationary.Local.unit",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.unit",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingTemporal.Stationary.Local.scaled",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.scaled",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingTemporal.Stationary.Local.perturbation",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.perturbation",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingTemporal.Stationary.Local.Amplitude.packet",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingTemporal.Stationary.Local.Amplitude.packet",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingCutoff.quadratic_cutoff",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingCutoff.quadratic_cutoff",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.OpposingCutoff.packet_fourier",
+          "canonical": "WignerPaperIPalomar.Opposing.OpposingCutoff.packet_fourier",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.weightedForm_bound",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_bound",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.weightedForm_addL",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addL",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.weightedForm_addR",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_addR",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.weightedForm_smulL",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulL",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.weightedForm_smulR",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.weightedForm_smulR",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.dampedShearSymbol_integrable",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.dampedShearSymbol_integrable",
+          "role": "formation"
+        },
+        {
+          "native": "Flandrin.InverseCutoff.paperIndicator_integrable",
+          "canonical": "WignerPaperIPalomar.Opposing.InverseCutoff.paperIndicator_integrable",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-planar-unbounded.json",
-      "challenge_module": "WignerPaperIChallengePlanarUnbounded",
-      "challenge_sha256": "cf2242fee8ac3ccd868491eae6cf479a9d4ce1617b26dc04f6406357e6028a00",
-      "solution_module": "WignerPaperISolutionPlanarUnbounded",
-      "solution_sha256": "8f75a194500476eb4dcf8a4744ed9a75f55692e11ee7ba3c9a206593ac1ff1ed",
-      "comparator_sha256": "eb898147974e5489867c9154b2f5437b671eff45d6bad8f4cfbfe3092bd9c5dd",
+      "family": "PlanarUnbounded",
+      "comparator_path": "comparator-planar-unbounded-canonical.json",
+      "challenge_module": "WignerPaperIChallengePlanarUnboundedCanonical",
+      "challenge_sha256": "873e5d58a82cb98531f26bd5216a2c9818fb38c2854caebee66ad8b6bd4b551d",
+      "challenge_lines": 998,
+      "challenge_bytes": 44065,
+      "solution_module": "WignerPaperISolutionPlanarUnboundedCanonical",
+      "solution_sha256": "8b6bdfad2d2552311cd7fe9a42cef28cea646e89f6488eccb1fd0c09492d72f6",
+      "comparator_sha256": "435b89ed200d2e9b24022d30f05c3364e5db3ffa8981cc451827357175a573fb",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -503,11 +985,17 @@
             "47"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative",
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot"
+          ],
+          "native_theorems": [
             "Wigner.PaperOneSpectral.unbounded_form_alternative",
             "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
             "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -519,10 +1007,15 @@
             "75"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff",
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.graph_index_iff",
             "Wigner.NegativeCorrection.graph_index_dichotomy"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -534,9 +1027,13 @@
             "108"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.gaussian_local_continuation"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -548,9 +1045,13 @@
             "238"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.finite_index_entire"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -562,10 +1063,15 @@
             "333"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire",
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.finite_index_entire",
             "Wigner.NegativeCorrection.halfplaneGram_negative_count"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -577,9 +1083,13 @@
             "407"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.carrier_amplification_distinct"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -591,13 +1101,31 @@
             "606"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion",
+            "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+          ],
+          "native_theorems": [
             "Wigner.NegativeCorrection.proper_interval_exclusion",
             "Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
+      ],
+      "native_principal_theorems": [
         "Wigner.PaperOneSpectral.unbounded_form_alternative",
         "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
         "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
@@ -611,35 +1139,124 @@
         "Wigner.NegativeCorrection.finiteLeftEndpointExclusion"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner"
+      ],
+      "native_formation_theorems": [
         "Wigner.Fock.wignerLp_swap",
         "Wigner.Fock.plane_wigner_integrable",
         "Wigner.Fock.wignerLp_inner"
       ],
       "comparator_theorem_names": [
-        "Wigner.PaperOneSpectral.unbounded_form_alternative",
-        "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
-        "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
-        "Wigner.NegativeCorrection.graph_index_iff",
-        "Wigner.NegativeCorrection.graph_index_dichotomy",
-        "Wigner.NegativeCorrection.gaussian_local_continuation",
-        "Wigner.NegativeCorrection.finite_index_entire",
-        "Wigner.NegativeCorrection.halfplaneGram_negative_count",
-        "Wigner.NegativeCorrection.carrier_amplification_distinct",
-        "Wigner.NegativeCorrection.proper_interval_exclusion",
-        "Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
-        "Wigner.Fock.wignerLp_swap",
-        "Wigner.Fock.plane_wigner_integrable",
-        "Wigner.Fock.wignerLp_inner"
-      ]
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable",
+        "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.PaperOneSpectral.unbounded_form_alternative",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_form_alternative",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.unbounded_operator_from_actual_graph_bound_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.PaperOneSpectral.physicalWigner_convex_diagonal_uniform_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.graph_index_iff",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_iff",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.graph_index_dichotomy",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.graph_index_dichotomy",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.gaussian_local_continuation",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.gaussian_local_continuation",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.finite_index_entire",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finite_index_entire",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.halfplaneGram_negative_count",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.halfplaneGram_negative_count",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.carrier_amplification_distinct",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.carrier_amplification_distinct",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.proper_interval_exclusion",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.proper_interval_exclusion",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.NegativeCorrection.finiteLeftEndpointExclusion",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.wignerLp_swap",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_swap",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.plane_wigner_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.plane_wigner_integrable",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.wignerLp_inner",
+          "canonical": "WignerPaperIPalomar.PlanarUnbounded.Wigner.Fock.wignerLp_inner",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
+      "family": "PlanarStrips",
       "comparator_path": "comparator-planar-strips.json",
       "challenge_module": "WignerPaperIChallengePlanarStrips",
-      "challenge_sha256": "b42634395974464bd5ef991dda90da4fd228a1539043be743e635826c4715c73",
+      "challenge_sha256": "146a0580e5c24cc325dbb3a268872fa9822b960b12e8ddab0134d8285dddac8c",
+      "challenge_lines": 852,
+      "challenge_bytes": 36149,
       "solution_module": "WignerPaperISolutionPlanarStrips",
-      "solution_sha256": "3b173e3e56c94b7dbc780e0cf5f3c210f9b5b8fbaa559b7c9e42cdc4f40b40d7",
-      "comparator_sha256": "fb6b321d7d6d632f5e0fd1e9a6aa39fbebc659f2afa002da17c5d2e192203c41",
+      "solution_sha256": "8d107571f61ed8a63a8a8aeabaa334d62ea266de22921950e04c1323a70af8f7",
+      "comparator_sha256": "6640afaf7dd5ee7c9f690443bf85d1328b4a9b74f92667f5446fd8afd7ef96e0",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -651,12 +1268,19 @@
             "37"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarStrips.Strip.strip_spectral_examples",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.strip_endpoint",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.symmetric_examples"
+          ],
+          "native_theorems": [
             "Wigner.Strip.strip_spectral_examples",
             "Wigner.Strip.Chord.positive_strip",
             "Wigner.Strip.Endpoint.strip_endpoint",
             "Wigner.Strip.Endpoint.symmetric_examples"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -668,13 +1292,21 @@
             "48"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_spectral_gap",
+            "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_wigner",
+            "WignerPaperIPalomar.PlanarStrips.Shear.not_affine_disk",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Fourth.not_ellipse",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip"
+          ],
+          "native_theorems": [
             "Wigner.Strip.strip_examples_spectral_gap",
             "Wigner.Strip.strip_examples_wigner",
             "Wigner.Shear.not_affine_disk",
             "Wigner.Strip.Fourth.not_ellipse",
             "Wigner.Strip.Chord.positive_strip"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -686,9 +1318,13 @@
             "120"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarStrips.Strip.Chord.chord_continuation"
+          ],
+          "native_theorems": [
             "Wigner.Strip.Chord.chord_continuation"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -700,9 +1336,13 @@
             "258"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarStrips.Fock.hermite_tail"
+          ],
+          "native_theorems": [
             "Wigner.Fock.hermite_tail"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -714,15 +1354,38 @@
             "377"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarStrips.Strip.Decay.action_gap",
+            "WignerPaperIPalomar.PlanarStrips.Strip.Decay.local_slope_of_tangent",
+            "WignerPaperIPalomar.PlanarStrips.Fock.cost_approachable",
+            "WignerPaperIPalomar.PlanarStrips.Fock.critical_eq"
+          ],
+          "native_theorems": [
             "Wigner.Strip.Decay.action_gap",
             "Wigner.Strip.Decay.local_slope_of_tangent",
             "Wigner.Fock.cost_approachable",
             "Wigner.Fock.critical_eq"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_spectral_examples",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.strip_endpoint",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.symmetric_examples",
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_spectral_gap",
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_wigner",
+        "WignerPaperIPalomar.PlanarStrips.Shear.not_affine_disk",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Fourth.not_ellipse",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Chord.chord_continuation",
+        "WignerPaperIPalomar.PlanarStrips.Fock.hermite_tail",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Decay.action_gap",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Decay.local_slope_of_tangent",
+        "WignerPaperIPalomar.PlanarStrips.Fock.cost_approachable",
+        "WignerPaperIPalomar.PlanarStrips.Fock.critical_eq"
+      ],
+      "native_principal_theorems": [
         "Wigner.Strip.strip_spectral_examples",
         "Wigner.Strip.Chord.positive_strip",
         "Wigner.Strip.Endpoint.strip_endpoint",
@@ -739,34 +1402,126 @@
         "Wigner.Fock.critical_eq"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarStrips.Strip.Interior.point_integrable"
+      ],
+      "native_formation_theorems": [
         "Wigner.Strip.Interior.point_integrable"
       ],
       "comparator_theorem_names": [
-        "Wigner.Strip.strip_spectral_examples",
-        "Wigner.Strip.Chord.positive_strip",
-        "Wigner.Strip.Endpoint.strip_endpoint",
-        "Wigner.Strip.Endpoint.symmetric_examples",
-        "Wigner.Strip.strip_examples_spectral_gap",
-        "Wigner.Strip.strip_examples_wigner",
-        "Wigner.Shear.not_affine_disk",
-        "Wigner.Strip.Fourth.not_ellipse",
-        "Wigner.Strip.Chord.chord_continuation",
-        "Wigner.Fock.hermite_tail",
-        "Wigner.Strip.Decay.action_gap",
-        "Wigner.Strip.Decay.local_slope_of_tangent",
-        "Wigner.Fock.cost_approachable",
-        "Wigner.Fock.critical_eq",
-        "Wigner.Strip.Interior.point_integrable"
-      ]
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_spectral_examples",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.strip_endpoint",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.symmetric_examples",
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_spectral_gap",
+        "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_wigner",
+        "WignerPaperIPalomar.PlanarStrips.Shear.not_affine_disk",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Fourth.not_ellipse",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Chord.chord_continuation",
+        "WignerPaperIPalomar.PlanarStrips.Fock.hermite_tail",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Decay.action_gap",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Decay.local_slope_of_tangent",
+        "WignerPaperIPalomar.PlanarStrips.Fock.cost_approachable",
+        "WignerPaperIPalomar.PlanarStrips.Fock.critical_eq",
+        "WignerPaperIPalomar.PlanarStrips.Strip.Interior.point_integrable"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Strip.strip_spectral_examples",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.strip_spectral_examples",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Chord.positive_strip",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Chord.positive_strip",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Endpoint.strip_endpoint",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.strip_endpoint",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Endpoint.symmetric_examples",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Endpoint.symmetric_examples",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.strip_examples_spectral_gap",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_spectral_gap",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.strip_examples_wigner",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.strip_examples_wigner",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Shear.not_affine_disk",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Shear.not_affine_disk",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Fourth.not_ellipse",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Fourth.not_ellipse",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Chord.chord_continuation",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Chord.chord_continuation",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.hermite_tail",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Fock.hermite_tail",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Decay.action_gap",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Decay.action_gap",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Decay.local_slope_of_tangent",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Decay.local_slope_of_tangent",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.cost_approachable",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Fock.cost_approachable",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.critical_eq",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Fock.critical_eq",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Interior.point_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarStrips.Strip.Interior.point_integrable",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-planar-rates.json",
-      "challenge_module": "WignerPaperIChallengePlanarRates",
-      "challenge_sha256": "4129f9c9739f572e981f21e8b057f7d96562911c74659d95f30f1dabd45a58f1",
-      "solution_module": "WignerPaperISolutionPlanarRates",
-      "solution_sha256": "7cb95f7b8a53ff21d237f2cd14d08ede573bc6cb1d99e744469e75f4f48d9772",
-      "comparator_sha256": "efda652beb3ba8cf041b64dbf50c90e77abbf537830eabda1ad8123a00a19a5e",
+      "family": "PlanarRates",
+      "comparator_path": "comparator-planar-rates-canonical.json",
+      "challenge_module": "WignerPaperIChallengePlanarRatesCanonical",
+      "challenge_sha256": "070db14150748fb3b155dcbe8f15a8505d05f3d40713c2d92210ba2a8c64a292",
+      "challenge_lines": 732,
+      "challenge_bytes": 31522,
+      "solution_module": "WignerPaperISolutionPlanarRatesCanonical",
+      "solution_sha256": "1e172dbd1311d78d048191f9c122950921e081d63d5b1a1aa0ff1fec549eecba",
+      "comparator_sha256": "075fb4650f62058fef24b846845214986b6d7300c2077bcd83734202f24f843d",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -778,6 +1533,16 @@
             "529"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+            "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+          ],
+          "native_theorems": [
             "Wigner.Oval.StripProfile.best_uniform_exponent",
             "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
             "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
@@ -787,10 +1552,21 @@
             "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
             "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
+      ],
+      "native_principal_theorems": [
         "Wigner.Oval.StripProfile.best_uniform_exponent",
         "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
         "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
@@ -801,32 +1577,106 @@
         "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body"
+      ],
+      "native_formation_theorems": [
         "Wigner.Fock.Rate.sharp_crossing",
         "Wigner.Strip.Interior.point_integrable",
         "Wigner.Oval.generic_admissible_body"
       ],
       "comparator_theorem_names": [
-        "Wigner.Oval.StripProfile.best_uniform_exponent",
-        "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
-        "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
-        "Wigner.Oval.StripProfile.eventual_subcritical_examples",
-        "Wigner.Fock.Rate.rateCubic_unique_asym_dot",
-        "Wigner.Fock.Rate.rateRho_spec_asym_dot",
-        "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
-        "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
-        "Wigner.Fock.Rate.sharp_crossing",
-        "Wigner.Strip.Interior.point_integrable",
-        "Wigner.Oval.generic_admissible_body"
-      ]
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable",
+        "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Oval.StripProfile.best_uniform_exponent",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.best_uniform_exponent",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.uniform_strip_estimate_iff",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.sharp_no_uniform_rate",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.eventual_subcritical_examples",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Oval.StripProfile.eventual_subcritical_examples",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateCubic_unique_asym_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.Rate.rateRho_spec_asym_dot",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.rateRho_spec_asym_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_small_cubic_equiv_asym_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.gamma_critical_log_equiv_asym_dot",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.Rate.sharp_crossing",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Fock.Rate.sharp_crossing",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Strip.Interior.point_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Strip.Interior.point_integrable",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Oval.generic_admissible_body",
+          "canonical": "WignerPaperIPalomar.PlanarRates.Wigner.Oval.generic_admissible_body",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-planar-walk.json",
-      "challenge_module": "WignerPaperIChallengePlanarWalk",
-      "challenge_sha256": "86cd9773de7ff743b19f4eb2b6e5663c17deba71df11d91fec496c284f323428",
-      "solution_module": "WignerPaperISolutionPlanarWalk",
-      "solution_sha256": "adff2e20af8a0bf8d162d7d55c4a296ff288ef6777147656c37fa48e1623d351",
-      "comparator_sha256": "79da4410e9f8924b79fab1a3cb8d197c1f9b98a46cf829eb36f07eaee8803083",
+      "family": "PlanarWalk",
+      "comparator_path": "comparator-planar-walk-canonical.json",
+      "challenge_module": "WignerPaperIChallengePlanarWalkCanonical",
+      "challenge_sha256": "dd209924fafdbc5557f7d8591ca0616c0529600dc86bee2a29329a8c7f8f628b",
+      "challenge_lines": 612,
+      "challenge_bytes": 28987,
+      "solution_module": "WignerPaperISolutionPlanarWalkCanonical",
+      "solution_sha256": "75615b7e8f3de8736cd8130ef7d797ce790764a8152a8c9dc81f06cbf12215ba",
+      "comparator_sha256": "a0790cce0eeb7bc2b397fbf53d501e9ce58dace88573c32b928362d82626c187",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -838,9 +1688,13 @@
             "55"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests"
+          ],
+          "native_theorems": [
             "Wigner.Walk.original_walk_tests"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -852,38 +1706,92 @@
             "178"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate",
+            "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin",
+            "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic"
+          ],
+          "native_theorems": [
             "Wigner.Walk.original_walk_certificate",
             "Wigner.Walk.original_walk_margin",
             "Wigner.Walk.no_finite_walk_test_analytic"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic"
+      ],
+      "native_principal_theorems": [
         "Wigner.Walk.original_walk_tests",
         "Wigner.Walk.original_walk_certificate",
         "Wigner.Walk.original_walk_margin",
         "Wigner.Walk.no_finite_walk_test_analytic"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable"
+      ],
+      "native_formation_theorems": [
         "Wigner.Strip.Interior.point_integrable"
       ],
       "comparator_theorem_names": [
-        "Wigner.Strip.Interior.point_integrable",
-        "Wigner.Walk.original_walk_tests",
-        "Wigner.Walk.original_walk_certificate",
-        "Wigner.Walk.original_walk_margin",
-        "Wigner.Walk.no_finite_walk_test_analytic"
-      ]
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin",
+        "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Strip.Interior.point_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarWalk.Wigner.Strip.Interior.point_integrable",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Walk.original_walk_tests",
+          "canonical": "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_tests",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Walk.original_walk_certificate",
+          "canonical": "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_certificate",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Walk.original_walk_margin",
+          "canonical": "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.original_walk_margin",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Walk.no_finite_walk_test_analytic",
+          "canonical": "WignerPaperIPalomar.PlanarWalk.Wigner.Walk.no_finite_walk_test_analytic",
+          "role": "principal"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-planar-generic.json",
-      "challenge_module": "WignerPaperIChallengePlanarGeneric",
-      "challenge_sha256": "89551739e8ad704c2bf7dce2134b19e15e77184da060744387e92170bdd40bc7",
-      "solution_module": "WignerPaperISolutionPlanarGeneric",
-      "solution_sha256": "b4788134338e506c0405746215c16fb0961fbcb26b209050f72c9a624c620842",
-      "comparator_sha256": "b7a6dcf90d0783c57dc84f83619da5bc5db560dc1b91aa48d3de707b34de4103",
+      "family": "PlanarGeneric",
+      "comparator_path": "comparator-planar-generic-canonical.json",
+      "challenge_module": "WignerPaperIChallengePlanarGenericCanonical",
+      "challenge_sha256": "a21ec87e14c99fc8c2c4b885bd6bc0b454a8443a32ad5e8aca2ff87134bc0e55",
+      "challenge_lines": 407,
+      "challenge_bytes": 20006,
+      "solution_module": "WignerPaperISolutionPlanarGenericCanonical",
+      "solution_sha256": "3d3b12be405aa873fa04b0db9a6a60788b3b83b1b148ef09d2f8c57eaf45a96c",
+      "comparator_sha256": "b212cef227e2ad8f2e4cc22f6ed5faa305db69ec0c16b6b69acb4cd09a4e902e",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -895,10 +1803,15 @@
             "25"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.generic_spectral",
+            "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.baire"
+          ],
+          "native_theorems": [
             "Wigner.Oval.StripProfile.generic_spectral",
             "Wigner.Oval.StripProfile.baire"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -910,39 +1823,98 @@
             "38"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.prescribed_rate",
+            "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.residual_critical_bound"
+          ],
+          "native_theorems": [
             "Wigner.Oval.StripProfile.prescribed_rate",
             "Wigner.Oval.StripProfile.residual_critical_bound"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.generic_spectral",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.baire",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.prescribed_rate",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.residual_critical_bound"
+      ],
+      "native_principal_theorems": [
         "Wigner.Oval.StripProfile.generic_spectral",
         "Wigner.Oval.StripProfile.baire",
         "Wigner.Oval.StripProfile.prescribed_rate",
         "Wigner.Oval.StripProfile.residual_critical_bound"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior.point_integrable",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.generic_admissible_body"
+      ],
+      "native_formation_theorems": [
         "Wigner.Strip.Interior.point_integrable",
         "Wigner.Oval.generic_admissible_body"
       ],
       "comparator_theorem_names": [
-        "Wigner.Strip.Interior.point_integrable",
-        "Wigner.Oval.generic_admissible_body",
-        "Wigner.Oval.StripProfile.generic_spectral",
-        "Wigner.Oval.StripProfile.baire",
-        "Wigner.Oval.StripProfile.prescribed_rate",
-        "Wigner.Oval.StripProfile.residual_critical_bound"
-      ]
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior.point_integrable",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.generic_admissible_body",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.generic_spectral",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.baire",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.prescribed_rate",
+        "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.residual_critical_bound"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Strip.Interior.point_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Strip.Interior.point_integrable",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Oval.generic_admissible_body",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.generic_admissible_body",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.generic_spectral",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.generic_spectral",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.baire",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.baire",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.prescribed_rate",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.prescribed_rate",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.StripProfile.residual_critical_bound",
+          "canonical": "WignerPaperIPalomar.PlanarGeneric.Wigner.Oval.StripProfile.residual_critical_bound",
+          "role": "principal"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
+      "family": "PlanarOvalRigidity",
       "comparator_path": "comparator-planar-oval-rigidity.json",
       "challenge_module": "WignerPaperIChallengePlanarOvalRigidity",
-      "challenge_sha256": "10e271cc688bd0f6a7c25da8f4f6b9a01a6ef14ffddb43ce4f8e4cd75a146019",
+      "challenge_sha256": "af19994bb87906f9e90f9e10cbd0808ab0f72944bbcb5ebf4458c964ae948b07",
+      "challenge_lines": 574,
+      "challenge_bytes": 26175,
       "solution_module": "WignerPaperISolutionPlanarOvalRigidity",
-      "solution_sha256": "8c54e8db99ac98e392b90860cafd82ee6c456278ff42e1478b0480dffcbd7c68",
-      "comparator_sha256": "f7b3b5531d31a17d15563dc51602e4a0c134762fcaebefead536e978d8ed9660",
+      "solution_sha256": "6e4ba1b61476162dc4f7f402d5b139cfe0b39c58886a6a329374fa57ad8b332a",
+      "comparator_sha256": "40ac607de97b82213462f605f6fa916ec06e79a1b781f37ef98ffeb49dd92bea",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -954,10 +1926,15 @@
             "22"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff",
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality"
+          ],
+          "native_theorems": [
             "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
             "Wigner.Oval.BoundaryQuotient.near_disk_optimality"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -969,10 +1946,15 @@
             "32"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess",
+            "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass"
+          ],
+          "native_theorems": [
             "Wigner.Oval.periodic_frontier_of_discrete_excess",
             "WignerPaperOne.analytic_boundary_from_discrete_mass"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -984,9 +1966,13 @@
             "74"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate"
+          ],
+          "native_theorems": [
             "Wigner.Oval.HasRadialMask.common_moment_estimate"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -998,10 +1984,15 @@
             "16"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence",
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier"
+          ],
+          "native_theorems": [
             "Wigner.Oval.analytic_oval_exponential_equivalence",
             "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "paper",
@@ -1013,14 +2004,30 @@
             "45"
           ],
           "theorems": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess"
+          ],
+          "native_theorems": [
             "Wigner.Oval.flat_contact_forces_excess"
           ],
           "ordinaryDefinitions": [
+            "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasContactGraph"
+          ],
+          "nativeOrdinaryDefinitions": [
             "Wigner.Oval.HasContactGraph"
           ]
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess",
+        "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess"
+      ],
+      "native_principal_theorems": [
         "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
         "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
         "Wigner.Oval.periodic_frontier_of_discrete_excess",
@@ -1031,30 +2038,94 @@
         "Wigner.Oval.flat_contact_forces_excess"
       ],
       "ordinary_definitions": [
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasContactGraph"
+      ],
+      "native_ordinary_definitions": [
         "Wigner.Oval.HasContactGraph"
       ],
       "formation_theorems": [
+        "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable"
+      ],
+      "native_formation_theorems": [
         "Wigner.Strip.Interior.point_integrable"
       ],
       "comparator_theorem_names": [
-        "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
-        "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
-        "Wigner.Oval.periodic_frontier_of_discrete_excess",
-        "WignerPaperOne.analytic_boundary_from_discrete_mass",
-        "Wigner.Oval.HasRadialMask.common_moment_estimate",
-        "Wigner.Oval.analytic_oval_exponential_equivalence",
-        "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
-        "Wigner.Oval.flat_contact_forces_excess",
-        "Wigner.Strip.Interior.point_integrable"
-      ]
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess",
+        "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess",
+        "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.periodic_frontier_of_discrete_excess",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess",
+          "role": "principal"
+        },
+        {
+          "native": "WignerPaperOne.analytic_boundary_from_discrete_mass",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.HasRadialMask.common_moment_estimate",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.analytic_oval_exponential_equivalence",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.flat_contact_forces_excess",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Strip.Interior.point_integrable",
+          "canonical": "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
+      "family": "PlanarOvalLocalization",
       "comparator_path": "comparator-planar-oval-localization.json",
-      "challenge_module": "WignerPaperIChallengePlanarOvalLocalization",
-      "challenge_sha256": "3a6b32d5d6ee752b8d35ea5eb9dc3327c0a0d9b8c203f564a9931e97ef0c60b5",
-      "solution_module": "WignerPaperISolutionPlanarOvalLocalization",
-      "solution_sha256": "0baf9c9b6bbbecc946a4bc796761d6d5c66e618838394c0f913409ce89140abe",
-      "comparator_sha256": "a3af9f9ccc16eea18f994f7ea105bdad41b1af0da88fd5a1e7a1831bb1dcc4fc",
+      "challenge_module": "WignerPaperIChallengePlanarOvalLocalizationCanonical",
+      "challenge_sha256": "6ade1158abcfcc4a28399d68e7ef9db12a9496e2972915e58c056388b8894436",
+      "challenge_lines": 782,
+      "challenge_bytes": 32848,
+      "solution_module": "WignerPaperISolutionPlanarOvalLocalizationCanonical",
+      "solution_sha256": "6fe8123553acab76ac2ff9877e6008a92d1d8a91bc89d1dc2587bd48dd11aa13",
+      "comparator_sha256": "11b6304c90aee5f21a9be0ff379701c80539bafdb63921dbc32f61b67d6979c3",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "paper",
@@ -1066,18 +2137,38 @@
             "206"
           ],
           "theorems": [
+            "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization",
+            "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth"
+          ],
+          "native_theorems": [
             "Wigner.Oval.real_analytic_oval_localization",
             "Wigner.Oval.real_analytic_oval_localization_smooth"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
+        "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization",
+        "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth"
+      ],
+      "native_principal_theorems": [
         "Wigner.Oval.real_analytic_oval_localization",
         "Wigner.Oval.real_analytic_oval_localization_smooth"
       ],
       "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
       "formation_theorems": [
+        "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval",
+        "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext",
+        "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner",
+        "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm",
+        "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable"
+      ],
+      "native_formation_theorems": [
         "Wigner.Fock.coherentV_memLp",
         "Wigner.Fock.coherentV_parseval",
         "Wigner.Fock.hermite_memLp",
@@ -1088,25 +2179,88 @@
         "Wigner.Strip.Interior.direction_integrable"
       ],
       "comparator_theorem_names": [
-        "Wigner.Oval.real_analytic_oval_localization",
-        "Wigner.Oval.real_analytic_oval_localization_smooth",
-        "Wigner.Fock.coherentV_memLp",
-        "Wigner.Fock.coherentV_parseval",
-        "Wigner.Fock.hermite_memLp",
-        "Wigner.Fock.hermite_ext",
-        "Wigner.Fock.rotated_inner",
-        "Wigner.Fock.rotated_norm",
-        "Wigner.Fock.vacuumWave_memLp",
-        "Wigner.Strip.Interior.direction_integrable"
-      ]
+        "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization",
+        "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth",
+        "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval",
+        "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext",
+        "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner",
+        "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm",
+        "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp",
+        "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable"
+      ],
+      "native_target_map": [
+        {
+          "native": "Wigner.Oval.real_analytic_oval_localization",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Oval.real_analytic_oval_localization_smooth",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Oval.real_analytic_oval_localization_smooth",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.Fock.coherentV_memLp",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_memLp",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.coherentV_parseval",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.coherentV_parseval",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.hermite_memLp",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.hermite_memLp",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.hermite_ext",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.hermite_ext",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.rotated_inner",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.rotated_inner",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.rotated_norm",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.rotated_norm",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Fock.vacuumWave_memLp",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Fock.vacuumWave_memLp",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.Strip.Interior.direction_integrable",
+          "canonical": "WignerPaperIPalomar.OvalLocalization.Strip.Interior.direction_integrable",
+          "role": "formation"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     },
     {
-      "comparator_path": "comparator-analytic.json",
-      "challenge_module": "WignerPaperIChallengeAnalytic",
-      "challenge_sha256": "062a4e9c974436d528749ce528baeec8b6a16193d8a5f11173ca8592389083b9",
-      "solution_module": "WignerPaperISolutionAnalytic",
-      "solution_sha256": "43437f051355cfc66529677b56263dbd311ebeb7aa964ef4f07f7bca099c9407",
-      "comparator_sha256": "e67a84d6ff7d2136c51b5cb8a0ec26f2efe76b91d08264d2aa122110b81755e2",
+      "family": "Analytic",
+      "comparator_path": "comparator-analytic-canonical.json",
+      "challenge_module": "WignerPaperIChallengeAnalyticCanonical",
+      "challenge_sha256": "d54a0cd72d2dc8ad7a03d55fdef464d455b574cafc7fafae3571027c256d9531",
+      "challenge_lines": 994,
+      "challenge_bytes": 51343,
+      "solution_module": "WignerPaperISolutionAnalyticCanonical",
+      "solution_sha256": "92ed35f1e0a66154116772c3431690745a772d86330b1b025c11026cacf0ac9a",
+      "comparator_sha256": "b596a273d280ca53108e49c0c8826c9ed7c47d4eb90612f67343996e1cc79960",
+      "solution_support_modules": [],
       "numbered_labels": [
         {
           "document": "supplement",
@@ -1118,6 +2272,16 @@
             "200"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique",
+            "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half"
+          ],
+          "native_theorems": [
             "Wigner.SupplementPV.supplement51_product_chart_operator",
             "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
             "Wigner.SupplementPV.supplement51_line_chart_operator",
@@ -1127,7 +2291,8 @@
             "Wigner.SupplementPV.paper_curve_half_unique",
             "Wigner.SupplementPV.paper_symmetric_product_with_half"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         },
         {
           "document": "supplement",
@@ -1139,6 +2304,14 @@
             "255"
           ],
           "theorems": [
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original",
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude",
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square",
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl",
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons",
+            "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar"
+          ],
+          "native_theorems": [
             "Flandrin.Graph.supplement52_physical_original",
             "Flandrin.Graph.supplement52_physical_local_amplitude",
             "Flandrin.Graph.physical_weyl_coefficient_square",
@@ -1146,31 +2319,27 @@
             "Flandrin.Graph.both_sp_comparisons",
             "Flandrin.Graph.symplectic_product_scalar"
           ],
-          "ordinaryDefinitions": []
+          "ordinaryDefinitions": [],
+          "nativeOrdinaryDefinitions": []
         }
       ],
       "principal_theorems": [
-        "Wigner.SupplementPV.supplement51_product_chart_operator",
-        "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
-        "Wigner.SupplementPV.supplement51_line_chart_operator",
-        "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
-        "Wigner.SupplementPV.paper_group_square_root",
-        "Wigner.SupplementPV.paper_curve_half",
-        "Wigner.SupplementPV.paper_curve_half_unique",
-        "Wigner.SupplementPV.paper_symmetric_product_with_half",
-        "Flandrin.Graph.supplement52_physical_original",
-        "Flandrin.Graph.supplement52_physical_local_amplitude",
-        "Flandrin.Graph.physical_weyl_coefficient_square",
-        "Flandrin.Graph.supplement52_physical_weyl",
-        "Flandrin.Graph.both_sp_comparisons",
-        "Flandrin.Graph.symplectic_product_scalar"
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl"
       ],
-      "ordinary_definitions": [],
-      "formation_theorems": [
-        "Flandrin.Graph.calibrated_exists"
-      ],
-      "comparator_theorem_names": [
-        "Flandrin.Graph.calibrated_exists",
+      "native_principal_theorems": [
         "Wigner.SupplementPV.paper_group_square_root",
         "Wigner.SupplementPV.paper_curve_half",
         "Wigner.SupplementPV.paper_curve_half_unique",
@@ -1185,7 +2354,116 @@
         "Flandrin.Graph.supplement52_physical_local_amplitude",
         "Flandrin.Graph.physical_weyl_coefficient_square",
         "Flandrin.Graph.supplement52_physical_weyl"
-      ]
+      ],
+      "ordinary_definitions": [],
+      "native_ordinary_definitions": [],
+      "formation_theorems": [
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists"
+      ],
+      "native_formation_theorems": [
+        "Flandrin.Graph.calibrated_exists"
+      ],
+      "comparator_theorem_names": [
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+        "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square",
+        "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl"
+      ],
+      "native_target_map": [
+        {
+          "native": "Flandrin.Graph.calibrated_exists",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.calibrated_exists",
+          "role": "formation"
+        },
+        {
+          "native": "Wigner.SupplementPV.paper_group_square_root",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_group_square_root",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.paper_curve_half",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.paper_curve_half_unique",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_curve_half_unique",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.paper_symmetric_product_with_half",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.paper_symmetric_product_with_half",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.supplement51_product_chart_operator",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_operator",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_product_chart_local_unitary_operator",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_local_unitary_operator",
+          "role": "principal"
+        },
+        {
+          "native": "Wigner.SupplementPV.supplement51_line_chart_operator",
+          "canonical": "WignerPaperIPalomar.Analytic.Wigner.SupplementPV.supplement51_line_chart_operator",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.symplectic_product_scalar",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.symplectic_product_scalar",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.both_sp_comparisons",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.both_sp_comparisons",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.supplement52_physical_original",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_original",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.supplement52_physical_local_amplitude",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_local_amplitude",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.physical_weyl_coefficient_square",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.physical_weyl_coefficient_square",
+          "role": "principal"
+        },
+        {
+          "native": "Flandrin.Graph.supplement52_physical_weyl",
+          "canonical": "WignerPaperIPalomar.Analytic.Flandrin.Graph.supplement52_physical_weyl",
+          "role": "principal"
+        }
+      ],
+      "definition_names": [],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "source_adapter_verification_status": "Preparatory independent stock statement and full recursive dependency comparison, standard-only named axiom audit, actual native proof references and fresh default Lean kernel accepted on these exact adapter files; official preflight not claimed."
     }
   ]
 }

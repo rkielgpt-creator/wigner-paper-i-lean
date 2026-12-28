@@ -2,16 +2,17 @@
   "challenge_module": "WignerPaperIChallengePlanarOvalRigidity",
   "solution_module": "WignerPaperISolutionPlanarOvalRigidity",
   "theorem_names": [
-    "Wigner.Oval.BoundaryQuotient.near_disk_power_iff",
-    "Wigner.Oval.BoundaryQuotient.near_disk_optimality",
-    "Wigner.Oval.periodic_frontier_of_discrete_excess",
-    "WignerPaperOne.analytic_boundary_from_discrete_mass",
-    "Wigner.Oval.HasRadialMask.common_moment_estimate",
-    "Wigner.Oval.analytic_oval_exponential_equivalence",
-    "Wigner.Oval.discrete_excess_iff_realAnalyticFrontier",
-    "Wigner.Oval.flat_contact_forces_excess",
-    "Wigner.Strip.Interior.point_integrable"
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_power_iff",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.BoundaryQuotient.near_disk_optimality",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.periodic_frontier_of_discrete_excess",
+    "WignerPaperIPalomar.PlanarOvalRigidity.PaperOne.analytic_boundary_from_discrete_mass",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.HasRadialMask.common_moment_estimate",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.analytic_oval_exponential_equivalence",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.discrete_excess_iff_realAnalyticFrontier",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Oval.flat_contact_forces_excess",
+    "WignerPaperIPalomar.PlanarOvalRigidity.Strip.Interior.point_integrable"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
